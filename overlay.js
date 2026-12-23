@@ -97,5 +97,11 @@ async function start() {
   await document.fonts?.ready; await new Promise(r => requestAnimationFrame(() => setTimeout(r, 60))); settle(); if (CFG.check && THUMB == null) { await send('measured', measure(CFG.check)); listen(); return; }
   if (CFG.picked) { listen(); return; } tag(); if (THUMB != null) { const l = CFG.looks[+THUMB]; if (l) wear(knobs(l.k, l.strength || 1, l.tuned)); return; } ui(); listen();
 }
-window.__matteDebug = { read, tag, wear, spec, measure, knobs: (id, s, t) => knobs(LOOKS[id].k, s, t) };
+/** What an eye sees of one element, for the tests: its background with everything behind it, its text, shadow, corners, lines and room. */
+function eye(e) {
+  const s = style(e), stack = []; for (let p = e; p; p = p.parentElement) { const x = getComputedStyle(p), c = parse(rgb(x.backgroundColor)), g = [...colours(x.backgroundImage).matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(c => c.a > .3); stack.push(g.length ? { r: g.reduce((t, c) => t + c.r, 0) / g.length, g: g.reduce((t, c) => t + c.g, 0) / g.length, b: g.reduce((t, c) => t + c.b, 0) / g.length, a: 1 } : c); }
+  const back = stack.reverse().reduce((u, c) => c && c.a ? over(c, u) : u, { r: 255, g: 255, b: 255, a: 1 }), text = [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()), box = e.getBoundingClientRect(), lined = s.borderTopStyle !== 'none' ? parseFloat(s.borderTopWidth) : 0, n = s.boxShadow === 'none' ? [0] : num(s.boxShadow.replace(/rgba?\([^)]*\)/g, '')), a = Math.max(0, ...[...s.boxShadow.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0]).a)), f = s.fontFamily.toLowerCase();
+  return { back: toLch(back), ink: text && toLch(over(parse(s.color), back)), shadow: Math.max(...n.map(Math.abs)) * Math.min(1, a * 4), round: Math.min(parseFloat(s.borderTopLeftRadius) || 0, box.height / 2), line: lined, room: parseFloat(s.padding) || 0, size: parseFloat(s.fontSize), weight: +s.fontWeight, font: /mono|consol|courier/.test(f) ? 'mono' : /georgia|times|palatino|charter|garamond|playfair|(^|[^-])serif/.test(f.replace(/sans-serif/g, '')) ? 'serif' : /rounded|nunito|quicksand|comic|fredoka/.test(f) ? 'round' : 'sans', shine: /gradient/.test(s.backgroundImage), heavy: Math.sqrt(Math.max(1, box.width * box.height)) };
+}
+window.__matteDebug = { read, eye, settle, off: () => { wear(null); settle(); }, tag, wear, spec, measure, knobs: (id, s, t) => knobs(LOOKS[id].k, s, t) };
 if (!window.__matteOn) { window.__matteOn = true; document.readyState === 'complete' ? start() : addEventListener('load', start); }

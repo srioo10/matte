@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar Analytics — Overview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0d1117; color: #e6edf3; font: 14px/1.5 system-ui, -apple-system, sans-serif; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 230px; padding: 28px 18px; background: #111820; border-right: 1px solid #222c36; }
+    .brand { margin: 0 0 34px; font-size: 17px; letter-spacing: -.4px; }
+    .brand span { color: #57c7a5; }
+    .nav-label { margin: 24px 10px 8px; color: #778593; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+    .nav a { display: block; margin: 3px 0; padding: 9px 11px; color: #a9b5c0; text-decoration: none; border-radius: 6px; }
+    .nav a.active { color: #e6edf3; background: #202c36; }
+    .main { flex: 1; max-width: 1180px; padding: 36px 42px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    h1 { margin: 0; font-size: 25px; font-weight: 600; }
+    .muted { color: #84919d; }
+    .actions { display: flex; gap: 10px; }
+    button { padding: 9px 14px; border: 1px solid #35424d; border-radius: 6px; background: transparent; color: #dce5ec; font: inherit; cursor: pointer; }
+    button.primary { border-color: #42b994; background: #42b994; color: #07140f; font-weight: 600; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .card, .panel { border: 1px solid #222c36; border-radius: 9px; background: #131a22; }
+    .card { padding: 18px; }
+    .card-label { color: #9aa7b2; font-size: 13px; }
+    .card-value { margin: 10px 0 5px; font-size: 25px; font-weight: 600; letter-spacing: -.5px; }
+    .change { color: #57c7a5; font-size: 12px; }
+    .panel { overflow: hidden; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid #222c36; }
+    h2 { margin: 0; font-size: 16px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 13px 20px; border-bottom: 1px solid #1e2730; }
+    th { color: #84919d; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .7px; }
+    tr:last-child td { border-bottom: 0; }
+    .page { color: #dfe7ee; font-weight: 500; }
+    .status { padding: 3px 8px; border-radius: 12px; background: #17352e; color: #66d3af; font-size: 11px; }
+    @media (max-width: 850px) { .sidebar { width: 185px; } .main { padding: 28px 22px; } .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .sidebar { display: none; } .main { padding: 24px 16px; } .topbar { align-items: flex-start; gap: 16px; flex-direction: column; } .cards { gap: 10px; } th, td { padding: 11px 10px; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2 class="brand">northstar<span>.</span></h2>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-label">Workspace</div>
+        <a class="active" href="#">Overview</a>
+        <a href="#">Live visitors</a>
+        <a href="#">Pages</a>
+        <a href="#">Referrers</a>
+        <a href="#">Campaigns</a>
+        <div class="nav-label">Manage</div>
+        <a href="#">Settings</a>
+        <a href="#">Team members</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Website overview</h1>
+          <div class="muted">Tuesday, October 15 · Last 30 days</div>
+        </div>
+        <div class="actions">
+          <button type="button">Export report</button>
+          <button class="primary" type="button">Add website</button>
+        </div>
+      </header>
+      <section class="cards" aria-label="Analytics summary">
+        <article class="card">
+          <div class="card-label">Unique visitors</div>
+          <div class="card-value">48,291</div>
+          <div class="change">↑ 12.8% <span class="muted">vs. previous period</span></div>
+        </article>
+        <article class="card">
+          <div class="card-label">Page views</div>
+          <div class="card-value">126,840</div>
+          <div class="change">↑ 8.4% <span class="muted">vs. previous period</span></div>
+        </article>
+        <article class="card">
+          <div class="card-label">Bounce rate</div>
+          <div class="card-value">38.6%</div>
+          <div class="change">↓ 2.1% <span class="muted">vs. previous period</span></div>
+        </article>
+        <article class="card">
+          <div class="card-label">Avg. visit duration</div>
+          <div class="card-value">2m 48s</div>
+          <div class="change">↑ 6.2% <span class="muted">vs. previous period</span></div>
+        </article>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Top pages</h2>
+          <span class="muted">By page views</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Page</th><th>Views</th><th>Visitors</th><th>Bounce rate</th><th>Trend</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="page">/getting-started</td><td>32,481</td><td>24,106</td><td>31.2%</td><td><span class="status">Growing</span></td></tr>
+            <tr><td class="page">/pricing</td><td>21,907</td><td>16,884</td><td>28.7%</td><td><span class="status">Growing</span></td></tr>
+            <tr><td class="page">/blog/remote-work-guide</td><td>18,362</td><td>14,291</td><td>42.1%</td><td><span class="status">Steady</span></td></tr>
+            <tr><td class="page">/features</td><td>14,750</td><td>11,608</td><td>35.4%</td><td><span class="status">Growing</span></td></tr>
+            <tr><td class="page">/about</td><td>9,214</td><td>7,860</td><td>46.8%</td><td><span class="status">Steady</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
