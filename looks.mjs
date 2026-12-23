@@ -18,10 +18,13 @@ export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => 
 export const over = (top, under) => top.a >= 1 ? top : { r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 };
 
 // ---------- the knobs. These values change nothing. ----------
-export const NOTHING = { flat: 0, chroma: 1, light: 0, warm: 0, contrast: 1, dark: 0, shadow: 'keep', depth: 0, round: null, border: null, grain: 0, glass: 0, space: 1, size: 1, weight: 0, tracking: 0, font: null, accent: null };
+export const NOTHING = { flat: 0, chroma: 1, light: 0, warm: 0, contrast: 1, dark: 0, shadow: 'keep', depth: 0, round: null, border: null, grain: 0, glass: 0, space: 1, size: 1, weight: 0, tracking: 0, font: null, accent: null, page: null, card: null, ink: null, main: null };
+/** The knobs that are about colour. The picker can take these from one look and the rest from another. */
+export const COLOURS = ['page', 'card', 'ink', 'main', 'accent', 'chroma', 'warm', 'dark', 'light', 'contrast'];
 export const KNOBS = {
+  page: 'colour of the page, #hex', card: 'colour of cards and boxes, #hex', ink: 'colour of the text, #hex', main: 'colour of buttons and links, #hex',
   flat: 'gradients, gloss and shadows taken out, 0 to 1', chroma: 'how colourful, 1 is as it was, 0 is grey', light: 'surfaces lighter or darker, -0.2 to 0.2', warm: 'whites and greys towards cream (1) or cool blue (-1)', contrast: 'text against its background, 1 is as it was',
-  dark: '1 turns a light page dark', shadow: 'soft, hard, glow, none or keep', depth: 'how strong that shadow is, 0 to 1', round: 'corner radius in px', border: 'border width in px', grain: 'fine paper texture, 0 to 1', glass: 'see-through blurred surfaces, 0 to 1',
+  dark: '1 turns a light page dark, -1 a dark page light, not needed with page and ink', shadow: 'soft, hard, glow, none or keep', depth: 'how strong that shadow is, 0 to 1', round: 'corner radius in px', border: 'border width in px', grain: 'fine paper texture, 0 to 1', glass: 'see-through blurred surfaces, 0 to 1',
   space: 'padding and gaps, 1 is as it was', size: 'headings, 1 is as it was', weight: 'headings and buttons bolder or lighter, -300 to 300', tracking: 'heading letter spacing in em', font: 'serif, mono, round, grotesk or null', accent: 'accent hue in degrees or null' };
 const FONTS = { serif: 'Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif', mono: 'ui-monospace, "JetBrains Mono", Menlo, monospace', round: 'ui-rounded, "SF Pro Rounded", Nunito, Quicksand, sans-serif', grotesk: '"Helvetica Neue", Helvetica, Arial, sans-serif' };
 
@@ -97,42 +100,60 @@ export function knobs(look, strength = 1, tuned = {}) {
 const SHADOW = {
   soft: (d, dark) => `0 ${px(1 + 2 * d)} ${px(3 + 5 * d)} rgba(20, 20, 30, ${+(.05 + .06 * d + dark * .2).toFixed(3)}), 0 ${px(6 + 18 * d)} ${px(16 + 40 * d)} rgba(20, 20, 30, ${+(.04 + .12 * d + dark * .2).toFixed(3)})`, hard: d => `${px(2 + 5 * d)} ${px(2 + 5 * d)} 0 rgb(20, 20, 20)`,
   clay: d => `inset 0 ${px(-4 * d - 2)} ${px(8 + 6 * d)} rgba(20, 20, 40, .08), inset 0 ${px(3 * d + 1)} ${px(6 * d + 2)} rgba(255, 255, 255, .7), 0 ${px(6 + 10 * d)} ${px(18 + 18 * d)} rgba(20, 20, 40, .12)`, glow: (d, _, c) => `0 0 ${px(8 + 26 * d)} ${css({ ...c, a: .25 + .3 * d })}` };
+const lab = x => [x.l, x.c * Math.cos(x.h * Math.PI / 180), x.c * Math.sin(x.h * Math.PI / 180)], unlab = ([l, a, b]) => ({ l, c: Math.hypot(a, b), h: (Math.atan2(b, a) * 180 / Math.PI + 360) % 360 }), blend = (a, b, t) => unlab(lab(a).map((v, i) => mix(v, lab(b)[i], t)));
+/** The colours a look brings, for this page: null if it only turns the ones that are there. `was`: the page's own ground, ink and main colour. */
+function palette(k, was) {
+  const flip = k.dark === 1 && was.mode === 'light' ? { bg: '#171717', ink: '#ededed' } : k.dark === -1 && was.mode === 'dark' ? { bg: '#fbfbfa', ink: '#1d1d1f' } : null, of = v => { const c = v && parse2(v); return c && [c.r, c.g, c.b].every(Number.isFinite) ? toLch(c) : null; };
+  if (!flip && !of(k.page) && !of(k.ink)) return null; const bg = of(k.page) || (flip ? { ...of(flip.bg), ...(k.warm ? { c: .012 * Math.min(1, Math.abs(k.warm)), h: k.warm > 0 ? 75 : 255 } : {}) } : was.bg), ink = of(k.ink) || (flip ? of(flip.ink) : Math.abs(bg.l - was.bg.l) > .45 ? { l: bg.l > .55 ? .2 : .94, c: Math.min(bg.c, .02), h: bg.h } : was.ink);
+  if (flip && !of(k.page)) bg.l = Math.min(1, Math.max(.03, bg.l + k.light)); return { bg, ink, card: of(k.card) };
+}
 /** One colour turned by the knobs. `kind`: surface, text or line. */
-export function colour(c, k, kind, page) {
-  if (!c || c.a === 0) return c; const x = toLch(c), neutral = x.c < .035;
-  if (k.dark && page === 'light') { if (kind === 'surface') { if (neutral) x.l = .17 + (1 - x.l) * .55 + Math.max(0, .98 - x.l) * .1; else x.l = Math.min(x.l, .62); } else if (neutral) x.l = kind === 'line' ? .34 : Math.min(.95, .97 - x.l * .32); else x.l = Math.max(x.l, .74); }
-  if (neutral && k.warm && kind !== 'line') { const w = Math.min(1, Math.abs(k.warm)); x.h = k.warm > 0 ? 80 : 255; x.c = Math.max(x.c, (kind === 'surface' ? .017 : .012) * w); if (kind === 'surface' && x.l > .97) x.l = mix(x.l, .972, w); } else x.c *= k.chroma;
+export function colour(c, k, kind, page, card) {
+  if (!c || c.a === 0) return c; const x = toLch(c), neutral = x.c < .035, p = palette(k, page), main = k.main && parse2(k.main) && toLch(parse2(k.main));
+  if (p && neutral) {                                                                                 // where it stood between ground and ink, it stands between the new ones
+    const t = (x.l - page.bg.l) / ((page.ink.l - page.bg.l) || 1); let y = kind === 'surface' && card && p.card ? p.card : kind === 'surface' ? blend(p.bg, p.ink, Math.min(1, t < 0 && p.bg.l < .5 ? -t : t)) : blend(p.bg, p.ink, Math.min(1, Math.max(0, t)));
+    if (kind === 'surface' && card && !p.card && Math.abs(t) < .03 && p.bg.l < .5) y = { ...y, l: y.l + .045 }; if (kind === 'text' && k.contrast !== 1) y = blend(p.bg, y, Math.min(1.1, k.contrast)); return toRgb({ ...y, l: Math.min(1, Math.max(0, y.l)), a: x.a });
+  }
+  if (!neutral && (main || p)) {
+    const y = main || { ...x, c: x.c * k.chroma, h: k.accent ?? x.h }, bg = p ? p.bg : page.bg; if (kind === 'surface' && x.c < .085 && Math.abs(x.l - page.bg.l) < .25) return toRgb({ ...blend(bg, y, .13), a: x.a });      // a pale tint stays a pale tint
+    const off = page.main ? x.l - page.main.l : 0; return toRgb({ ...y, l: Math.min(1, Math.max(0, y.l + (Math.abs(off) < .12 ? off * .5 : 0))), a: x.a });
+  }
+  page = page.mode;
+    if (neutral && k.warm && kind !== 'line') { const w = Math.min(1, Math.abs(k.warm)); x.h = k.warm > 0 ? 80 : 255; x.c = Math.max(x.c, (kind === 'surface' ? .017 : .012) * w); if (kind === 'surface' && x.l > .97) x.l = mix(x.l, .972, w); } else x.c *= k.chroma;
   if (!neutral && k.accent != null) x.h = k.accent; if (kind === 'surface' && neutral) x.l = Math.min(1, Math.max(.04, x.l + k.light)); if (kind === 'text' && k.contrast !== 1) x.l = Math.min(1, Math.max(0, .5 + (x.l - .5) * k.contrast)); return toRgb(x);
 }
 /** Moves a text colour away from its background until it's readable. */
 export function readable(text, back, least) {
   const go = d => { let x = toLch(text); for (let i = 0; i < 50 && ratio(toRgb(x), back) < least; i++) x = { ...x, l: Math.min(1, Math.max(0, x.l + d)), c: x.c * .97 }; return toRgb(x); }, up = toLch(back).l < .6, a = go(up ? .02 : -.02); if (ratio(a, back) >= least) return a; const b = go(up ? -.02 : .02); return ratio(b, back) > ratio(a, back) ? b : a;
 }
-/** What a group of elements should look like. `s`: its computed style now, `role`: page, surface, button, input, heading or text, `under`: the new colour behind it, `page`: light or dark. Only what changes comes back. */
+/** What a group of elements should look like. `s`: its computed style now, `role`: page, surface, button, input, heading or text, `under`: the new colour behind it, `page`: what the page is now, as mode (light or dark), bg, ink and main in OKLCH. Only what changes comes back. */
 export function turn(s, role, k, under, page) {
   const out = {}, bg = parse(s.backgroundColor), stops = (s.backgroundImage || '').includes('gradient') ? [...s.backgroundImage.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(c => c.a > .3) : [], box = role === 'surface' || role === 'button' || role === 'input';
   const flatOf = () => { const n = stops.length, sum = stops.reduce((t, c) => ({ r: t.r + c.r / n, g: t.g + c.g / n, b: t.b + c.b / n, a: t.a + c.a / n }), { r: 0, g: 0, b: 0, a: 0 }); return sum; };
   let back = bg && bg.a > 0 ? bg : null; if (stops.length && k.flat > .5) { back = flatOf(); out.backgroundImage = 'none'; } else if (stops.length) out.backgroundImage = s.backgroundImage.replace(/rgba?\([^)]+\)/g, m => css(colour(parse(m), k, 'surface', page)));
-  if (back) { let n = colour(back, k, 'surface', page); if (k.dark && page === 'light' && role === 'surface' && toLch(back).c < .035) { const x = toLch(n); n = toRgb({ ...x, l: x.l + .045 }); }                       // in the dark, what's nearer is lighter
-    const seeThrough = role === 'surface' && k.glass > .2 && toLch(back).c < .06; if (seeThrough) n = { ...n, a: Math.min(n.a, 1 - .55 * k.glass) }; out.backgroundColor = css(n); if (seeThrough) out.backdropFilter = `blur(${px(6 + 18 * k.glass)})`; if (k.flat < -.3 && box) { const x = toLch(n); out.backgroundImage = `linear-gradient(${css(toRgb({ ...x, l: Math.min(1, x.l + .07) }))}, ${css(n)} 55%, ${css(toRgb({ ...x, l: Math.max(0, x.l - .05) }))})`; } }
+  if (back) { let n = colour(back, k, 'surface', page, role === 'surface' && s.card || role === 'input');  const seeThrough = role === 'surface' && k.glass > .2 && toLch(back).c < .06; if (seeThrough) n = { ...n, a: Math.min(n.a, 1 - .55 * k.glass) }; out.backgroundColor = css(n); if (seeThrough) out.backdropFilter = `blur(${px(6 + 18 * k.glass)})`; if (k.flat < -.3 && box) { const x = toLch(n); out.backgroundImage = `linear-gradient(${css(toRgb({ ...x, l: Math.min(1, x.l + .07) }))}, ${css(n)} 55%, ${css(toRgb({ ...x, l: Math.max(0, x.l - .05) }))})`; } }
   if (back && s.card && role === 'surface' && k.shadow === 'none' && s.boxShadow !== 'none' && !k.border && !parseFloat(s.borderTopWidth)) {   // a card that only its shadow set apart gets a step in tone instead, or it would vanish
     const x = toLch(over(parse2(out.backgroundColor || css(back)), under)), u = toLch(under); if (Math.abs(x.l - u.l) < .025) out.backgroundColor = css(toRgb({ ...x, l: u.l > .5 ? u.l - .032 : u.l + .045 }));
   }
+  if (role === 'button' && out.backgroundColor && parse(s.color)) {                                    // light text on a button stays light: the button gives way a little instead
+    const words = colour(parse(s.color), k, 'text', page), light = lum(parse(s.color)) > .6 || k.main && toLch(parse2(out.backgroundColor)).l < .7, white = { r: 255, g: 255, b: 255, a: 1 }; let b = toLch(over(parse2(out.backgroundColor), under));
+    if (light && b.c > .05 && ratio(white, toRgb(b)) > 2.9) { while (ratio(white, toRgb(b)) < 4.55) b = { ...b, l: b.l - .01 }; out.backgroundColor = css(toRgb(b)); s = { ...s, keep: lum(words) > .7 ? words : white }; }
+  }
   const behind = out.backgroundColor ? over(parse2(out.backgroundColor), under) : back ? over(back, under) : under;
-  const t = parse(s.color); if (t && t.a) { const was = ratio(over(t, s.was || under), s.was || under), big = parseFloat(s.fontSize) >= 24, least = Math.min(Math.max(big ? 3 : 4.5, 0), Math.max(big ? 3 : 4.5, was)); out.color = css(readable(over(colour(t, k, 'text', page), behind), behind, least)); }
+  const t = parse(s.color); if (t && t.a) { const was = ratio(over(t, s.was || under), s.was || under), big = parseFloat(s.fontSize) >= 24, least = Math.min(Math.max(big ? 3 : 4.5, 0), Math.max(big ? 3 : 4.5, was)); out.color = css(readable(over(s.keep || colour(t, k, 'text', page), behind), behind, least)); }
   if (box) {
-    if (k.shadow !== 'keep') { const has = s.boxShadow && s.boxShadow !== 'none'; if (k.shadow === 'none') { if (has) out.boxShadow = 'none'; } else if (role !== 'input' && (has || role === 'button' || s.card)) out.boxShadow = SHADOW[k.shadow](role === 'button' ? k.depth * .6 : k.depth, k.dark ? 1 : 0, back && toLch(back).c > .05 ? back : { r: 90, g: 120, b: 255 }); }
-    const r = parseFloat(s.borderTopLeftRadius) || 0, h = s.height || 100, pill = r >= h / 2 - 1 && r > 0; if (k.round != null && !(pill && k.round >= 8)) out.borderRadius = px(mix(r, role === 'surface' ? k.round : Math.min(k.round, 14) * .75, k.mix));
-    const w = parseFloat(s.borderTopWidth) || 0; if (k.border != null && (w > 0 || role === 'surface' && s.card && k.border > 0 || k.border > 1)) { const nw = role === 'input' ? Math.max(1, k.border) : k.border; if (nw !== w) out.borderWidth = px(nw); if (nw) out.borderStyle = 'solid'; if (nw >= 2) out.borderColor = k.dark ? '#e8e8e8' : '#161616'; else if (nw) { const x = toLch(behind); out.borderColor = css(toRgb({ l: x.l > .5 ? x.l - .1 : x.l + .13, c: Math.min(x.c, .02), h: x.h, a: 1 })); } }
-    else if (w > 0) { const c = colour(parse(s.borderTopColor), k, 'line', page); if (c) out.borderColor = css(c); }
+    if (k.shadow !== 'keep') { const has = s.boxShadow && s.boxShadow !== 'none'; if (k.shadow === 'none') { if (has) out.boxShadow = 'none'; } else if (role !== 'input' && (has || role === 'button' || s.card)) out.boxShadow = SHADOW[k.shadow](role === 'button' ? k.depth * .6 : k.depth, (palette(k, page) || page).bg.l < .4 ? 1 : 0, back && toLch(back).c > .05 ? back : { r: 90, g: 120, b: 255 }); }
+    const r = parseFloat(s.borderTopLeftRadius) || 0, h = s.height || 100, pill = r >= h / 2 - 1 && r > 0; if (k.round != null && !(pill && k.round >= 8) && (role !== 'surface' || s.card || r > 0)) out.borderRadius = px(mix(r, role === 'surface' ? k.round : Math.min(k.round, 14) * .75, k.mix));
+    const w = parseFloat(s.borderTopWidth) || 0; if (k.border != null && !(s.lines > 0 && s.lines < 4) && (w > 0 || role === 'surface' && s.card && k.border > 0 || k.border > 1)) { const nw = role === 'input' ? Math.max(1, k.border) : k.border; if (nw !== w) out.borderWidth = px(nw); if (nw) out.borderStyle = 'solid'; if (nw >= 2) out.borderColor = css(toRgb((palette(k, page) || page).ink)); else if (nw) { const x = toLch(behind); out.borderColor = css(toRgb({ l: x.l > .5 ? x.l - .1 : x.l + .13, c: Math.min(x.c, .02), h: x.h, a: 1 })); } }
     if (k.space !== 1 && s.padding) out.padding = s.padding.split(' ').map(v => px(parseFloat(v) * (role === 'surface' ? k.space : mix(1, k.space, .45)))).join(' ');
   }
+  if (s.lines && !out.borderColor) { const c = colour(parse(s.line), k, 'line', page); if (c) out.borderColor = css(c); }
   if (s.gap && k.space !== 1) out.gap = s.gap.split(' ').map(v => /px/.test(v) ? px(parseFloat(v) * k.space) : v).join(' ');
   if (role === 'heading') { if (k.size !== 1) out.fontSize = px(parseFloat(s.fontSize) * k.size); if (k.tracking) out.letterSpacing = `${+k.tracking.toFixed(3)}em`; if (k.size > 1.2) out.lineHeight = '1.1'; }
   if ((role === 'heading' || role === 'button') && Math.abs(k.weight) >= 50) out.fontWeight = String(Math.round(Math.min(900, Math.max(300, +s.fontWeight + k.weight)) / 100) * 100);
   if (k.font && (role === 'heading' || k.font !== 'serif')) out.fontFamily = FONTS[k.font];
-  const same = { backgroundColor: css(bg || { r: 0, g: 0, b: 0, a: 0 }), color: t && css(t), padding: s.padding, gap: s.gap, borderRadius: s.borderTopLeftRadius, borderColor: parse(s.borderTopColor) && css(parse(s.borderTopColor)), borderStyle: s.borderTopStyle, backgroundImage: s.backgroundImage };
+  const same = { backgroundColor: css(bg || { r: 0, g: 0, b: 0, a: 0 }), color: t && css(t), padding: s.padding, gap: s.gap, borderRadius: s.borderTopLeftRadius, borderColor: s.line ? css(parse(s.line)) : parse(s.borderTopColor) && css(parse(s.borderTopColor)), borderStyle: s.borderTopStyle, backgroundImage: s.backgroundImage };
   const near = (a, b) => { const x = a && b && parse2(a), y = x && parse2(b); return x && y && x.a === y.a && Math.max(Math.abs(x.r - y.r), Math.abs(x.g - y.g), Math.abs(x.b - y.b)) < 3; };
   for (const p of Object.keys(out)) if (out[p] === same[p] || /olor/.test(p) && near(out[p], same[p])) delete out[p]; return { out, behind };
 }
-const parse2 = c => c[0] === '#' ? { r: parseInt(c.slice(1, 3), 16), g: parseInt(c.slice(3, 5), 16), b: parseInt(c.slice(5, 7), 16), a: 1 } : parse(c);
+export const parse2 = c => c[0] === '#' ? c.length < 6 ? parse2('#' + [...c.slice(1, 4)].map(x => x + x).join('')) : { r: parseInt(c.slice(1, 3), 16), g: parseInt(c.slice(3, 5), 16), b: parseInt(c.slice(5, 7), 16), a: 1 } : parse(c);

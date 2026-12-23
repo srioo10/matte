@@ -2,7 +2,7 @@
 // matte: an MCP server that turns "make it matte" into exact design values by letting you pick on your own page. No packages needed.
 import http from 'node:http'; import https from 'node:https'; import net from 'node:net'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { randomBytes, timingSafeEqual } from 'node:crypto'; import { spawn } from 'node:child_process'; import { createInterface } from 'node:readline'; import { fileURLToPath } from 'node:url';
-import { LOOKS, KNOBS, NOTHING, meaning, telling } from './looks.mjs';
+import { borrow, sources } from './borrow.mjs'; import { LOOKS, KNOBS, NOTHING, meaning, telling } from './looks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), KEPT = path.join(process.env.MATTE_HOME || path.join(os.homedir(), '.local/share/matte'), 'words.json');
 const learned = () => { try { return JSON.parse(fs.readFileSync(KEPT, 'utf8')); } catch { return {}; } };
@@ -28,7 +28,7 @@ function own(s, req, res) {
   if (url === 'next') { if (s.check) return json({ reload: true, page: s.pick.page }); s.tab = { at: Date.now(), json }; const t = setTimeout(() => json({}), 25000); s.tab.json = o => { clearTimeout(t); s.tab = null; json(o); }; res.on('close', () => { clearTimeout(t); if (s.tab?.json && !res.writableEnded) s.tab = null; }); return; }
   let body = ''; req.on('data', d => { body += d; if (body.length > 4e6) req.destroy(); }); req.on('end', () => {
     let o; try { o = JSON.parse(body); } catch { return json({ error: 'not json' }, 400); }
-    if (url === 'pick') { s.pick = o; if (!o.none) learn(s.said, o, s.looks.find(l => l.id === o.look)); s.wake.splice(0).forEach(f => f()); return json({ ok: true }); } if (url === 'measured') { s.measured = o; s.check = null; s.wake.splice(0).forEach(f => f()); return json({ ok: true }); } json({ error: 'what?' }, 404);
+    if (url === 'pick') { s.pick = o; if (!o.none) learn(s.said, o, s.looks.find(l => l.id === o.look) || { name: o.name, see: o.name, terms: o.look.split('+').map(i => s.looks.find(l => l.id === i)?.terms).filter(Boolean).join(', with the colours of: '), k: o.k }); s.wake.splice(0).forEach(f => f()); return json({ ok: true }); } if (url === 'measured') { s.measured = o; s.check = null; s.wake.splice(0).forEach(f => f()); return json({ ok: true }); } json({ error: 'what?' }, 404);
   });
 }
 function file(s, req, res) {
@@ -52,7 +52,7 @@ async function open(page, words, looks, said) {
   server.on('upgrade', (req, sock, head) => {                                                         // hot reload keeps working
     if (!s.to || !good(req)) return sock.destroy(); const up = net.connect(+s.to.port || 80, s.to.hostname.replace(/[[\]]/g, ''), () => { up.write(`${req.method} ${req.url} HTTP/1.1\r\n` + Object.entries({ ...req.headers, host: s.to.host, ...(req.headers.origin ? { origin: s.to.origin } : {}) }).map(([k, v]) => `${k}: ${v}`).join('\r\n') + '\r\n\r\n'); up.write(head); sock.pipe(up).pipe(sock); }); up.on('error', () => sock.destroy()); sock.on('error', () => up.destroy());
   });
-  await new Promise((ok, no) => server.on('error', no).listen(0, '127.0.0.1', ok)); server.unref(); s.server = server; s.port = server.address().port; s.url = `http://127.0.0.1:${s.port}${start}`; sessions.set(s.id, s); for (const [id, old] of sessions) if (sessions.size > 5) { old.server.close(); old.server.closeAllConnections(); sessions.delete(id); } else break; return s;
+  await new Promise((ok, no) => server.on('error', no).listen(0, '127.0.0.1', ok)); server.unref(); s.server = server; s.port = server.address().port; s.url = `http://127.0.0.1:${s.port}${start}`; sessions.set(s.id, s); for (const [id, old] of sessions) if (sessions.size > 40) { old.server.close(); old.server.closeAllConnections(); sessions.delete(id); } else break; return s;
 }
 
 // ---------- the tools ----------
@@ -66,15 +66,18 @@ function told(s) {
 }
 const short = v => v.startsWith('url(') ? 'fine grain, an SVG feTurbulence noise tile at low opacity' : v.length > 150 ? v.slice(0, 147) + '...' : v;
 const TOOLS = {
-  show_looks: ['Use this when someone asks for a look in words that can mean different things, like "matte", "premium", "cleaner" or "make it pop", before you write any CSS. It puts up to 4 meanings on their own running page and opens it, so they pick what they pictured instead of correcting your guess. Then call wait_for_pick.',
+  show_looks: ['Use this when someone asks for a look in words that can mean different things, like "matte", "premium", "cleaner" or "make it pop", before you write any CSS. It puts 4 meanings on their own running page and opens it, so they pick what they pictured instead of correcting your guess. Then call wait_for_pick. Bring 4 `looks` of your own in short knobs: read the page first, think of what these words make people picture (a place, a material, a brand, a time), and make the 4 clearly different from each other in colour and in shape, each with its own page, card, ink and main colours. Add `from` when they name a site, a template or a design file. Without either, matte uses its own list.',
     { page: { type: 'string', description: 'The page on this computer: http://localhost:3000/pricing, or the path of an HTML file or a folder' }, words: { type: 'string', description: 'What they said, in their own words' }, like: { type: 'array', items: { type: 'string', enum: Object.keys(LOOKS) }, description: 'Optional: which looks to show, if the words are unusual' },
-      looks: { type: 'array', description: `Optional: your own looks. Knobs: ${Object.entries(KNOBS).map(([k, v]) => `${k} (${v})`).join('; ')}`, items: { type: 'object', properties: { name: { type: 'string' }, see: { type: 'string', description: 'What they will see, in one plain sentence' }, knobs: { type: 'object' } }, required: ['name', 'see', 'knobs'] } } }, ['page', 'words'],
-    async ({ page, words, like = [], looks = [] }) => {
+      looks: { type: 'array', maxItems: 4, description: `Your own looks. Knobs: ${Object.entries(KNOBS).map(([k, v]) => `${k} (${v})`).join('; ')}`, items: { type: 'object', properties: { name: { type: 'string' }, see: { type: 'string', description: 'What they will see, in one plain sentence' }, knobs: { type: 'object' } }, required: ['name', 'see', 'knobs'] } },
+      from: { type: 'array', items: { type: 'string' }, description: 'Optional: up to 3 places to take the feel from (colours, corners, shadows, type, not the layout or the content): a website address, or the path of a template, a DESIGN.md, a skill or a style sheet. find_templates lists the ones on this computer' } }, ['page', 'words'],
+    async ({ page, words, like = [], looks = [], from = [] }) => {
       const known = learned(), all = { ...LOOKS, ...known.looks }, m = meaning(words, known), mine = looks.map((l, i) => ({ id: `own${i}`, name: String(l.name).slice(0, 60), see: String(l.see).slice(0, 160), k: Object.fromEntries(Object.entries(l.knobs || {}).filter(([k]) => k in NOTHING)) })), ids = [...new Set([...like.filter(id => LOOKS[id]), ...m.looks])];
-      if (!ids.length && !mine.length) return `"${words}" isn't in matte's dictionary, so you choose. Call show_looks again with \`like\` set to 4 of these that differ from each other, or with your own \`looks\`:\n${Object.keys(LOOKS).map(lookText).join('\n')}`;
-      const list = [...mine, ...ids.map(id => { const set = m.words.map(w => known.words?.[w]?.looks[id] > 0 && known.words[w].set?.[id]).find(Boolean); return { id, ...all[id], ...(set ? { before: true, strength: set.strength, tuned: set.tuned } : {}) }; })].slice(0, 4), s = await open(page, words, list, m.words.length ? m.words : telling(words));
+      const lent = await Promise.all(from.slice(0, 3).map(f => borrow(String(f)).catch(e => ({ error: `${f}: ${e.message}` })))), bad = lent.filter(l => l.error).map(l => l.error); lent.filter(l => !l.error).forEach((l, i) => mine.unshift({ id: `lent${i}`, name: l.name, see: l.see, terms: l.terms, k: l.k }));
+      if (!ids.length && !mine.length) return bad.length ? `Couldn't take a look from ${bad.join('; ')}` : `"${words}" isn't in matte's dictionary, so you choose. Call show_looks again with \`like\` set to 4 of these that differ from each other, or with your own \`looks\`:\n${Object.keys(LOOKS).map(lookText).join('\n')}`;
+      const old = ids.filter(id => m.words.some(w => known.words?.[w]?.looks[id] > 0)).slice(0, 1), list = [...ids.filter(id => old.includes(id)), ...mine.map(l => l.id), ...ids.filter(id => !old.includes(id))].map(id => mine.find(l => l.id === id) || (id => { const set = m.words.map(w => known.words?.[w]?.looks[id] > 0 && known.words[w].set?.[id]).find(Boolean); return { id, ...all[id], ...(set ? { before: true, strength: set.strength, tuned: set.tuned } : {}) }; })(id)).slice(0, 4), s = await open(page, words, list, m.words.length ? m.words : telling(words));
       if (!process.env.MATTE_NO_OPEN) spawn(process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer' : 'xdg-open', [s.url], { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
-      return `id: ${s.id}\nTheir page is open at ${s.url} with ${list.length} looks on it: ${list.map(l => l.name + (l.before ? ' (their pick last time)' : '')).join(', ')}.\nGive them that link and say they can pick one there. Then call wait_for_pick. Don't write any CSS yet.`; }],
+      return `id: ${s.id}\nTheir page is open at ${s.url} with ${list.length} looks on it: ${list.map(l => l.name + (l.before ? ' (their pick last time)' : '')).join(', ')}.\nGive them that link and say they can pick one there. Then call wait_for_pick. Don't write any CSS yet.${bad.length ? `\nCouldn't take a look from ${bad.join('; ')}` : ''}`; }],
+  find_templates: ['Lists the templates, design skills and DESIGN.md files on this computer whose look can be borrowed with show_looks `from`.', { project: { type: 'string', description: 'Optional: the project folder' } }, [], async ({ project }) => { const s = sources(project ? path.resolve(project) : process.cwd()); return s.length ? s.map(x => `${x.path}\n  ${x.see}`).join('\n') : 'None found. Use a website address instead, or make your own looks.'; }],
   wait_for_pick: ['Waits until they have picked a look and gives you the exact values. If they are still looking, call it again.', { id: { type: 'string' } }, [], async ({ id }) => { const s = get(id); return await wait(s, () => s.pick, +process.env.MATTE_WAIT || 50000) ? told(s) : 'Still choosing. Call wait_for_pick again.'; }],
   check_page: ['After you have written the code for the picked look, this measures the real page and lists what differs from the pick. Fix those and check again.', { id: { type: 'string' } }, [], async ({ id }) => {
     const s = get(id); if (!s.pick || s.pick.none) return 'No look has been picked yet.'; s.measured = null; s.check = s.pick.rules; s.tab?.json({ reload: true, page: s.pick.page });
@@ -85,6 +88,7 @@ const TOOLS = {
 
 // ---------- MCP over stdin and stdout, the 2026-07-28 way and the older one with a handshake ----------
 const NEW = '2026-07-28', OLD = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], INFO = { name: 'matte', version: '0.1.0' };
+export const about = name => ({ name, description: TOOLS[name][0], inputSchema: { type: 'object', properties: TOOLS[name][1], required: TOOLS[name][2] } });
 export async function answer(m) {
   const p = m.params || {}, asked = p._meta?.['io.modelcontextprotocol/protocolVersion'], modern = asked != null, done = r => ({ jsonrpc: '2.0', id: m.id, result: modern ? { resultType: 'complete', ...r } : r }), fail = (code, message, data) => ({ jsonrpc: '2.0', id: m.id, error: { code, message, ...(data ? { data } : {}) } });
   if (m.id === undefined) return; if (modern && asked !== NEW) return fail(-32022, 'Unsupported protocol version', { supported: [NEW], requested: asked });

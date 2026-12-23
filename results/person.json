@@ -1,0 +1,318 @@
+[
+ {
+  "words": "Give it a cozy cabin kind of feel",
+  "page": "article",
+  "without": [
+   0.5062,
+   0.9355,
+   0.6897,
+   0.9275
+  ],
+  "tokens": {
+   "without": [
+    2319,
+    2803,
+    2787,
+    2891
+   ],
+   "with": [
+    11826
+   ]
+  },
+  "shown": [
+   {
+    "look": "warmth",
+    "l": 0,
+    "s": 60,
+    "far": 1.0342
+   },
+   {
+    "look": "warmth",
+    "l": 0,
+    "s": 100,
+    "far": 1.1233
+   },
+   {
+    "look": "warmth",
+    "l": 0,
+    "s": 140,
+    "far": 1.1991
+   },
+   {
+    "look": "paper",
+    "l": 1,
+    "s": 60,
+    "far": 0.7666
+   },
+   {
+    "look": "paper",
+    "l": 1,
+    "s": 100,
+    "far": 0.6754
+   },
+   {
+    "look": "paper",
+    "l": 1,
+    "s": 140,
+    "far": 0.662
+   },
+   {
+    "look": "friendly",
+    "l": 2,
+    "s": 60,
+    "far": 2.9418
+   },
+   {
+    "look": "friendly",
+    "l": 2,
+    "s": 100,
+    "far": 3.3342
+   },
+   {
+    "look": "friendly",
+    "l": 2,
+    "s": 140,
+    "far": 3.5114
+   },
+   {
+    "look": "retro",
+    "l": 3,
+    "s": 60,
+    "far": 1.1055
+   },
+   {
+    "look": "retro",
+    "l": 3,
+    "s": 100,
+    "far": 1.1841
+   },
+   {
+    "look": "retro",
+    "l": 3,
+    "s": 140,
+    "far": 1.2198
+   }
+  ],
+  "pick": {
+   "look": "paper",
+   "l": 1,
+   "s": 140,
+   "far": 0.662
+  },
+  "told": "They picked \"Paper matte\" at 140% for \"Give it a cozy cabin kind of feel\".\nIn design words: warm off-white surfaces, fine grain, hairline borders, no elevation.\n\nKnobs: flat 1, chroma 0.47, light -0.02, warm 1.12, contrast 0.96, shadow none, border 1, grain 0.77\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(248, 248, 244) -> #f5eee2\n  color: rgb(41, 45, 42) -> #312d27\n  background-image: none -> fine grain, an SVG feTurbulence noise tile at low opacity\nmain.article > p (text, 3 of them)\n  color: rgb(41, 45, 42) -> #312d27\npre.code-box (surface)\n  background-color: rgb(255, 255, 255) -> #f5eee2\n  color: rgb(70, 82, 72) -> #564e42\n  border-color: rgb(225, 226, 220) -> #d4cdc2\ndiv.related-grid (layout)\n  color: rgb(41, 45, 42) -> #312d27\nsection.newsletter (surface)\n  background-color: rgb(240, 242, 235) -> #f0e9de\n  color: rgb(41, 45, 42) -> #312d27\n  border-color: rgb(225, 226, 220) -> #cfc8be\narticle.post-card (surface, 3 of them)\n  background-color: rgb(255, 255, 255) -> #f5eee2\n  border-color: rgb(225, 226, 220) -> #d4cdc2\nmain.article > h1 (heading)\n  color: rgb(41, 45, 42) -> #312d27\nmain.article > blockquote (text)\n  color: rgb(77, 88, 76) -> #5c5446\ndiv.form-row (layout)\n  color: rgb(41, 45, 42) -> #312d27\n#related-title (heading)\n  color: rgb(41, 45, 42) -> #312d27\ndiv.form-row > input (input)\n  background-color: rgb(255, 255, 255) -> #f5eee2\n  border-color: rgb(205, 208, 199) -> #d4cdc2\narticle.post-card > p (text, 3 of them)\n  color: rgb(116, 120, 112) -> #6e6962\nsection.newsletter > p (text)\n  color: rgb(98, 103, 95) -> #69645c\ndiv.eyebrow (text)\n  color: rgb(102, 125, 101) -> #636c62\ndiv.byline (text)\n  color: rgb(115, 119, 112) -> #6c6862\nnav.nav (layout)\n  color: rgb(101, 106, 100) -> #6c6761\ndiv.form-row > button (button)\n  background-color: rgb(67, 91, 69) -> #4c574d\n  color: rgb(255, 255, 255) -> #fcf7ef\na.brand (text)\n  color: rgb(41, 45, 42) -> #312d27\narticle.post-card > span (text, 3 of them)\n  color: rgb(120, 133, 113) -> #716655\ndiv.byline > strong (text)\n  color: rgb(52, 57, 52) -> #3c3932\n\n\nWhen the code is written, call check_page with id \"0ba6f8c2\".",
+  "with": 0.662
+ },
+ {
+  "words": "Make it look calmer, not so busy",
+  "page": "article",
+  "without": [
+   1.0368,
+   0.7765,
+   1.0252,
+   0.8144
+  ],
+  "tokens": {
+   "without": [
+    2507,
+    3172,
+    3257,
+    3361
+   ],
+   "with": [
+    11532
+   ]
+  },
+  "shown": [
+   {
+    "look": "quiet",
+    "l": 0,
+    "s": 60,
+    "far": 1.4608
+   },
+   {
+    "look": "quiet",
+    "l": 0,
+    "s": 100,
+    "far": 1.4421
+   },
+   {
+    "look": "quiet",
+    "l": 0,
+    "s": 140,
+    "far": 1.4375
+   },
+   {
+    "look": "airy",
+    "l": 1,
+    "s": 60,
+    "far": 1.7123
+   },
+   {
+    "look": "airy",
+    "l": 1,
+    "s": 100,
+    "far": 1.9221
+   },
+   {
+    "look": "airy",
+    "l": 1,
+    "s": 140,
+    "far": 2.1461
+   },
+   {
+    "look": "pastel",
+    "l": 2,
+    "s": 60,
+    "far": 1.6611
+   },
+   {
+    "look": "pastel",
+    "l": 2,
+    "s": 100,
+    "far": 1.9005
+   },
+   {
+    "look": "pastel",
+    "l": 2,
+    "s": 140,
+    "far": 1.9864
+   },
+   {
+    "look": "swiss",
+    "l": 3,
+    "s": 60,
+    "far": 3.4332
+   },
+   {
+    "look": "swiss",
+    "l": 3,
+    "s": 100,
+    "far": 3.9324
+   },
+   {
+    "look": "swiss",
+    "l": 3,
+    "s": 140,
+    "far": 4.2438
+   }
+  ],
+  "pick": {
+   "look": "quiet",
+   "l": 0,
+   "s": 140,
+   "far": 1.4375
+  },
+  "told": "They picked \"Quiet\" at 140% for \"Make it look calmer, not so busy\".\nIn design words: low chroma, softer contrast, fewer borders and shadows.\n\nKnobs: flat 1, chroma 0.37, contrast 0.89, shadow none, border 0, weight -140\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  color: rgb(41, 45, 42) -> #313231\nmain.article > p (text, 3 of them)\n  color: rgb(41, 45, 42) -> #313231\npre.code-box (surface)\n  color: rgb(70, 82, 72) -> #4e524e\n  border-width: 1px -> 0px\ndiv.related-grid (layout)\n  color: rgb(41, 45, 42) -> #313231\nsection.newsletter (surface)\n  background-color: rgb(240, 242, 235) -> #f1f1ef\n  color: rgb(41, 45, 42) -> #313231\n  border-width: 1px -> 0px\narticle.post-card (surface, 3 of them)\n  border-width: 1px -> 0px\nmain.article > h1 (heading)\n  color: rgb(41, 45, 42) -> #313231\n  font-weight: 700 -> 600\nmain.article > blockquote (text)\n  color: rgb(77, 88, 76) -> #535753\narticle.post-card > h3 (heading, 3 of them)\n  font-weight: 700 -> 600\ndiv.form-row (layout)\n  color: rgb(41, 45, 42) -> #313231\n#related-title (heading)\n  color: rgb(41, 45, 42) -> #313231\n  font-weight: 700 -> 600\n#newsletter-title (heading)\n  font-weight: 700 -> 600\ndiv.form-row > input (input)\n  border-color: rgb(205, 208, 199) -> #dedede\narticle.post-card > p (text, 3 of them)\n  color: rgb(116, 120, 112) -> #737572\nsection.newsletter > p (text)\n  color: rgb(98, 103, 95) -> #646663\ndiv.eyebrow (text)\n  color: rgb(102, 125, 101) -> #687067\ndiv.byline (text)\n  color: rgb(115, 119, 112) -> #6c6e6b\ndiv.form-row > button (button)\n  background-color: rgb(67, 91, 69) -> #4e574e\n  color: rgb(255, 255, 255) -> #ececec\n  font-weight: 400 -> 300\na.brand (text)\n  color: rgb(41, 45, 42) -> #313231\narticle.post-card > span (text, 3 of them)\n  color: rgb(120, 133, 113) -> #6f736c\ndiv.byline > strong (text)\n  color: rgb(52, 57, 52) -> #3b3d3b\n\n\nWhen the code is written, call check_page with id \"bb941f0e\".",
+  "with": 1.4375
+ },
+ {
+  "words": "Make this look like a boutique hotel",
+  "page": "shop",
+  "without": [
+   0.3615,
+   0.7952,
+   0.2268,
+   0.6933
+  ],
+  "tokens": {
+   "without": [
+    1670,
+    2491,
+    2475,
+    2494
+   ],
+   "with": [
+    632,
+    9619
+   ]
+  },
+  "like": [
+   "luxe",
+   "paper",
+   "editorial",
+   "warmth"
+  ],
+  "shown": [
+   {
+    "look": "luxe",
+    "l": 0,
+    "s": 60,
+    "far": 0.7974
+   },
+   {
+    "look": "luxe",
+    "l": 0,
+    "s": 100,
+    "far": 0.6961
+   },
+   {
+    "look": "luxe",
+    "l": 0,
+    "s": 140,
+    "far": 0.7545
+   },
+   {
+    "look": "paper",
+    "l": 1,
+    "s": 60,
+    "far": 1.0292
+   },
+   {
+    "look": "paper",
+    "l": 1,
+    "s": 100,
+    "far": 1.038
+   },
+   {
+    "look": "paper",
+    "l": 1,
+    "s": 140,
+    "far": 1.059
+   },
+   {
+    "look": "editorial",
+    "l": 2,
+    "s": 60,
+    "far": 0.8872
+   },
+   {
+    "look": "editorial",
+    "l": 2,
+    "s": 100,
+    "far": 0.8549
+   },
+   {
+    "look": "editorial",
+    "l": 2,
+    "s": 140,
+    "far": 0.8555
+   },
+   {
+    "look": "warmth",
+    "l": 3,
+    "s": 60,
+    "far": 1.0354
+   },
+   {
+    "look": "warmth",
+    "l": 3,
+    "s": 100,
+    "far": 1.0895
+   },
+   {
+    "look": "warmth",
+    "l": 3,
+    "s": 140,
+    "far": 1.1041
+   }
+  ],
+  "pick": {
+   "look": "luxe",
+   "l": 0,
+   "s": 100,
+   "far": 0.6961
+  },
+  "told": "They picked \"Quiet luxury\" at 100% for \"Make this look like a boutique hotel\".\nIn design words: serif headings, generous white space, near-monochrome, hairlines.\n\nKnobs: flat 1, chroma 0.35, warm 0.35, shadow none, round 0, border 1, space 1.45, size 1.15, weight -200, font serif\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(255, 255, 255) -> #fefbf7\n  color: rgb(28, 36, 48) -> #2a2215\nsection.hero (surface)\n  background-image: linear-gradient(120deg, rgb(230, 255, 246), rgb(223, 241, 255)) -> none\n  background-color: rgba(0, 0, 0, 0) -> #fbf2e2\n  padding: 72px 40px -> 104.4px 58px\n#plants (layout)\n  gap: 20px -> 29px\narticle.card (surface, 3 of them)\n  background-color: rgb(255, 255, 255) -> #fefbf7\n  box-shadow: rgba(20, 40, 60, 0.14) 0px 6px 18px 0px -> none\n  border-radius: 10px -> 0px\n  border-width: 0px -> 1px\n  border-style: none -> solid\n  border-color: rgb(28, 36, 48) -> #dddad6\n  padding: 20px -> 29px\nform (layout)\n  gap: 10px -> 14.5px\nheader (layout)\n  gap: 24px -> 34.8px\nsection.hero > h1 (heading)\n  font-size: 44px -> 50.6px\n  font-weight: 700 -> 500\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\narticle.card > p (text, 3 of them)\n  color: rgb(91, 102, 117) -> #6d6454\narticle.card > h3 (heading, 3 of them)\n  font-size: 20px -> 23px\n  font-weight: 700 -> 500\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\nsection.hero > p (text)\n  color: rgb(74, 85, 99) -> #5c5343\nbutton.btn (button, 2 of them)\n  background-image: linear-gradient(rgb(23, 163, 127), rgb(15, 123, 95)) -> none\n  background-color: rgba(0, 0, 0, 0) -> #648276\n  color: rgb(255, 255, 255) -> #0d0d0d\n  box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 6px 0px -> none\n  border-radius: 8px -> 0px\n  padding: 12px 20px -> 14.43px 24.05px\n  font-weight: 600 -> 400\nform > input (input)\n  background-color: rgb(255, 255, 255) -> #fefbf7\n  border-radius: 8px -> 0px\n  border-color: rgb(197, 204, 212) -> #dddad6\n  padding: 11px 12px -> 13.23px 14.43px\nspan.price (text, 3 of them)\n  color: rgb(15, 123, 95) -> #557065\n\n\nWhen the code is written, call check_page with id \"2b5ce5c4\".",
+  "with": 0.6961
+ }
+]
