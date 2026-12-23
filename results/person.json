@@ -1,318 +1,3627 @@
 [
  {
-  "words": "Give it a cozy cabin kind of feel",
-  "page": "article",
+  "words": "Can you make it feel less corporate",
+  "page": "dashboard",
   "without": [
-   0.5062,
-   0.9355,
-   0.6897,
-   0.9275
+   1.0522,
+   0.2436,
+   0.2055,
+   0.2517
   ],
   "tokens": {
    "without": [
-    2319,
-    2803,
-    2787,
-    2891
+    2647,
+    3433,
+    3806,
+    3511
    ],
    "with": [
-    11826
+    6621,
+    3628
    ]
   },
+  "looks": [
+   {
+    "name": "Friendly studio",
+    "see": "A warmer, more approachable dashboard with soft shapes and inviting colour.",
+    "knobs": {
+     "page": "#f6f1e9",
+     "card": "#fffdf8",
+     "ink": "#302f2b",
+     "main": "#cf684e",
+     "flat": 0.8,
+     "chroma": 1.15,
+     "warm": 0.9,
+     "round": 18,
+     "shadow": "soft",
+     "depth": 0.25,
+     "font": "round",
+     "space": 1.05
+    }
+   },
+   {
+    "name": "Field notes",
+    "see": "An earthy, paper-like workspace with ink-inspired details and a handmade feel.",
+    "knobs": {
+     "page": "#e9e4d8",
+     "card": "#f7f3e8",
+     "ink": "#29352d",
+     "main": "#728354",
+     "flat": 0.9,
+     "chroma": 0.85,
+     "warm": 1,
+     "round": 5,
+     "shadow": "none",
+     "grain": 0.3,
+     "font": "serif",
+     "tracking": -0.02
+    }
+   },
+   {
+    "name": "Creative night",
+    "see": "A playful dark canvas with vivid accents and more expressive, rounded surfaces.",
+    "knobs": {
+     "page": "#171525",
+     "card": "#242139",
+     "ink": "#f4efff",
+     "main": "#c18aff",
+     "flat": 0.55,
+     "chroma": 1.35,
+     "round": 20,
+     "shadow": "glow",
+     "depth": 0.35,
+     "font": "round",
+     "space": 1.08
+    }
+   },
+   {
+    "name": "Editorial journal",
+    "see": "A bright, magazine-like dashboard with generous breathing room and confident typography.",
+    "knobs": {
+     "page": "#f2f0eb",
+     "card": "#fffefa",
+     "ink": "#252525",
+     "main": "#b95439",
+     "flat": 1,
+     "chroma": 0.9,
+     "warm": 0.65,
+     "round": 2,
+     "shadow": "none",
+     "font": "serif",
+     "space": 1.15,
+     "size": 1.12,
+     "tracking": -0.035
+    }
+   }
+  ],
   "shown": [
    {
-    "look": "warmth",
+    "look": "Friendly studio",
     "l": 0,
+    "k": 0,
     "s": 60,
-    "far": 1.0342
+    "far": 0.4407
    },
    {
-    "look": "warmth",
+    "look": "Friendly studio",
     "l": 0,
+    "k": 0,
     "s": 100,
-    "far": 1.1233
+    "far": 0.4588
    },
    {
-    "look": "warmth",
+    "look": "Friendly studio",
     "l": 0,
+    "k": 0,
     "s": 140,
-    "far": 1.1991
+    "far": 0.4652
    },
    {
-    "look": "paper",
-    "l": 1,
+    "look": "Friendly studio / Field notes",
+    "l": 0,
+    "k": 1,
     "s": 60,
-    "far": 0.7666
+    "far": 0.4664
    },
    {
-    "look": "paper",
-    "l": 1,
+    "look": "Friendly studio / Field notes",
+    "l": 0,
+    "k": 1,
     "s": 100,
-    "far": 0.6754
+    "far": 0.4845
    },
    {
-    "look": "paper",
-    "l": 1,
+    "look": "Friendly studio / Field notes",
+    "l": 0,
+    "k": 1,
     "s": 140,
-    "far": 0.662
+    "far": 0.4909
    },
    {
-    "look": "friendly",
-    "l": 2,
+    "look": "Friendly studio / Creative night",
+    "l": 0,
+    "k": 2,
     "s": 60,
-    "far": 2.9418
+    "far": 1.2287
    },
    {
-    "look": "friendly",
-    "l": 2,
+    "look": "Friendly studio / Creative night",
+    "l": 0,
+    "k": 2,
     "s": 100,
-    "far": 3.3342
+    "far": 1.2527
    },
    {
-    "look": "friendly",
-    "l": 2,
+    "look": "Friendly studio / Creative night",
+    "l": 0,
+    "k": 2,
     "s": 140,
-    "far": 3.5114
+    "far": 1.2565
    },
    {
-    "look": "retro",
-    "l": 3,
+    "look": "Friendly studio / Editorial journal",
+    "l": 0,
+    "k": 3,
     "s": 60,
-    "far": 1.1055
+    "far": 0.4636
    },
    {
-    "look": "retro",
-    "l": 3,
+    "look": "Friendly studio / Editorial journal",
+    "l": 0,
+    "k": 3,
     "s": 100,
-    "far": 1.1841
+    "far": 0.4816
    },
    {
-    "look": "retro",
-    "l": 3,
+    "look": "Friendly studio / Editorial journal",
+    "l": 0,
+    "k": 3,
     "s": 140,
-    "far": 1.2198
+    "far": 0.488
+   },
+   {
+    "look": "Field notes / Friendly studio",
+    "l": 1,
+    "k": 0,
+    "s": 60,
+    "far": 0.2707
+   },
+   {
+    "look": "Field notes / Friendly studio",
+    "l": 1,
+    "k": 0,
+    "s": 100,
+    "far": 0.2787
+   },
+   {
+    "look": "Field notes / Friendly studio",
+    "l": 1,
+    "k": 0,
+    "s": 140,
+    "far": 0.2787
+   },
+   {
+    "look": "Field notes",
+    "l": 1,
+    "k": 1,
+    "s": 60,
+    "far": 0.2965
+   },
+   {
+    "look": "Field notes",
+    "l": 1,
+    "k": 1,
+    "s": 100,
+    "far": 0.3045
+   },
+   {
+    "look": "Field notes",
+    "l": 1,
+    "k": 1,
+    "s": 140,
+    "far": 0.3045
+   },
+   {
+    "look": "Field notes / Creative night",
+    "l": 1,
+    "k": 2,
+    "s": 60,
+    "far": 1.0074
+   },
+   {
+    "look": "Field notes / Creative night",
+    "l": 1,
+    "k": 2,
+    "s": 100,
+    "far": 1.0154
+   },
+   {
+    "look": "Field notes / Creative night",
+    "l": 1,
+    "k": 2,
+    "s": 140,
+    "far": 1.0153
+   },
+   {
+    "look": "Field notes / Editorial journal",
+    "l": 1,
+    "k": 3,
+    "s": 60,
+    "far": 0.2936
+   },
+   {
+    "look": "Field notes / Editorial journal",
+    "l": 1,
+    "k": 3,
+    "s": 100,
+    "far": 0.3016
+   },
+   {
+    "look": "Field notes / Editorial journal",
+    "l": 1,
+    "k": 3,
+    "s": 140,
+    "far": 0.3016
+   },
+   {
+    "look": "Creative night / Friendly studio",
+    "l": 2,
+    "k": 0,
+    "s": 60,
+    "far": 0.4698
+   },
+   {
+    "look": "Creative night / Friendly studio",
+    "l": 2,
+    "k": 0,
+    "s": 100,
+    "far": 0.4961
+   },
+   {
+    "look": "Creative night / Friendly studio",
+    "l": 2,
+    "k": 0,
+    "s": 140,
+    "far": 0.5071
+   },
+   {
+    "look": "Creative night / Field notes",
+    "l": 2,
+    "k": 1,
+    "s": 60,
+    "far": 0.4955
+   },
+   {
+    "look": "Creative night / Field notes",
+    "l": 2,
+    "k": 1,
+    "s": 100,
+    "far": 0.5218
+   },
+   {
+    "look": "Creative night / Field notes",
+    "l": 2,
+    "k": 1,
+    "s": 140,
+    "far": 0.5329
+   },
+   {
+    "look": "Creative night",
+    "l": 2,
+    "k": 2,
+    "s": 60,
+    "far": 1.2045
+   },
+   {
+    "look": "Creative night",
+    "l": 2,
+    "k": 2,
+    "s": 100,
+    "far": 1.2307
+   },
+   {
+    "look": "Creative night",
+    "l": 2,
+    "k": 2,
+    "s": 140,
+    "far": 1.2416
+   },
+   {
+    "look": "Creative night / Editorial journal",
+    "l": 2,
+    "k": 3,
+    "s": 60,
+    "far": 0.4926
+   },
+   {
+    "look": "Creative night / Editorial journal",
+    "l": 2,
+    "k": 3,
+    "s": 100,
+    "far": 0.5189
+   },
+   {
+    "look": "Creative night / Editorial journal",
+    "l": 2,
+    "k": 3,
+    "s": 140,
+    "far": 0.5299
+   },
+   {
+    "look": "Editorial journal / Friendly studio",
+    "l": 3,
+    "k": 0,
+    "s": 60,
+    "far": 0.274
+   },
+   {
+    "look": "Editorial journal / Friendly studio",
+    "l": 3,
+    "k": 0,
+    "s": 100,
+    "far": 0.2867
+   },
+   {
+    "look": "Editorial journal / Friendly studio",
+    "l": 3,
+    "k": 0,
+    "s": 140,
+    "far": 0.2877
+   },
+   {
+    "look": "Editorial journal / Field notes",
+    "l": 3,
+    "k": 1,
+    "s": 60,
+    "far": 0.2999
+   },
+   {
+    "look": "Editorial journal / Field notes",
+    "l": 3,
+    "k": 1,
+    "s": 100,
+    "far": 0.3127
+   },
+   {
+    "look": "Editorial journal / Field notes",
+    "l": 3,
+    "k": 1,
+    "s": 140,
+    "far": 0.3138
+   },
+   {
+    "look": "Editorial journal / Creative night",
+    "l": 3,
+    "k": 2,
+    "s": 60,
+    "far": 1.0119
+   },
+   {
+    "look": "Editorial journal / Creative night",
+    "l": 3,
+    "k": 2,
+    "s": 100,
+    "far": 1.0253
+   },
+   {
+    "look": "Editorial journal / Creative night",
+    "l": 3,
+    "k": 2,
+    "s": 140,
+    "far": 1.027
+   },
+   {
+    "look": "Editorial journal",
+    "l": 3,
+    "k": 3,
+    "s": 60,
+    "far": 0.2969
+   },
+   {
+    "look": "Editorial journal",
+    "l": 3,
+    "k": 3,
+    "s": 100,
+    "far": 0.3096
+   },
+   {
+    "look": "Editorial journal",
+    "l": 3,
+    "k": 3,
+    "s": 140,
+    "far": 0.3106
    }
   ],
   "pick": {
-   "look": "paper",
+   "look": "Field notes / Friendly studio",
    "l": 1,
-   "s": 140,
-   "far": 0.662
+   "k": 0,
+   "s": 60,
+   "far": 0.2707
   },
-  "told": "They picked \"Paper matte\" at 140% for \"Give it a cozy cabin kind of feel\".\nIn design words: warm off-white surfaces, fine grain, hairline borders, no elevation.\n\nKnobs: flat 1, chroma 0.47, light -0.02, warm 1.12, contrast 0.96, shadow none, border 1, grain 0.77\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(248, 248, 244) -> #f5eee2\n  color: rgb(41, 45, 42) -> #312d27\n  background-image: none -> fine grain, an SVG feTurbulence noise tile at low opacity\nmain.article > p (text, 3 of them)\n  color: rgb(41, 45, 42) -> #312d27\npre.code-box (surface)\n  background-color: rgb(255, 255, 255) -> #f5eee2\n  color: rgb(70, 82, 72) -> #564e42\n  border-color: rgb(225, 226, 220) -> #d4cdc2\ndiv.related-grid (layout)\n  color: rgb(41, 45, 42) -> #312d27\nsection.newsletter (surface)\n  background-color: rgb(240, 242, 235) -> #f0e9de\n  color: rgb(41, 45, 42) -> #312d27\n  border-color: rgb(225, 226, 220) -> #cfc8be\narticle.post-card (surface, 3 of them)\n  background-color: rgb(255, 255, 255) -> #f5eee2\n  border-color: rgb(225, 226, 220) -> #d4cdc2\nmain.article > h1 (heading)\n  color: rgb(41, 45, 42) -> #312d27\nmain.article > blockquote (text)\n  color: rgb(77, 88, 76) -> #5c5446\ndiv.form-row (layout)\n  color: rgb(41, 45, 42) -> #312d27\n#related-title (heading)\n  color: rgb(41, 45, 42) -> #312d27\ndiv.form-row > input (input)\n  background-color: rgb(255, 255, 255) -> #f5eee2\n  border-color: rgb(205, 208, 199) -> #d4cdc2\narticle.post-card > p (text, 3 of them)\n  color: rgb(116, 120, 112) -> #6e6962\nsection.newsletter > p (text)\n  color: rgb(98, 103, 95) -> #69645c\ndiv.eyebrow (text)\n  color: rgb(102, 125, 101) -> #636c62\ndiv.byline (text)\n  color: rgb(115, 119, 112) -> #6c6862\nnav.nav (layout)\n  color: rgb(101, 106, 100) -> #6c6761\ndiv.form-row > button (button)\n  background-color: rgb(67, 91, 69) -> #4c574d\n  color: rgb(255, 255, 255) -> #fcf7ef\na.brand (text)\n  color: rgb(41, 45, 42) -> #312d27\narticle.post-card > span (text, 3 of them)\n  color: rgb(120, 133, 113) -> #716655\ndiv.byline > strong (text)\n  color: rgb(52, 57, 52) -> #3c3932\n\n\nWhen the code is written, call check_page with id \"0ba6f8c2\".",
-  "with": 0.662
- },
- {
-  "words": "Make it look calmer, not so busy",
-  "page": "article",
-  "without": [
-   1.0368,
-   0.7765,
-   1.0252,
-   0.8144
-  ],
-  "tokens": {
-   "without": [
-    2507,
-    3172,
-    3257,
-    3361
-   ],
-   "with": [
-    11532
-   ]
-  },
-  "shown": [
-   {
-    "look": "quiet",
-    "l": 0,
-    "s": 60,
-    "far": 1.4608
-   },
-   {
-    "look": "quiet",
-    "l": 0,
-    "s": 100,
-    "far": 1.4421
-   },
-   {
-    "look": "quiet",
-    "l": 0,
-    "s": 140,
-    "far": 1.4375
-   },
-   {
-    "look": "airy",
-    "l": 1,
-    "s": 60,
-    "far": 1.7123
-   },
-   {
-    "look": "airy",
-    "l": 1,
-    "s": 100,
-    "far": 1.9221
-   },
-   {
-    "look": "airy",
-    "l": 1,
-    "s": 140,
-    "far": 2.1461
-   },
-   {
-    "look": "pastel",
-    "l": 2,
-    "s": 60,
-    "far": 1.6611
-   },
-   {
-    "look": "pastel",
-    "l": 2,
-    "s": 100,
-    "far": 1.9005
-   },
-   {
-    "look": "pastel",
-    "l": 2,
-    "s": 140,
-    "far": 1.9864
-   },
-   {
-    "look": "swiss",
-    "l": 3,
-    "s": 60,
-    "far": 3.4332
-   },
-   {
-    "look": "swiss",
-    "l": 3,
-    "s": 100,
-    "far": 3.9324
-   },
-   {
-    "look": "swiss",
-    "l": 3,
-    "s": 140,
-    "far": 4.2438
-   }
-  ],
-  "pick": {
-   "look": "quiet",
-   "l": 0,
-   "s": 140,
-   "far": 1.4375
-  },
-  "told": "They picked \"Quiet\" at 140% for \"Make it look calmer, not so busy\".\nIn design words: low chroma, softer contrast, fewer borders and shadows.\n\nKnobs: flat 1, chroma 0.37, contrast 0.89, shadow none, border 0, weight -140\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  color: rgb(41, 45, 42) -> #313231\nmain.article > p (text, 3 of them)\n  color: rgb(41, 45, 42) -> #313231\npre.code-box (surface)\n  color: rgb(70, 82, 72) -> #4e524e\n  border-width: 1px -> 0px\ndiv.related-grid (layout)\n  color: rgb(41, 45, 42) -> #313231\nsection.newsletter (surface)\n  background-color: rgb(240, 242, 235) -> #f1f1ef\n  color: rgb(41, 45, 42) -> #313231\n  border-width: 1px -> 0px\narticle.post-card (surface, 3 of them)\n  border-width: 1px -> 0px\nmain.article > h1 (heading)\n  color: rgb(41, 45, 42) -> #313231\n  font-weight: 700 -> 600\nmain.article > blockquote (text)\n  color: rgb(77, 88, 76) -> #535753\narticle.post-card > h3 (heading, 3 of them)\n  font-weight: 700 -> 600\ndiv.form-row (layout)\n  color: rgb(41, 45, 42) -> #313231\n#related-title (heading)\n  color: rgb(41, 45, 42) -> #313231\n  font-weight: 700 -> 600\n#newsletter-title (heading)\n  font-weight: 700 -> 600\ndiv.form-row > input (input)\n  border-color: rgb(205, 208, 199) -> #dedede\narticle.post-card > p (text, 3 of them)\n  color: rgb(116, 120, 112) -> #737572\nsection.newsletter > p (text)\n  color: rgb(98, 103, 95) -> #646663\ndiv.eyebrow (text)\n  color: rgb(102, 125, 101) -> #687067\ndiv.byline (text)\n  color: rgb(115, 119, 112) -> #6c6e6b\ndiv.form-row > button (button)\n  background-color: rgb(67, 91, 69) -> #4e574e\n  color: rgb(255, 255, 255) -> #ececec\n  font-weight: 400 -> 300\na.brand (text)\n  color: rgb(41, 45, 42) -> #313231\narticle.post-card > span (text, 3 of them)\n  color: rgb(120, 133, 113) -> #6f736c\ndiv.byline > strong (text)\n  color: rgb(52, 57, 52) -> #3b3d3b\n\n\nWhen the code is written, call check_page with id \"bb941f0e\".",
-  "with": 1.4375
+  "told": "They picked \"Field notes with the colours of Friendly studio\" at 60% for \"Can you make it feel less corporate\".\nIn design words: Field notes with the colours of Friendly studio.\n\nKnobs: flat 0.54, chroma 1.09, warm 0.54, shadow none, round 5, grain 0.18, tracking -0.01, font serif, page #f6f1e9, card #fffdf8, ink #302f2b, main #cf684e\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(13, 17, 23) -> #f6f1e9\n  color: rgb(230, 237, 243) -> #302f2b\n  background-image: none -> fine grain, an SVG feTurbulence noise tile at low opacity\nsection.panel (surface)\n  background-color: rgb(19, 26, 34) -> #fffdf8\n  color: rgb(230, 237, 243) -> #302f2b\n  border-radius: 9px -> 6.6px\n  border-color: rgb(34, 44, 54) -> #d6d2ca\naside.sidebar (surface)\n  background-color: rgb(17, 24, 32) -> #ede9e1\n  color: rgb(230, 237, 243) -> #302f2b\n  border-color: rgb(230, 237, 243) -> #d6d2ca\ntd (text, 19 of them)\n  color: rgb(230, 237, 243) -> #302f2b\n  border-color: rgb(230, 237, 243) -> #dcd7d0\nsection.cards (layout)\n  color: rgb(230, 237, 243) -> #302f2b\narticle.card (surface, 4 of them)\n  background-color: rgb(19, 26, 34) -> #fffdf8\n  border-radius: 9px -> 6.6px\n  border-color: rgb(34, 44, 54) -> #d6d2ca\ntd.page (text, 5 of them)\n  color: rgb(223, 231, 238) -> #34332f\n  border-color: rgb(223, 231, 238) -> #dcd7d0\ndiv.panel-head (layout)\n  border-color: rgb(230, 237, 243) -> #d6d2ca\nnav.nav > a (text, 6 of them)\n  color: rgb(169, 181, 192) -> #585651\nth (text, 5 of them)\n  color: rgb(132, 145, 157) -> #75736d\n  border-color: rgb(132, 145, 157) -> #dcd7d0\ndiv.card-label (text, 4 of them)\n  color: rgb(154, 167, 178) -> #63615c\ndiv.change (text, 4 of them)\n  color: rgb(87, 199, 165) -> #b55c46\ndiv.actions (layout)\n  color: rgb(230, 237, 243) -> #302f2b\nspan.muted (text, 5 of them)\n  color: rgb(132, 145, 157) -> #75736d\nheader.topbar > div > h1 (heading)\n  color: rgb(230, 237, 243) -> #302f2b\n  letter-spacing: normal -> -0.012em\n  font-family: system-ui, -apple-system, sans-serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\na.active (button)\n  background-color: rgb(32, 44, 54) -> #d6d2cb\n  color: rgb(230, 237, 243) -> #302f2b\n  border-radius: 6px -> 4.65px\nspan.status (surface, 5 of them)\n  background-color: rgb(23, 53, 46) -> #f3dfd4\n  color: rgb(102, 211, 175) -> #9b4f3b\n  border-radius: 12px -> 7.8px\ndiv.nav-label (text, 2 of them)\n  color: rgb(119, 133, 147) -> #686661\nh2.brand (heading)\n  letter-spacing: -0.4px -> -0.012em\n  font-family: system-ui, -apple-system, sans-serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\ndiv.actions > button (button)\n  color: rgb(220, 229, 236) -> #363430\n  border-radius: 6px -> 4.65px\n  border-color: rgb(53, 66, 77) -> #bfbbb4\ndiv.muted (text)\n  color: rgb(132, 145, 157) -> #6f6d67\nbutton.primary (button)\n  background-color: rgb(66, 185, 148) -> #bb563c\n  color: rgb(7, 20, 15) -> #fffffe\n  border-radius: 6px -> 4.65px\n  border-color: rgb(66, 185, 148) -> #cf684e\ndiv.panel-head > h2 (heading)\n  letter-spacing: normal -> -0.012em\n  font-family: system-ui, -apple-system, sans-serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\nh2.brand > span (text)\n  color: rgb(87, 199, 165) -> #9d4e3a\n\n\nWhen the code is written, call check_page with id \"261f3389\".",
+  "with": 1
  },
  {
   "words": "Make this look like a boutique hotel",
   "page": "shop",
   "without": [
-   0.3615,
-   0.7952,
-   0.2268,
-   0.6933
+   0.6245,
+   0.3805,
+   0.3521,
+   0.3816
   ],
   "tokens": {
    "without": [
-    1670,
-    2491,
-    2475,
-    2494
+    1870,
+    2793,
+    2768,
+    2859
    ],
    "with": [
-    632,
-    9619
+    4441,
+    10327
    ]
   },
-  "like": [
-   "luxe",
-   "paper",
-   "editorial",
-   "warmth"
+  "looks": [
+   {
+    "name": "English country house",
+    "see": "Warm cream, deep botanical green, and softly rounded details with a quiet country-house feel.",
+    "knobs": {
+     "page": "#f5f1e8",
+     "card": "#fffdf8",
+     "ink": "#26352d",
+     "main": "#536b50",
+     "flat": 0.7,
+     "chroma": 0.7,
+     "warm": 0.9,
+     "contrast": 1.05,
+     "shadow": "soft",
+     "depth": 0.22,
+     "round": 12,
+     "border": 1,
+     "space": 1.15,
+     "size": 1.05,
+     "tracking": 0.01,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Parisian grand hotel",
+    "see": "Ivory, ink-black, and restrained brass accents, with elegant typography and crisp, tailored edges.",
+    "knobs": {
+     "page": "#f6f3ed",
+     "card": "#fffefa",
+     "ink": "#272522",
+     "main": "#9a7847",
+     "flat": 0.9,
+     "chroma": 0.45,
+     "warm": 0.75,
+     "contrast": 1.15,
+     "shadow": "soft",
+     "depth": 0.12,
+     "round": 3,
+     "border": 1,
+     "space": 1.2,
+     "size": 1.1,
+     "weight": -50,
+     "tracking": 0.04,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Mediterranean hideaway",
+    "see": "Sun-washed limestone, terracotta, and olive tones with relaxed, generously spaced shapes.",
+    "knobs": {
+     "page": "#f3eee4",
+     "card": "#fffaf1",
+     "ink": "#40382f",
+     "main": "#a65e42",
+     "flat": 0.75,
+     "chroma": 0.8,
+     "warm": 1,
+     "contrast": 1,
+     "shadow": "soft",
+     "depth": 0.18,
+     "round": 18,
+     "border": 0,
+     "space": 1.25,
+     "size": 1.05,
+     "tracking": 0.01,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Modern Japanese retreat",
+    "see": "Pale stone, charcoal, and a muted moss accent with minimal borders and calm, precise spacing.",
+    "knobs": {
+     "page": "#efefea",
+     "card": "#fafaf6",
+     "ink": "#292d2a",
+     "main": "#65745f",
+     "flat": 1,
+     "chroma": 0.35,
+     "warm": 0.15,
+     "contrast": 1.1,
+     "shadow": "none",
+     "depth": 0,
+     "round": 2,
+     "border": 1,
+     "space": 1.2,
+     "size": 1,
+     "weight": -100,
+     "tracking": 0.03,
+     "font": "grotesk"
+    }
+   }
   ],
   "shown": [
    {
-    "look": "luxe",
+    "look": "English country house",
     "l": 0,
+    "k": 0,
     "s": 60,
-    "far": 0.7974
+    "far": 0.8164
    },
    {
-    "look": "luxe",
+    "look": "English country house",
     "l": 0,
+    "k": 0,
     "s": 100,
-    "far": 0.6961
+    "far": 0.8764
    },
    {
-    "look": "luxe",
+    "look": "English country house",
     "l": 0,
+    "k": 0,
     "s": 140,
-    "far": 0.7545
+    "far": 0.8693
    },
    {
-    "look": "paper",
-    "l": 1,
+    "look": "English country house / Parisian grand hotel",
+    "l": 0,
+    "k": 1,
     "s": 60,
-    "far": 1.0292
+    "far": 0.8681
    },
    {
-    "look": "paper",
-    "l": 1,
+    "look": "English country house / Parisian grand hotel",
+    "l": 0,
+    "k": 1,
     "s": 100,
-    "far": 1.038
+    "far": 0.9172
    },
    {
-    "look": "paper",
-    "l": 1,
+    "look": "English country house / Parisian grand hotel",
+    "l": 0,
+    "k": 1,
     "s": 140,
-    "far": 1.059
+    "far": 0.9044
    },
    {
-    "look": "editorial",
-    "l": 2,
+    "look": "English country house / Mediterranean hideaway",
+    "l": 0,
+    "k": 2,
     "s": 60,
-    "far": 0.8872
+    "far": 0.8246
    },
    {
-    "look": "editorial",
-    "l": 2,
+    "look": "English country house / Mediterranean hideaway",
+    "l": 0,
+    "k": 2,
     "s": 100,
-    "far": 0.8549
+    "far": 0.874
    },
    {
-    "look": "editorial",
-    "l": 2,
+    "look": "English country house / Mediterranean hideaway",
+    "l": 0,
+    "k": 2,
     "s": 140,
-    "far": 0.8555
+    "far": 0.8611
    },
    {
-    "look": "warmth",
-    "l": 3,
+    "look": "English country house / Modern Japanese retreat",
+    "l": 0,
+    "k": 3,
     "s": 60,
-    "far": 1.0354
+    "far": 0.8507
    },
    {
-    "look": "warmth",
-    "l": 3,
+    "look": "English country house / Modern Japanese retreat",
+    "l": 0,
+    "k": 3,
     "s": 100,
-    "far": 1.0895
+    "far": 0.9449
    },
    {
-    "look": "warmth",
-    "l": 3,
+    "look": "English country house / Modern Japanese retreat",
+    "l": 0,
+    "k": 3,
     "s": 140,
-    "far": 1.1041
+    "far": 0.9324
+   },
+   {
+    "look": "Parisian grand hotel / English country house",
+    "l": 1,
+    "k": 0,
+    "s": 60,
+    "far": 0.8203
+   },
+   {
+    "look": "Parisian grand hotel / English country house",
+    "l": 1,
+    "k": 0,
+    "s": 100,
+    "far": 0.7556
+   },
+   {
+    "look": "Parisian grand hotel / English country house",
+    "l": 1,
+    "k": 0,
+    "s": 140,
+    "far": 0.6973
+   },
+   {
+    "look": "Parisian grand hotel",
+    "l": 1,
+    "k": 1,
+    "s": 60,
+    "far": 0.8656
+   },
+   {
+    "look": "Parisian grand hotel",
+    "l": 1,
+    "k": 1,
+    "s": 100,
+    "far": 0.797
+   },
+   {
+    "look": "Parisian grand hotel",
+    "l": 1,
+    "k": 1,
+    "s": 140,
+    "far": 0.7332
+   },
+   {
+    "look": "Parisian grand hotel / Mediterranean hideaway",
+    "l": 1,
+    "k": 2,
+    "s": 60,
+    "far": 0.8244
+   },
+   {
+    "look": "Parisian grand hotel / Mediterranean hideaway",
+    "l": 1,
+    "k": 2,
+    "s": 100,
+    "far": 0.753
+   },
+   {
+    "look": "Parisian grand hotel / Mediterranean hideaway",
+    "l": 1,
+    "k": 2,
+    "s": 140,
+    "far": 0.6886
+   },
+   {
+    "look": "Parisian grand hotel / Modern Japanese retreat",
+    "l": 1,
+    "k": 3,
+    "s": 60,
+    "far": 0.8827
+   },
+   {
+    "look": "Parisian grand hotel / Modern Japanese retreat",
+    "l": 1,
+    "k": 3,
+    "s": 100,
+    "far": 0.8249
+   },
+   {
+    "look": "Parisian grand hotel / Modern Japanese retreat",
+    "l": 1,
+    "k": 3,
+    "s": 140,
+    "far": 0.7612
+   },
+   {
+    "look": "Mediterranean hideaway / English country house",
+    "l": 2,
+    "k": 0,
+    "s": 60,
+    "far": 0.8743
+   },
+   {
+    "look": "Mediterranean hideaway / English country house",
+    "l": 2,
+    "k": 0,
+    "s": 100,
+    "far": 0.9231
+   },
+   {
+    "look": "Mediterranean hideaway / English country house",
+    "l": 2,
+    "k": 0,
+    "s": 140,
+    "far": 0.8926
+   },
+   {
+    "look": "Mediterranean hideaway / Parisian grand hotel",
+    "l": 2,
+    "k": 1,
+    "s": 60,
+    "far": 0.9261
+   },
+   {
+    "look": "Mediterranean hideaway / Parisian grand hotel",
+    "l": 2,
+    "k": 1,
+    "s": 100,
+    "far": 0.9637
+   },
+   {
+    "look": "Mediterranean hideaway / Parisian grand hotel",
+    "l": 2,
+    "k": 1,
+    "s": 140,
+    "far": 0.9276
+   },
+   {
+    "look": "Mediterranean hideaway",
+    "l": 2,
+    "k": 2,
+    "s": 60,
+    "far": 0.8826
+   },
+   {
+    "look": "Mediterranean hideaway",
+    "l": 2,
+    "k": 2,
+    "s": 100,
+    "far": 0.9209
+   },
+   {
+    "look": "Mediterranean hideaway",
+    "l": 2,
+    "k": 2,
+    "s": 140,
+    "far": 0.8849
+   },
+   {
+    "look": "Mediterranean hideaway / Modern Japanese retreat",
+    "l": 2,
+    "k": 3,
+    "s": 60,
+    "far": 0.9087
+   },
+   {
+    "look": "Mediterranean hideaway / Modern Japanese retreat",
+    "l": 2,
+    "k": 3,
+    "s": 100,
+    "far": 0.992
+   },
+   {
+    "look": "Mediterranean hideaway / Modern Japanese retreat",
+    "l": 2,
+    "k": 3,
+    "s": 140,
+    "far": 0.9565
+   },
+   {
+    "look": "Modern Japanese retreat / English country house",
+    "l": 3,
+    "k": 0,
+    "s": 60,
+    "far": 0.8775
+   },
+   {
+    "look": "Modern Japanese retreat / English country house",
+    "l": 3,
+    "k": 0,
+    "s": 100,
+    "far": 0.8271
+   },
+   {
+    "look": "Modern Japanese retreat / English country house",
+    "l": 3,
+    "k": 0,
+    "s": 140,
+    "far": 0.7978
+   },
+   {
+    "look": "Modern Japanese retreat / Parisian grand hotel",
+    "l": 3,
+    "k": 1,
+    "s": 60,
+    "far": 0.9191
+   },
+   {
+    "look": "Modern Japanese retreat / Parisian grand hotel",
+    "l": 3,
+    "k": 1,
+    "s": 100,
+    "far": 0.8655
+   },
+   {
+    "look": "Modern Japanese retreat / Parisian grand hotel",
+    "l": 3,
+    "k": 1,
+    "s": 140,
+    "far": 0.8306
+   },
+   {
+    "look": "Modern Japanese retreat / Mediterranean hideaway",
+    "l": 3,
+    "k": 2,
+    "s": 60,
+    "far": 0.8818
+   },
+   {
+    "look": "Modern Japanese retreat / Mediterranean hideaway",
+    "l": 3,
+    "k": 2,
+    "s": 100,
+    "far": 0.8247
+   },
+   {
+    "look": "Modern Japanese retreat / Mediterranean hideaway",
+    "l": 3,
+    "k": 2,
+    "s": 140,
+    "far": 0.7902
+   },
+   {
+    "look": "Modern Japanese retreat",
+    "l": 3,
+    "k": 3,
+    "s": 60,
+    "far": 0.9363
+   },
+   {
+    "look": "Modern Japanese retreat",
+    "l": 3,
+    "k": 3,
+    "s": 100,
+    "far": 0.8924
+   },
+   {
+    "look": "Modern Japanese retreat",
+    "l": 3,
+    "k": 3,
+    "s": 140,
+    "far": 0.858
    }
   ],
   "pick": {
-   "look": "luxe",
-   "l": 0,
-   "s": 100,
-   "far": 0.6961
+   "look": "Parisian grand hotel / Mediterranean hideaway",
+   "l": 1,
+   "k": 2,
+   "s": 140,
+   "far": 0.6886
   },
-  "told": "They picked \"Quiet luxury\" at 100% for \"Make this look like a boutique hotel\".\nIn design words: serif headings, generous white space, near-monochrome, hairlines.\n\nKnobs: flat 1, chroma 0.35, warm 0.35, shadow none, round 0, border 1, space 1.45, size 1.15, weight -200, font serif\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(255, 255, 255) -> #fefbf7\n  color: rgb(28, 36, 48) -> #2a2215\nsection.hero (surface)\n  background-image: linear-gradient(120deg, rgb(230, 255, 246), rgb(223, 241, 255)) -> none\n  background-color: rgba(0, 0, 0, 0) -> #fbf2e2\n  padding: 72px 40px -> 104.4px 58px\n#plants (layout)\n  gap: 20px -> 29px\narticle.card (surface, 3 of them)\n  background-color: rgb(255, 255, 255) -> #fefbf7\n  box-shadow: rgba(20, 40, 60, 0.14) 0px 6px 18px 0px -> none\n  border-radius: 10px -> 0px\n  border-width: 0px -> 1px\n  border-style: none -> solid\n  border-color: rgb(28, 36, 48) -> #dddad6\n  padding: 20px -> 29px\nform (layout)\n  gap: 10px -> 14.5px\nheader (layout)\n  gap: 24px -> 34.8px\nsection.hero > h1 (heading)\n  font-size: 44px -> 50.6px\n  font-weight: 700 -> 500\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\narticle.card > p (text, 3 of them)\n  color: rgb(91, 102, 117) -> #6d6454\narticle.card > h3 (heading, 3 of them)\n  font-size: 20px -> 23px\n  font-weight: 700 -> 500\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\nsection.hero > p (text)\n  color: rgb(74, 85, 99) -> #5c5343\nbutton.btn (button, 2 of them)\n  background-image: linear-gradient(rgb(23, 163, 127), rgb(15, 123, 95)) -> none\n  background-color: rgba(0, 0, 0, 0) -> #648276\n  color: rgb(255, 255, 255) -> #0d0d0d\n  box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 6px 0px -> none\n  border-radius: 8px -> 0px\n  padding: 12px 20px -> 14.43px 24.05px\n  font-weight: 600 -> 400\nform > input (input)\n  background-color: rgb(255, 255, 255) -> #fefbf7\n  border-radius: 8px -> 0px\n  border-color: rgb(197, 204, 212) -> #dddad6\n  padding: 11px 12px -> 13.23px 14.43px\nspan.price (text, 3 of them)\n  color: rgb(15, 123, 95) -> #557065\n\n\nWhen the code is written, call check_page with id \"2b5ce5c4\".",
-  "with": 0.6961
+  "told": "They picked \"Parisian grand hotel with the colours of Mediterranean hideaway\" at 140% for \"Make this look like a boutique hotel\".\nIn design words: Parisian grand hotel with the colours of Mediterranean hideaway.\n\nKnobs: flat 1, chroma 0.72, warm 1.4, shadow soft, depth 0.17, round 3, border 1, space 1.28, size 1.14, weight -70, tracking 0.06, font serif, page #f3eee4, card #fffaf1, ink #40382f, main #a65e42\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(255, 255, 255) -> #f3eee4\n  color: rgb(28, 36, 48) -> #40382f\nsection.hero (surface)\n  background-image: linear-gradient(120deg, rgb(230, 255, 246), rgb(223, 241, 255)) -> none\n  background-color: rgba(0, 0, 0, 0) -> #eae4da\n  padding: 72px 40px -> 92.16px 51.2px\n#plants (layout)\n  gap: 20px -> 25.6px\narticle.card (surface, 3 of them)\n  background-color: rgb(255, 255, 255) -> #fffaf1\n  box-shadow: rgba(20, 40, 60, 0.14) 0px 6px 18px 0px -> 0 1.34px 3.84px rgba(20, 20, 30, 0.06), 0 9.02px 22.72px rgba(20, 20, 30, 0.06)\n  border-radius: 10px -> 3px\n  border-width: 0px -> 1px\n  border-style: none -> solid\n  border-color: rgb(28, 36, 48) -> #ded9d0\n  padding: 20px -> 25.6px\nform (layout)\n  gap: 10px -> 12.8px\nheader (layout)\n  border-color: rgb(28, 36, 48) -> #e0dad0\n  gap: 24px -> 30.72px\nsection.hero > h1 (heading)\n  font-size: 44px -> 50.16px\n  letter-spacing: normal -> 0.056em\n  font-weight: 700 -> 600\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\narticle.card > p (text, 3 of them)\n  color: rgb(91, 102, 117) -> #777066\narticle.card > h3 (heading, 3 of them)\n  font-size: 20px -> 22.8px\n  letter-spacing: normal -> 0.056em\n  font-weight: 700 -> 600\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\nsection.hero > p (text)\n  color: rgb(74, 85, 99) -> #696158\nbutton.btn (button, 2 of them)\n  background-image: linear-gradient(rgb(23, 163, 127), rgb(15, 123, 95)) -> none\n  background-color: rgba(0, 0, 0, 0) -> #a96145\n  color: rgb(255, 255, 255) -> #fffbf5\n  box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 6px 0px -> 0 1.2px 3.5px rgba(20, 20, 30, 0.056), 0 7.81px 20.03px rgba(20, 20, 30, 0.052)\n  border-radius: 8px -> 2.25px\n  padding: 12px 20px -> 13.51px 22.52px\n  font-weight: 600 -> 500\nform > input (input)\n  background-color: rgb(255, 255, 255) -> #fffaf1\n  border-radius: 8px -> 2.25px\n  border-color: rgb(197, 204, 212) -> #ded9d0\n  padding: 11px 12px -> 12.39px 13.51px\nspan.price (text, 3 of them)\n  color: rgb(15, 123, 95) -> #a65e42\n\n\nWhen the code is written, call check_page with id \"5bd25bcc\".",
+  "with": 0.6886
+ },
+ {
+  "words": "Make it feel more expensive",
+  "page": "shop",
+  "without": [
+   0.2737,
+   0.2745,
+   0.2265,
+   0.2667
+  ],
+  "tokens": {
+   "without": [
+    1733,
+    2719,
+    2882,
+    3029
+   ],
+   "with": [
+    4315,
+    10037
+   ]
+  },
+  "looks": [
+   {
+    "name": "Botanical editorial",
+    "see": "Cream paper, deep forest ink, elegant serif headlines and restrained brass accents.",
+    "knobs": {
+     "page": "#f7f4ec",
+     "card": "#fffdf8",
+     "ink": "#1b2b22",
+     "main": "#8a6a3f",
+     "flat": 0.8,
+     "chroma": 0.65,
+     "warm": 0.8,
+     "shadow": "soft",
+     "depth": 0.25,
+     "round": 3,
+     "border": 1,
+     "space": 1.15,
+     "size": 1.12,
+     "weight": -50,
+     "tracking": -0.02,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Modern conservatory",
+    "see": "Pale stone surfaces, crisp dark-green typography and precise, architectural edges.",
+    "knobs": {
+     "page": "#f1f3ef",
+     "card": "#ffffff",
+     "ink": "#182521",
+     "main": "#315f4b",
+     "flat": 0.9,
+     "chroma": 0.6,
+     "warm": 0.1,
+     "shadow": "soft",
+     "depth": 0.18,
+     "round": 2,
+     "border": 1,
+     "space": 1.12,
+     "size": 1.05,
+     "weight": 0,
+     "tracking": -0.015,
+     "font": "grotesk"
+    }
+   },
+   {
+    "name": "Jewel-box luxe",
+    "see": "A dramatic midnight-green backdrop with ivory cards, polished gold details and generous contrast.",
+    "knobs": {
+     "page": "#10241d",
+     "card": "#f8f2e6",
+     "ink": "#14231c",
+     "main": "#b28a4c",
+     "flat": 0.55,
+     "chroma": 0.72,
+     "warm": 0.7,
+     "shadow": "soft",
+     "depth": 0.42,
+     "round": 6,
+     "border": 1,
+     "space": 1.18,
+     "size": 1.1,
+     "weight": -25,
+     "tracking": 0.01,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Quiet gallery",
+    "see": "Warm white space, charcoal lettering and subtle olive accents with almost no visual effects.",
+    "knobs": {
+     "page": "#faf9f5",
+     "card": "#ffffff",
+     "ink": "#252923",
+     "main": "#68734e",
+     "flat": 1,
+     "chroma": 0.42,
+     "warm": 0.5,
+     "shadow": "none",
+     "depth": 0,
+     "round": 0,
+     "border": 1,
+     "space": 1.25,
+     "size": 1.08,
+     "weight": -25,
+     "tracking": -0.01,
+     "font": "grotesk"
+    }
+   }
+  ],
+  "shown": [
+   {
+    "look": "Botanical editorial",
+    "l": 0,
+    "k": 0,
+    "s": 60,
+    "far": 0.7839
+   },
+   {
+    "look": "Botanical editorial",
+    "l": 0,
+    "k": 0,
+    "s": 100,
+    "far": 0.819
+   },
+   {
+    "look": "Botanical editorial",
+    "l": 0,
+    "k": 0,
+    "s": 140,
+    "far": 0.7856
+   },
+   {
+    "look": "Botanical editorial / Modern conservatory",
+    "l": 0,
+    "k": 1,
+    "s": 60,
+    "far": 0.7954
+   },
+   {
+    "look": "Botanical editorial / Modern conservatory",
+    "l": 0,
+    "k": 1,
+    "s": 100,
+    "far": 0.8345
+   },
+   {
+    "look": "Botanical editorial / Modern conservatory",
+    "l": 0,
+    "k": 1,
+    "s": 140,
+    "far": 0.8014
+   },
+   {
+    "look": "Botanical editorial / Jewel-box luxe",
+    "l": 0,
+    "k": 2,
+    "s": 60,
+    "far": 1.5905
+   },
+   {
+    "look": "Botanical editorial / Jewel-box luxe",
+    "l": 0,
+    "k": 2,
+    "s": 100,
+    "far": 1.6796
+   },
+   {
+    "look": "Botanical editorial / Jewel-box luxe",
+    "l": 0,
+    "k": 2,
+    "s": 140,
+    "far": 1.6572
+   },
+   {
+    "look": "Botanical editorial / Quiet gallery",
+    "l": 0,
+    "k": 3,
+    "s": 60,
+    "far": 0.7611
+   },
+   {
+    "look": "Botanical editorial / Quiet gallery",
+    "l": 0,
+    "k": 3,
+    "s": 100,
+    "far": 0.7954
+   },
+   {
+    "look": "Botanical editorial / Quiet gallery",
+    "l": 0,
+    "k": 3,
+    "s": 140,
+    "far": 0.7618
+   },
+   {
+    "look": "Modern conservatory / Botanical editorial",
+    "l": 1,
+    "k": 0,
+    "s": 60,
+    "far": 0.9072
+   },
+   {
+    "look": "Modern conservatory / Botanical editorial",
+    "l": 1,
+    "k": 0,
+    "s": 100,
+    "far": 0.8936
+   },
+   {
+    "look": "Modern conservatory / Botanical editorial",
+    "l": 1,
+    "k": 0,
+    "s": 140,
+    "far": 0.8996
+   },
+   {
+    "look": "Modern conservatory",
+    "l": 1,
+    "k": 1,
+    "s": 60,
+    "far": 0.9218
+   },
+   {
+    "look": "Modern conservatory",
+    "l": 1,
+    "k": 1,
+    "s": 100,
+    "far": 0.9083
+   },
+   {
+    "look": "Modern conservatory",
+    "l": 1,
+    "k": 1,
+    "s": 140,
+    "far": 0.9144
+   },
+   {
+    "look": "Modern conservatory / Jewel-box luxe",
+    "l": 1,
+    "k": 2,
+    "s": 60,
+    "far": 1.7094
+   },
+   {
+    "look": "Modern conservatory / Jewel-box luxe",
+    "l": 1,
+    "k": 2,
+    "s": 100,
+    "far": 1.7148
+   },
+   {
+    "look": "Modern conservatory / Jewel-box luxe",
+    "l": 1,
+    "k": 2,
+    "s": 140,
+    "far": 1.7352
+   },
+   {
+    "look": "Modern conservatory / Quiet gallery",
+    "l": 1,
+    "k": 3,
+    "s": 60,
+    "far": 0.8845
+   },
+   {
+    "look": "Modern conservatory / Quiet gallery",
+    "l": 1,
+    "k": 3,
+    "s": 100,
+    "far": 0.8708
+   },
+   {
+    "look": "Modern conservatory / Quiet gallery",
+    "l": 1,
+    "k": 3,
+    "s": 140,
+    "far": 0.8766
+   },
+   {
+    "look": "Jewel-box luxe / Botanical editorial",
+    "l": 2,
+    "k": 0,
+    "s": 60,
+    "far": 0.8149
+   },
+   {
+    "look": "Jewel-box luxe / Botanical editorial",
+    "l": 2,
+    "k": 0,
+    "s": 100,
+    "far": 0.8782
+   },
+   {
+    "look": "Jewel-box luxe / Botanical editorial",
+    "l": 2,
+    "k": 0,
+    "s": 140,
+    "far": 0.8939
+   },
+   {
+    "look": "Jewel-box luxe / Modern conservatory",
+    "l": 2,
+    "k": 1,
+    "s": 60,
+    "far": 0.8263
+   },
+   {
+    "look": "Jewel-box luxe / Modern conservatory",
+    "l": 2,
+    "k": 1,
+    "s": 100,
+    "far": 0.8935
+   },
+   {
+    "look": "Jewel-box luxe / Modern conservatory",
+    "l": 2,
+    "k": 1,
+    "s": 140,
+    "far": 0.9095
+   },
+   {
+    "look": "Jewel-box luxe",
+    "l": 2,
+    "k": 2,
+    "s": 60,
+    "far": 1.6345
+   },
+   {
+    "look": "Jewel-box luxe",
+    "l": 2,
+    "k": 2,
+    "s": 100,
+    "far": 1.7292
+   },
+   {
+    "look": "Jewel-box luxe",
+    "l": 2,
+    "k": 2,
+    "s": 140,
+    "far": 1.7197
+   },
+   {
+    "look": "Jewel-box luxe / Quiet gallery",
+    "l": 2,
+    "k": 3,
+    "s": 60,
+    "far": 0.7921
+   },
+   {
+    "look": "Jewel-box luxe / Quiet gallery",
+    "l": 2,
+    "k": 3,
+    "s": 100,
+    "far": 0.8545
+   },
+   {
+    "look": "Jewel-box luxe / Quiet gallery",
+    "l": 2,
+    "k": 3,
+    "s": 140,
+    "far": 0.8701
+   },
+   {
+    "look": "Quiet gallery / Botanical editorial",
+    "l": 3,
+    "k": 0,
+    "s": 60,
+    "far": 0.9087
+   },
+   {
+    "look": "Quiet gallery / Botanical editorial",
+    "l": 3,
+    "k": 0,
+    "s": 100,
+    "far": 0.9194
+   },
+   {
+    "look": "Quiet gallery / Botanical editorial",
+    "l": 3,
+    "k": 0,
+    "s": 140,
+    "far": 0.8744
+   },
+   {
+    "look": "Quiet gallery / Modern conservatory",
+    "l": 3,
+    "k": 1,
+    "s": 60,
+    "far": 0.9234
+   },
+   {
+    "look": "Quiet gallery / Modern conservatory",
+    "l": 3,
+    "k": 1,
+    "s": 100,
+    "far": 0.9346
+   },
+   {
+    "look": "Quiet gallery / Modern conservatory",
+    "l": 3,
+    "k": 1,
+    "s": 140,
+    "far": 0.8897
+   },
+   {
+    "look": "Quiet gallery / Jewel-box luxe",
+    "l": 3,
+    "k": 2,
+    "s": 60,
+    "far": 1.6168
+   },
+   {
+    "look": "Quiet gallery / Jewel-box luxe",
+    "l": 3,
+    "k": 2,
+    "s": 100,
+    "far": 1.6418
+   },
+   {
+    "look": "Quiet gallery / Jewel-box luxe",
+    "l": 3,
+    "k": 2,
+    "s": 140,
+    "far": 1.6053
+   },
+   {
+    "look": "Quiet gallery",
+    "l": 3,
+    "k": 3,
+    "s": 60,
+    "far": 0.8858
+   },
+   {
+    "look": "Quiet gallery",
+    "l": 3,
+    "k": 3,
+    "s": 100,
+    "far": 0.8962
+   },
+   {
+    "look": "Quiet gallery",
+    "l": 3,
+    "k": 3,
+    "s": 140,
+    "far": 0.8509
+   }
+  ],
+  "pick": {
+   "look": "Botanical editorial / Quiet gallery",
+   "l": 0,
+   "k": 3,
+   "s": 60,
+   "far": 0.7611
+  },
+  "told": "They picked \"Botanical editorial with the colours of Quiet gallery\" at 60% for \"Make it feel more expensive\".\nIn design words: Botanical editorial with the colours of Quiet gallery.\n\nKnobs: flat 0.48, chroma 0.65, warm 0.3, shadow soft, depth 0.15, round 3, border 1, space 1.09, size 1.07, weight -30, tracking -0.01, font serif, page #faf9f5, card #ffffff, ink #252923, main #68734e\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(255, 255, 255) -> #faf9f5\n  color: rgb(28, 36, 48) -> #252923\nsection.hero (surface)\n  background-image: linear-gradient(120deg, rgb(230, 255, 246), rgb(223, 241, 255)) -> linear-gradient(120deg, #f3f2ee, #eae9e5)\n  padding: 72px 40px -> 78.48px 43.6px\n#plants (layout)\n  gap: 20px -> 21.8px\narticle.card (surface, 3 of them)\n  box-shadow: rgba(20, 40, 60, 0.14) 0px 6px 18px 0px -> 0 1.3px 3.75px rgba(20, 20, 30, 0.059), 0 8.7px 22px rgba(20, 20, 30, 0.058)\n  border-radius: 10px -> 5.8px\n  border-width: 0px -> 1px\n  border-style: none -> solid\n  border-color: rgb(28, 36, 48) -> #dedede\n  padding: 20px -> 21.8px\nform (layout)\n  gap: 10px -> 10.9px\nheader (layout)\n  border-color: rgb(28, 36, 48) -> #e2e2de\n  gap: 24px -> 26.16px\nsection.hero > h1 (heading)\n  font-size: 44px -> 47.17px\n  letter-spacing: normal -> -0.012em\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\narticle.card > p (text, 3 of them)\n  color: rgb(91, 102, 117) -> #656862\narticle.card > h3 (heading, 3 of them)\n  font-size: 20px -> 21.44px\n  letter-spacing: normal -> -0.012em\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\nsection.hero > p (text)\n  color: rgb(74, 85, 99) -> #545751\nbutton.btn (button, 2 of them)\n  background-image: linear-gradient(rgb(23, 163, 127), rgb(15, 123, 95)) -> linear-gradient(#79845f, #68734e)\n  color: rgb(255, 255, 255) -> #706f6d\n  box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 6px 0px -> 0 1.18px 3.45px rgba(20, 20, 30, 0.055), 0 7.62px 19.6px rgba(20, 20, 30, 0.051)\n  border-radius: 8px -> 4.55px\n  padding: 12px 20px -> 12.49px 20.81px\nform > input (input)\n  border-radius: 8px -> 4.55px\n  border-color: rgb(197, 204, 212) -> #dedede\n  padding: 11px 12px -> 11.45px 12.49px\nspan.price (text, 3 of them)\n  color: rgb(15, 123, 95) -> #68734e\n\n\nWhen the code is written, call check_page with id \"de8b0d59\".",
+  "with": 0.7611
+ },
+ {
+  "words": "Give it a cozy cabin kind of feel",
+  "page": "article",
+  "without": [
+   1.8244,
+   0.6784,
+   4.1049,
+   1.3651
+  ],
+  "tokens": {
+   "without": [
+    2691,
+    3342,
+    4478,
+    5342
+   ],
+   "with": [
+    6497,
+    4149
+   ]
+  },
+  "looks": [
+   {
+    "name": "Lodge Library",
+    "see": "Deep forest greens, worn leather browns, and sturdy, bookish details.",
+    "knobs": {
+     "page": "#e9e5d9",
+     "card": "#f5f1e7",
+     "ink": "#302d25",
+     "main": "#4d6248",
+     "flat": 0.8,
+     "chroma": 0.75,
+     "warm": 0.9,
+     "contrast": 1.05,
+     "shadow": "soft",
+     "depth": 0.2,
+     "round": 5,
+     "border": 1,
+     "grain": 0.25,
+     "space": 0.95,
+     "font": "serif",
+     "accent": 120
+    }
+   },
+   {
+    "name": "Snowed-In Cabin",
+    "see": "Soft snowy cream and slate blue with quiet, rounded shapes and a fireside glow.",
+    "knobs": {
+     "page": "#e8ece9",
+     "card": "#f8f7f1",
+     "ink": "#303b3b",
+     "main": "#587b83",
+     "flat": 0.7,
+     "chroma": 0.6,
+     "warm": 0.35,
+     "contrast": 1,
+     "shadow": "soft",
+     "depth": 0.25,
+     "round": 14,
+     "border": 1,
+     "grain": 0.15,
+     "space": 1.05,
+     "font": "serif",
+     "accent": 195
+    }
+   },
+   {
+    "name": "Woodstove Hearth",
+    "see": "Toasty amber, cinnamon, and timber tones with tactile, generously rounded surfaces.",
+    "knobs": {
+     "page": "#eee1cf",
+     "card": "#fbf3e7",
+     "ink": "#382b22",
+     "main": "#a35432",
+     "flat": 0.65,
+     "chroma": 0.9,
+     "warm": 1,
+     "contrast": 1.05,
+     "shadow": "soft",
+     "depth": 0.35,
+     "round": 12,
+     "border": 1,
+     "grain": 0.3,
+     "space": 1.1,
+     "font": "serif",
+     "accent": 25
+    }
+   },
+   {
+    "name": "Ranger’s Field Journal",
+    "see": "Olive canvas, parchment, and ink in a compact, practical outdoorsy style.",
+    "knobs": {
+     "page": "#dcd9c8",
+     "card": "#f0ecdc",
+     "ink": "#34352b",
+     "main": "#667344",
+     "flat": 0.95,
+     "chroma": 0.55,
+     "warm": 0.8,
+     "contrast": 1.1,
+     "shadow": "none",
+     "depth": 0,
+     "round": 3,
+     "border": 1,
+     "grain": 0.4,
+     "space": 0.9,
+     "font": "serif",
+     "accent": 80
+    }
+   }
+  ],
+  "shown": [
+   {
+    "look": "Lodge Library",
+    "l": 0,
+    "k": 0,
+    "s": 60,
+    "far": 0.9251
+   },
+   {
+    "look": "Lodge Library",
+    "l": 0,
+    "k": 0,
+    "s": 100,
+    "far": 1.0556
+   },
+   {
+    "look": "Lodge Library",
+    "l": 0,
+    "k": 0,
+    "s": 140,
+    "far": 1.1713
+   },
+   {
+    "look": "Lodge Library / Snowed-In Cabin",
+    "l": 0,
+    "k": 1,
+    "s": 60,
+    "far": 0.9118
+   },
+   {
+    "look": "Lodge Library / Snowed-In Cabin",
+    "l": 0,
+    "k": 1,
+    "s": 100,
+    "far": 1.0031
+   },
+   {
+    "look": "Lodge Library / Snowed-In Cabin",
+    "l": 0,
+    "k": 1,
+    "s": 140,
+    "far": 1.0755
+   },
+   {
+    "look": "Lodge Library / Woodstove Hearth",
+    "l": 0,
+    "k": 2,
+    "s": 60,
+    "far": 0.9968
+   },
+   {
+    "look": "Lodge Library / Woodstove Hearth",
+    "l": 0,
+    "k": 2,
+    "s": 100,
+    "far": 1.1245
+   },
+   {
+    "look": "Lodge Library / Woodstove Hearth",
+    "l": 0,
+    "k": 2,
+    "s": 140,
+    "far": 1.2424
+   },
+   {
+    "look": "Lodge Library / Ranger’s Field Journal",
+    "l": 0,
+    "k": 3,
+    "s": 60,
+    "far": 1.2556
+   },
+   {
+    "look": "Lodge Library / Ranger’s Field Journal",
+    "l": 0,
+    "k": 3,
+    "s": 100,
+    "far": 1.3979
+   },
+   {
+    "look": "Lodge Library / Ranger’s Field Journal",
+    "l": 0,
+    "k": 3,
+    "s": 140,
+    "far": 1.4702
+   },
+   {
+    "look": "Snowed-In Cabin / Lodge Library",
+    "l": 1,
+    "k": 0,
+    "s": 60,
+    "far": 1.1493
+   },
+   {
+    "look": "Snowed-In Cabin / Lodge Library",
+    "l": 1,
+    "k": 0,
+    "s": 100,
+    "far": 1.3543
+   },
+   {
+    "look": "Snowed-In Cabin / Lodge Library",
+    "l": 1,
+    "k": 0,
+    "s": 140,
+    "far": 1.4694
+   },
+   {
+    "look": "Snowed-In Cabin",
+    "l": 1,
+    "k": 1,
+    "s": 60,
+    "far": 1.136
+   },
+   {
+    "look": "Snowed-In Cabin",
+    "l": 1,
+    "k": 1,
+    "s": 100,
+    "far": 1.3017
+   },
+   {
+    "look": "Snowed-In Cabin",
+    "l": 1,
+    "k": 1,
+    "s": 140,
+    "far": 1.3736
+   },
+   {
+    "look": "Snowed-In Cabin / Woodstove Hearth",
+    "l": 1,
+    "k": 2,
+    "s": 60,
+    "far": 1.2213
+   },
+   {
+    "look": "Snowed-In Cabin / Woodstove Hearth",
+    "l": 1,
+    "k": 2,
+    "s": 100,
+    "far": 1.4235
+   },
+   {
+    "look": "Snowed-In Cabin / Woodstove Hearth",
+    "l": 1,
+    "k": 2,
+    "s": 140,
+    "far": 1.541
+   },
+   {
+    "look": "Snowed-In Cabin / Ranger’s Field Journal",
+    "l": 1,
+    "k": 3,
+    "s": 60,
+    "far": 1.4802
+   },
+   {
+    "look": "Snowed-In Cabin / Ranger’s Field Journal",
+    "l": 1,
+    "k": 3,
+    "s": 100,
+    "far": 1.6973
+   },
+   {
+    "look": "Snowed-In Cabin / Ranger’s Field Journal",
+    "l": 1,
+    "k": 3,
+    "s": 140,
+    "far": 1.7694
+   },
+   {
+    "look": "Woodstove Hearth / Lodge Library",
+    "l": 2,
+    "k": 0,
+    "s": 60,
+    "far": 1.1213
+   },
+   {
+    "look": "Woodstove Hearth / Lodge Library",
+    "l": 2,
+    "k": 0,
+    "s": 100,
+    "far": 1.3215
+   },
+   {
+    "look": "Woodstove Hearth / Lodge Library",
+    "l": 2,
+    "k": 0,
+    "s": 140,
+    "far": 1.4927
+   },
+   {
+    "look": "Woodstove Hearth / Snowed-In Cabin",
+    "l": 2,
+    "k": 1,
+    "s": 60,
+    "far": 1.1079
+   },
+   {
+    "look": "Woodstove Hearth / Snowed-In Cabin",
+    "l": 2,
+    "k": 1,
+    "s": 100,
+    "far": 1.2689
+   },
+   {
+    "look": "Woodstove Hearth / Snowed-In Cabin",
+    "l": 2,
+    "k": 1,
+    "s": 140,
+    "far": 1.3969
+   },
+   {
+    "look": "Woodstove Hearth",
+    "l": 2,
+    "k": 2,
+    "s": 60,
+    "far": 1.1934
+   },
+   {
+    "look": "Woodstove Hearth",
+    "l": 2,
+    "k": 2,
+    "s": 100,
+    "far": 1.3909
+   },
+   {
+    "look": "Woodstove Hearth",
+    "l": 2,
+    "k": 2,
+    "s": 140,
+    "far": 1.5645
+   },
+   {
+    "look": "Woodstove Hearth / Ranger’s Field Journal",
+    "l": 2,
+    "k": 3,
+    "s": 60,
+    "far": 1.4523
+   },
+   {
+    "look": "Woodstove Hearth / Ranger’s Field Journal",
+    "l": 2,
+    "k": 3,
+    "s": 100,
+    "far": 1.6649
+   },
+   {
+    "look": "Woodstove Hearth / Ranger’s Field Journal",
+    "l": 2,
+    "k": 3,
+    "s": 140,
+    "far": 1.7931
+   },
+   {
+    "look": "Ranger’s Field Journal / Lodge Library",
+    "l": 3,
+    "k": 0,
+    "s": 60,
+    "far": 0.9348
+   },
+   {
+    "look": "Ranger’s Field Journal / Lodge Library",
+    "l": 3,
+    "k": 0,
+    "s": 100,
+    "far": 1.0993
+   },
+   {
+    "look": "Ranger’s Field Journal / Lodge Library",
+    "l": 3,
+    "k": 0,
+    "s": 140,
+    "far": 1.1645
+   },
+   {
+    "look": "Ranger’s Field Journal / Snowed-In Cabin",
+    "l": 3,
+    "k": 1,
+    "s": 60,
+    "far": 0.9215
+   },
+   {
+    "look": "Ranger’s Field Journal / Snowed-In Cabin",
+    "l": 3,
+    "k": 1,
+    "s": 100,
+    "far": 1.0468
+   },
+   {
+    "look": "Ranger’s Field Journal / Snowed-In Cabin",
+    "l": 3,
+    "k": 1,
+    "s": 140,
+    "far": 1.0687
+   },
+   {
+    "look": "Ranger’s Field Journal / Woodstove Hearth",
+    "l": 3,
+    "k": 2,
+    "s": 60,
+    "far": 1.0064
+   },
+   {
+    "look": "Ranger’s Field Journal / Woodstove Hearth",
+    "l": 3,
+    "k": 2,
+    "s": 100,
+    "far": 1.168
+   },
+   {
+    "look": "Ranger’s Field Journal / Woodstove Hearth",
+    "l": 3,
+    "k": 2,
+    "s": 140,
+    "far": 1.2354
+   },
+   {
+    "look": "Ranger’s Field Journal",
+    "l": 3,
+    "k": 3,
+    "s": 60,
+    "far": 1.2651
+   },
+   {
+    "look": "Ranger’s Field Journal",
+    "l": 3,
+    "k": 3,
+    "s": 100,
+    "far": 1.4413
+   },
+   {
+    "look": "Ranger’s Field Journal",
+    "l": 3,
+    "k": 3,
+    "s": 140,
+    "far": 1.4629
+   }
+  ],
+  "pick": {
+   "look": "Lodge Library / Snowed-In Cabin",
+   "l": 0,
+   "k": 1,
+   "s": 60,
+   "far": 0.9118
+  },
+  "told": "They picked \"Lodge Library with the colours of Snowed-In Cabin\" at 60% for \"Give it a cozy cabin kind of feel\".\nIn design words: Lodge Library with the colours of Snowed-In Cabin.\n\nKnobs: flat 0.48, chroma 0.76, warm 0.21, shadow soft, depth 0.12, round 5, border 1, grain 0.15, space 0.97, font serif, accent 195, page #e8ece9, card #f8f7f1, ink #303b3b, main #587b83\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(248, 248, 244) -> #e8ece9\n  color: rgb(41, 45, 42) -> #303b3b\n  background-image: none -> fine grain, an SVG feTurbulence noise tile at low opacity\nmain.article > p (text, 3 of them)\n  color: rgb(41, 45, 42) -> #303b3b\npre.code-box (surface)\n  background-color: rgb(255, 255, 255) -> #f8f7f1\n  color: rgb(70, 82, 72) -> #505a59\n  box-shadow: none -> 0 1.24px 3.6px rgba(20, 20, 30, 0.057), 0 8.16px 20.8px rgba(20, 20, 30, 0.054)\n  border-radius: 8px -> 6.2px\n  border-color: rgb(225, 226, 220) -> #d7d6d0\n  padding: 20px 22px -> 19.4px 21.34px\ndiv.related-grid (layout)\n  color: rgb(41, 45, 42) -> #303b3b\n  gap: 16px -> 15.52px\nsection.newsletter (surface)\n  background-color: rgb(240, 242, 235) -> #f8f7f1\n  color: rgb(41, 45, 42) -> #303b3b\n  box-shadow: none -> 0 1.24px 3.6px rgba(20, 20, 30, 0.057), 0 8.16px 20.8px rgba(20, 20, 30, 0.054)\n  border-radius: 10px -> 7px\n  border-color: rgb(225, 226, 220) -> #d7d6d0\n  padding: 26px -> 25.22px\narticle.post-card (surface, 3 of them)\n  background-color: rgb(255, 255, 255) -> #f8f7f1\n  box-shadow: none -> 0 1.24px 3.6px rgba(20, 20, 30, 0.057), 0 8.16px 20.8px rgba(20, 20, 30, 0.054)\n  border-radius: 8px -> 6.2px\n  border-color: rgb(225, 226, 220) -> #d7d6d0\n  padding: 18px -> 17.46px\nmain.article > h1 (heading)\n  color: rgb(41, 45, 42) -> #303b3b\n  font-family: Georgia, serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\nheader.site-header (layout)\n  border-color: rgb(41, 45, 42) -> #d1d6d4\nmain.article > blockquote (text)\n  color: rgb(77, 88, 76) -> #555f5e\n  border-color: rgb(77, 88, 76) -> #587b83\narticle.post-card > h3 (heading, 3 of them)\n  font-family: Georgia, serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\ndiv.form-row (layout)\n  color: rgb(41, 45, 42) -> #303b3b\n  gap: 10px -> 9.7px\n#related-title (heading)\n  color: rgb(41, 45, 42) -> #303b3b\n  font-family: Georgia, serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\n#newsletter-title (heading)\n  font-family: Georgia, serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\ndiv.form-row > input (input)\n  background-color: rgb(255, 255, 255) -> #f8f7f1\n  color: rgb(0, 0, 0) -> #303b3b\n  border-radius: 5px -> 4.25px\n  border-color: rgb(205, 208, 199) -> #d7d6d0\n  padding: 0px 12px -> 0px 11.84px\narticle.post-card > p (text, 3 of them)\n  color: rgb(116, 120, 112) -> #697170\nsection.newsletter > p (text)\n  color: rgb(98, 103, 95) -> #646e6d\ndiv.eyebrow (text)\n  color: rgb(102, 125, 101) -> #4f6f76\ndiv.byline (text)\n  color: rgb(115, 119, 112) -> #626a69\nnav.nav (layout)\n  color: rgb(101, 106, 100) -> #626b6a\n  gap: 24px -> 23.28px\ndiv.form-row > button (button)\n  background-color: rgb(67, 91, 69) -> #587b83\n  box-shadow: none -> 0 1.14px 3.36px rgba(20, 20, 30, 0.054), 0 7.3px 18.88px rgba(20, 20, 30, 0.049)\n  border-radius: 5px -> 4.25px\n  padding: 0px 16px -> 0px 15.78px\narticle.post-card > span (text, 3 of them)\n  color: rgb(120, 133, 113) -> #6c7372\ndiv.byline > strong (text)\n  color: rgb(52, 57, 52) -> #3b4545\n\n\nWhen the code is written, call check_page with id \"2d18eae3\".",
+  "with": 0.928
+ },
+ {
+  "words": "Can it feel a little more playful",
+  "page": "dashboard",
+  "without": [
+   1.1833,
+   0.3065,
+   0.3465,
+   0.2091
+  ],
+  "tokens": {
+   "without": [
+    3147,
+    4267,
+    5048,
+    5523
+   ],
+   "with": [
+    6562,
+    13194
+   ]
+  },
+  "looks": [
+   {
+    "name": "Candy dashboard",
+    "see": "A bright, rounded dashboard with cheerful candy-colour accents.",
+    "knobs": {
+     "page": "#fff8f0",
+     "card": "#ffffff",
+     "ink": "#342b45",
+     "main": "#ee6b9b",
+     "chroma": 1.25,
+     "round": 18,
+     "shadow": "soft",
+     "depth": 0.35,
+     "font": "round",
+     "space": 1.08
+    }
+   },
+   {
+    "name": "Playful field notes",
+    "see": "A warm paper-like surface with ink-blue details and friendly, organic corners.",
+    "knobs": {
+     "page": "#f4f0e5",
+     "card": "#fffdf5",
+     "ink": "#273c52",
+     "main": "#e4774f",
+     "warm": 0.8,
+     "round": 14,
+     "shadow": "soft",
+     "depth": 0.2,
+     "grain": 0.18,
+     "font": "round"
+    }
+   },
+   {
+    "name": "Retro arcade",
+    "see": "A deep midnight canvas lit up with vivid teal and tangerine highlights.",
+    "knobs": {
+     "page": "#15142b",
+     "card": "#211f3d",
+     "ink": "#f6f0ff",
+     "main": "#7ce8c2",
+     "accent": 28,
+     "chroma": 1.4,
+     "round": 12,
+     "shadow": "glow",
+     "depth": 0.3
+    }
+   },
+   {
+    "name": "Sunny stickers",
+    "see": "A soft lilac background, sunny yellow accents, and playful pill-shaped details.",
+    "knobs": {
+     "page": "#f1efff",
+     "card": "#ffffff",
+     "ink": "#38304d",
+     "main": "#f2b93b",
+     "chroma": 1.2,
+     "round": 22,
+     "shadow": "hard",
+     "depth": 0.22,
+     "font": "round",
+     "space": 1.05
+    }
+   }
+  ],
+  "shown": [
+   {
+    "look": "Candy dashboard",
+    "l": 0,
+    "k": 0,
+    "s": 60,
+    "far": 0.4822
+   },
+   {
+    "look": "Candy dashboard",
+    "l": 0,
+    "k": 0,
+    "s": 100,
+    "far": 0.499
+   },
+   {
+    "look": "Candy dashboard",
+    "l": 0,
+    "k": 0,
+    "s": 140,
+    "far": 0.5109
+   },
+   {
+    "look": "Candy dashboard / Playful field notes",
+    "l": 0,
+    "k": 1,
+    "s": 60,
+    "far": 0.4796
+   },
+   {
+    "look": "Candy dashboard / Playful field notes",
+    "l": 0,
+    "k": 1,
+    "s": 100,
+    "far": 0.4964
+   },
+   {
+    "look": "Candy dashboard / Playful field notes",
+    "l": 0,
+    "k": 1,
+    "s": 140,
+    "far": 0.5083
+   },
+   {
+    "look": "Candy dashboard / Retro arcade",
+    "l": 0,
+    "k": 2,
+    "s": 60,
+    "far": 1.2655
+   },
+   {
+    "look": "Candy dashboard / Retro arcade",
+    "l": 0,
+    "k": 2,
+    "s": 100,
+    "far": 1.2805
+   },
+   {
+    "look": "Candy dashboard / Retro arcade",
+    "l": 0,
+    "k": 2,
+    "s": 140,
+    "far": 1.2812
+   },
+   {
+    "look": "Candy dashboard / Sunny stickers",
+    "l": 0,
+    "k": 3,
+    "s": 60,
+    "far": 0.5034
+   },
+   {
+    "look": "Candy dashboard / Sunny stickers",
+    "l": 0,
+    "k": 3,
+    "s": 100,
+    "far": 0.5202
+   },
+   {
+    "look": "Candy dashboard / Sunny stickers",
+    "l": 0,
+    "k": 3,
+    "s": 140,
+    "far": 0.5321
+   },
+   {
+    "look": "Playful field notes / Candy dashboard",
+    "l": 1,
+    "k": 0,
+    "s": 60,
+    "far": 0.4898
+   },
+   {
+    "look": "Playful field notes / Candy dashboard",
+    "l": 1,
+    "k": 0,
+    "s": 100,
+    "far": 0.4848
+   },
+   {
+    "look": "Playful field notes / Candy dashboard",
+    "l": 1,
+    "k": 0,
+    "s": 140,
+    "far": 0.4909
+   },
+   {
+    "look": "Playful field notes",
+    "l": 1,
+    "k": 1,
+    "s": 60,
+    "far": 0.4871
+   },
+   {
+    "look": "Playful field notes",
+    "l": 1,
+    "k": 1,
+    "s": 100,
+    "far": 0.4821
+   },
+   {
+    "look": "Playful field notes",
+    "l": 1,
+    "k": 1,
+    "s": 140,
+    "far": 0.4883
+   },
+   {
+    "look": "Playful field notes / Retro arcade",
+    "l": 1,
+    "k": 2,
+    "s": 60,
+    "far": 1.2664
+   },
+   {
+    "look": "Playful field notes / Retro arcade",
+    "l": 1,
+    "k": 2,
+    "s": 100,
+    "far": 1.2682
+   },
+   {
+    "look": "Playful field notes / Retro arcade",
+    "l": 1,
+    "k": 2,
+    "s": 140,
+    "far": 1.2764
+   },
+   {
+    "look": "Playful field notes / Sunny stickers",
+    "l": 1,
+    "k": 3,
+    "s": 60,
+    "far": 0.511
+   },
+   {
+    "look": "Playful field notes / Sunny stickers",
+    "l": 1,
+    "k": 3,
+    "s": 100,
+    "far": 0.506
+   },
+   {
+    "look": "Playful field notes / Sunny stickers",
+    "l": 1,
+    "k": 3,
+    "s": 140,
+    "far": 0.5121
+   },
+   {
+    "look": "Retro arcade / Candy dashboard",
+    "l": 2,
+    "k": 0,
+    "s": 60,
+    "far": 0.2945
+   },
+   {
+    "look": "Retro arcade / Candy dashboard",
+    "l": 2,
+    "k": 0,
+    "s": 100,
+    "far": 0.299
+   },
+   {
+    "look": "Retro arcade / Candy dashboard",
+    "l": 2,
+    "k": 0,
+    "s": 140,
+    "far": 0.3088
+   },
+   {
+    "look": "Retro arcade / Playful field notes",
+    "l": 2,
+    "k": 1,
+    "s": 60,
+    "far": 0.2919
+   },
+   {
+    "look": "Retro arcade / Playful field notes",
+    "l": 2,
+    "k": 1,
+    "s": 100,
+    "far": 0.2963
+   },
+   {
+    "look": "Retro arcade / Playful field notes",
+    "l": 2,
+    "k": 1,
+    "s": 140,
+    "far": 0.3062
+   },
+   {
+    "look": "Retro arcade",
+    "l": 2,
+    "k": 2,
+    "s": 60,
+    "far": 1.0231
+   },
+   {
+    "look": "Retro arcade",
+    "l": 2,
+    "k": 2,
+    "s": 100,
+    "far": 1.0276
+   },
+   {
+    "look": "Retro arcade",
+    "l": 2,
+    "k": 2,
+    "s": 140,
+    "far": 1.0374
+   },
+   {
+    "look": "Retro arcade / Sunny stickers",
+    "l": 2,
+    "k": 3,
+    "s": 60,
+    "far": 0.3156
+   },
+   {
+    "look": "Retro arcade / Sunny stickers",
+    "l": 2,
+    "k": 3,
+    "s": 100,
+    "far": 0.32
+   },
+   {
+    "look": "Retro arcade / Sunny stickers",
+    "l": 2,
+    "k": 3,
+    "s": 140,
+    "far": 0.3299
+   },
+   {
+    "look": "Sunny stickers / Candy dashboard",
+    "l": 3,
+    "k": 0,
+    "s": 60,
+    "far": 0.4775
+   },
+   {
+    "look": "Sunny stickers / Candy dashboard",
+    "l": 3,
+    "k": 0,
+    "s": 100,
+    "far": 0.4957
+   },
+   {
+    "look": "Sunny stickers / Candy dashboard",
+    "l": 3,
+    "k": 0,
+    "s": 140,
+    "far": 0.4958
+   },
+   {
+    "look": "Sunny stickers / Playful field notes",
+    "l": 3,
+    "k": 1,
+    "s": 60,
+    "far": 0.4748
+   },
+   {
+    "look": "Sunny stickers / Playful field notes",
+    "l": 3,
+    "k": 1,
+    "s": 100,
+    "far": 0.4931
+   },
+   {
+    "look": "Sunny stickers / Playful field notes",
+    "l": 3,
+    "k": 1,
+    "s": 140,
+    "far": 0.4932
+   },
+   {
+    "look": "Sunny stickers / Retro arcade",
+    "l": 3,
+    "k": 2,
+    "s": 60,
+    "far": 1.2041
+   },
+   {
+    "look": "Sunny stickers / Retro arcade",
+    "l": 3,
+    "k": 2,
+    "s": 100,
+    "far": 1.2223
+   },
+   {
+    "look": "Sunny stickers / Retro arcade",
+    "l": 3,
+    "k": 2,
+    "s": 140,
+    "far": 1.2223
+   },
+   {
+    "look": "Sunny stickers",
+    "l": 3,
+    "k": 3,
+    "s": 60,
+    "far": 0.4987
+   },
+   {
+    "look": "Sunny stickers",
+    "l": 3,
+    "k": 3,
+    "s": 100,
+    "far": 0.5169
+   },
+   {
+    "look": "Sunny stickers",
+    "l": 3,
+    "k": 3,
+    "s": 140,
+    "far": 0.517
+   }
+  ],
+  "pick": {
+   "look": "Retro arcade / Playful field notes",
+   "l": 2,
+   "k": 1,
+   "s": 60,
+   "far": 0.2919
+  },
+  "told": "They picked \"Retro arcade with the colours of Playful field notes\" at 60% for \"Can it feel a little more playful\".\nIn design words: Retro arcade with the colours of Playful field notes.\n\nKnobs: warm 0.48, shadow glow, depth 0.18, round 12, page #f4f0e5, card #fffdf5, ink #273c52, main #e4774f\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(13, 17, 23) -> #f4f0e5\n  color: rgb(230, 237, 243) -> #273c52\nsection.panel (surface)\n  background-color: rgb(19, 26, 34) -> #fffdf5\n  color: rgb(230, 237, 243) -> #273c52\n  box-shadow: none -> 0 0 12.68px rgba(90, 120, 255, 0.304)\n  border-radius: 9px -> 10.8px\n  border-color: rgb(34, 44, 54) -> #d3d4ce\naside.sidebar (surface)\n  background-color: rgb(17, 24, 32) -> #ebe8df\n  color: rgb(230, 237, 243) -> #273c52\n  border-color: rgb(230, 237, 243) -> #d3d4ce\ntd (text, 19 of them)\n  color: rgb(230, 237, 243) -> #273c52\n  border-color: rgb(230, 237, 243) -> #d9d9d2\nsection.cards (layout)\n  color: rgb(230, 237, 243) -> #273c52\narticle.card (surface, 4 of them)\n  background-color: rgb(19, 26, 34) -> #fffdf5\n  box-shadow: none -> 0 0 12.68px rgba(90, 120, 255, 0.304)\n  border-radius: 9px -> 10.8px\n  border-color: rgb(34, 44, 54) -> #d3d4ce\ntd.page (text, 5 of them)\n  color: rgb(223, 231, 238) -> #2b4055\n  border-color: rgb(223, 231, 238) -> #d9d9d2\ndiv.panel-head (layout)\n  border-color: rgb(230, 237, 243) -> #d3d4ce\nnav.nav > a (text, 6 of them)\n  color: rgb(169, 181, 192) -> #516272\nth (text, 5 of them)\n  color: rgb(132, 145, 157) -> #6a7682\n  border-color: rgb(132, 145, 157) -> #d9d9d2\ndiv.card-label (text, 4 of them)\n  color: rgb(154, 167, 178) -> #5d6c7a\ndiv.change (text, 4 of them)\n  color: rgb(87, 199, 165) -> #b05c3d\ndiv.actions (layout)\n  color: rgb(230, 237, 243) -> #273c52\nspan.muted (text, 5 of them)\n  color: rgb(132, 145, 157) -> #6a7682\nheader.topbar > div > h1 (heading)\n  color: rgb(230, 237, 243) -> #273c52\na.active (button)\n  background-color: rgb(32, 44, 54) -> #d4d4cf\n  color: rgb(230, 237, 243) -> #273c52\n  box-shadow: none -> 0 0 10.81px rgba(90, 120, 255, 0.282)\n  border-radius: 6px -> 7.8px\nspan.status (surface, 5 of them)\n  background-color: rgb(23, 53, 46) -> #f4e1d2\n  color: rgb(102, 211, 175) -> #964e34\n  box-shadow: none -> 0 0 12.68px rgba(90, 120, 255, 0.304)\ndiv.nav-label (text, 2 of them)\n  color: rgb(119, 133, 147) -> #5f6871\ndiv.actions > button (button)\n  color: rgb(220, 229, 236) -> #2d4157\n  box-shadow: none -> 0 0 10.81px rgba(90, 120, 255, 0.282)\n  border-radius: 6px -> 7.8px\n  border-color: rgb(53, 66, 77) -> #bbbfbe\ndiv.muted (text)\n  color: rgb(132, 145, 157) -> #5f6a75\nbutton.primary (button)\n  background-color: rgb(66, 185, 148) -> #be552c\n  color: rgb(7, 20, 15) -> #fffdf9\n  box-shadow: none -> 0 0 10.81px rgba(66, 185, 148, 0.282)\n  border-radius: 6px -> 7.8px\n  border-color: rgb(66, 185, 148) -> #e4774f\nh2.brand > span (text)\n  color: rgb(87, 199, 165) -> #a05236\n\n\nWhen the code is written, call check_page with id \"46ee05e2\".",
+  "with": 0.2919
+ },
+ {
+  "words": "Make it look calmer, not so busy",
+  "page": "article",
+  "without": [
+   0.6942,
+   0.871,
+   0.7003,
+   0.7925
+  ],
+  "tokens": {
+   "without": [
+    2380,
+    2974,
+    3072,
+    3250
+   ],
+   "with": [
+    3505,
+    4031
+   ]
+  },
+  "looks": [
+   {
+    "name": "Quiet paper",
+    "see": "A warm, pared-back reading page with soft paper tones and plenty of breathing room.",
+    "knobs": {
+     "page": "#f5f2e9",
+     "card": "#fbfaf6",
+     "ink": "#30332e",
+     "main": "#64745f",
+     "flat": 0.9,
+     "chroma": 0.45,
+     "warm": 0.8,
+     "contrast": 0.9,
+     "shadow": "none",
+     "round": 4,
+     "border": 1,
+     "grain": 0.18,
+     "space": 1.2,
+     "size": 1,
+     "weight": -60,
+     "tracking": -0.035,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Cool linen",
+    "see": "A calm, airy editorial look in pale blue-gray with crisp edges and restrained green accents.",
+    "knobs": {
+     "page": "#f0f3f3",
+     "card": "#f8fafa",
+     "ink": "#30383a",
+     "main": "#547477",
+     "flat": 1,
+     "chroma": 0.35,
+     "warm": -0.65,
+     "contrast": 0.92,
+     "shadow": "none",
+     "round": 2,
+     "border": 1,
+     "space": 1.3,
+     "size": 1.02,
+     "weight": -80,
+     "tracking": -0.025,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Soft-touch",
+    "see": "A gentle, contemporary page with muted sage surfaces, rounded cards, and soft depth.",
+    "knobs": {
+     "page": "#eef1e9",
+     "card": "#fafbf7",
+     "ink": "#343a34",
+     "main": "#62775f",
+     "flat": 0.65,
+     "chroma": 0.5,
+     "warm": 0.3,
+     "contrast": 0.9,
+     "shadow": "soft",
+     "depth": 0.2,
+     "round": 14,
+     "border": 1,
+     "space": 1.15,
+     "size": 1,
+     "weight": -40,
+     "tracking": -0.03,
+     "font": "round"
+    }
+   },
+   {
+    "name": "Quiet charcoal",
+    "see": "A low-glare dark reading surface with subdued olive details and minimal visual ornament.",
+    "knobs": {
+     "page": "#202521",
+     "card": "#292f2a",
+     "ink": "#e4e7df",
+     "main": "#a1b28e",
+     "flat": 1,
+     "chroma": 0.35,
+     "warm": 0.2,
+     "contrast": 0.88,
+     "shadow": "none",
+     "round": 5,
+     "border": 1,
+     "space": 1.2,
+     "size": 1,
+     "weight": -50,
+     "tracking": -0.035,
+     "font": "serif"
+    }
+   }
+  ],
+  "shown": [
+   {
+    "look": "Quiet paper",
+    "l": 0,
+    "k": 0,
+    "s": 60,
+    "far": 0.8431
+   },
+   {
+    "look": "Quiet paper",
+    "l": 0,
+    "k": 0,
+    "s": 100,
+    "far": 1.2331
+   },
+   {
+    "look": "Quiet paper",
+    "l": 0,
+    "k": 0,
+    "s": 140,
+    "far": 1.3803
+   },
+   {
+    "look": "Quiet paper / Cool linen",
+    "l": 0,
+    "k": 1,
+    "s": 60,
+    "far": 0.8932
+   },
+   {
+    "look": "Quiet paper / Cool linen",
+    "l": 0,
+    "k": 1,
+    "s": 100,
+    "far": 1.2622
+   },
+   {
+    "look": "Quiet paper / Cool linen",
+    "l": 0,
+    "k": 1,
+    "s": 140,
+    "far": 1.3924
+   },
+   {
+    "look": "Quiet paper / Soft-touch",
+    "l": 0,
+    "k": 2,
+    "s": 60,
+    "far": 0.9814
+   },
+   {
+    "look": "Quiet paper / Soft-touch",
+    "l": 0,
+    "k": 2,
+    "s": 100,
+    "far": 1.3812
+   },
+   {
+    "look": "Quiet paper / Soft-touch",
+    "l": 0,
+    "k": 2,
+    "s": 140,
+    "far": 1.5208
+   },
+   {
+    "look": "Quiet paper / Quiet charcoal",
+    "l": 0,
+    "k": 3,
+    "s": 60,
+    "far": 7.4255
+   },
+   {
+    "look": "Quiet paper / Quiet charcoal",
+    "l": 0,
+    "k": 3,
+    "s": 100,
+    "far": 7.721
+   },
+   {
+    "look": "Quiet paper / Quiet charcoal",
+    "l": 0,
+    "k": 3,
+    "s": 140,
+    "far": 7.7623
+   },
+   {
+    "look": "Cool linen / Quiet paper",
+    "l": 1,
+    "k": 0,
+    "s": 60,
+    "far": 0.9363
+   },
+   {
+    "look": "Cool linen / Quiet paper",
+    "l": 1,
+    "k": 0,
+    "s": 100,
+    "far": 1.4621
+   },
+   {
+    "look": "Cool linen / Quiet paper",
+    "l": 1,
+    "k": 0,
+    "s": 140,
+    "far": 1.6565
+   },
+   {
+    "look": "Cool linen",
+    "l": 1,
+    "k": 1,
+    "s": 60,
+    "far": 0.9864
+   },
+   {
+    "look": "Cool linen",
+    "l": 1,
+    "k": 1,
+    "s": 100,
+    "far": 1.4914
+   },
+   {
+    "look": "Cool linen",
+    "l": 1,
+    "k": 1,
+    "s": 140,
+    "far": 1.6686
+   },
+   {
+    "look": "Cool linen / Soft-touch",
+    "l": 1,
+    "k": 2,
+    "s": 60,
+    "far": 1.075
+   },
+   {
+    "look": "Cool linen / Soft-touch",
+    "l": 1,
+    "k": 2,
+    "s": 100,
+    "far": 1.6109
+   },
+   {
+    "look": "Cool linen / Soft-touch",
+    "l": 1,
+    "k": 2,
+    "s": 140,
+    "far": 1.7983
+   },
+   {
+    "look": "Cool linen / Quiet charcoal",
+    "l": 1,
+    "k": 3,
+    "s": 60,
+    "far": 7.5397
+   },
+   {
+    "look": "Cool linen / Quiet charcoal",
+    "l": 1,
+    "k": 3,
+    "s": 100,
+    "far": 7.9842
+   },
+   {
+    "look": "Cool linen / Quiet charcoal",
+    "l": 1,
+    "k": 3,
+    "s": 140,
+    "far": 8.085
+   },
+   {
+    "look": "Soft-touch / Quiet paper",
+    "l": 2,
+    "k": 0,
+    "s": 60,
+    "far": 3.2634
+   },
+   {
+    "look": "Soft-touch / Quiet paper",
+    "l": 2,
+    "k": 0,
+    "s": 100,
+    "far": 3.5516
+   },
+   {
+    "look": "Soft-touch / Quiet paper",
+    "l": 2,
+    "k": 0,
+    "s": 140,
+    "far": 3.958
+   },
+   {
+    "look": "Soft-touch / Cool linen",
+    "l": 2,
+    "k": 1,
+    "s": 60,
+    "far": 3.3142
+   },
+   {
+    "look": "Soft-touch / Cool linen",
+    "l": 2,
+    "k": 1,
+    "s": 100,
+    "far": 3.5807
+   },
+   {
+    "look": "Soft-touch / Cool linen",
+    "l": 2,
+    "k": 1,
+    "s": 140,
+    "far": 3.9698
+   },
+   {
+    "look": "Soft-touch",
+    "l": 2,
+    "k": 2,
+    "s": 60,
+    "far": 3.4044
+   },
+   {
+    "look": "Soft-touch",
+    "l": 2,
+    "k": 2,
+    "s": 100,
+    "far": 3.7014
+   },
+   {
+    "look": "Soft-touch",
+    "l": 2,
+    "k": 2,
+    "s": 140,
+    "far": 4.1001
+   },
+   {
+    "look": "Soft-touch / Quiet charcoal",
+    "l": 2,
+    "k": 3,
+    "s": 60,
+    "far": 10.4446
+   },
+   {
+    "look": "Soft-touch / Quiet charcoal",
+    "l": 2,
+    "k": 3,
+    "s": 100,
+    "far": 10.7164
+   },
+   {
+    "look": "Soft-touch / Quiet charcoal",
+    "l": 2,
+    "k": 3,
+    "s": 140,
+    "far": 10.9484
+   },
+   {
+    "look": "Quiet charcoal / Quiet paper",
+    "l": 3,
+    "k": 0,
+    "s": 60,
+    "far": 0.8635
+   },
+   {
+    "look": "Quiet charcoal / Quiet paper",
+    "l": 3,
+    "k": 0,
+    "s": 100,
+    "far": 0.9776
+   },
+   {
+    "look": "Quiet charcoal / Quiet paper",
+    "l": 3,
+    "k": 0,
+    "s": 140,
+    "far": 1.3206
+   },
+   {
+    "look": "Quiet charcoal / Cool linen",
+    "l": 3,
+    "k": 1,
+    "s": 60,
+    "far": 0.9135
+   },
+   {
+    "look": "Quiet charcoal / Cool linen",
+    "l": 3,
+    "k": 1,
+    "s": 100,
+    "far": 1.0067
+   },
+   {
+    "look": "Quiet charcoal / Cool linen",
+    "l": 3,
+    "k": 1,
+    "s": 140,
+    "far": 1.3327
+   },
+   {
+    "look": "Quiet charcoal / Soft-touch",
+    "l": 3,
+    "k": 2,
+    "s": 60,
+    "far": 1.0018
+   },
+   {
+    "look": "Quiet charcoal / Soft-touch",
+    "l": 3,
+    "k": 2,
+    "s": 100,
+    "far": 1.1256
+   },
+   {
+    "look": "Quiet charcoal / Soft-touch",
+    "l": 3,
+    "k": 2,
+    "s": 140,
+    "far": 1.4611
+   },
+   {
+    "look": "Quiet charcoal",
+    "l": 3,
+    "k": 3,
+    "s": 60,
+    "far": 7.4458
+   },
+   {
+    "look": "Quiet charcoal",
+    "l": 3,
+    "k": 3,
+    "s": 100,
+    "far": 7.4655
+   },
+   {
+    "look": "Quiet charcoal",
+    "l": 3,
+    "k": 3,
+    "s": 140,
+    "far": 7.7027
+   }
+  ],
+  "pick": {
+   "look": "Quiet paper",
+   "l": 0,
+   "k": 0,
+   "s": 60,
+   "far": 0.8431
+  },
+  "told": "They picked \"Quiet paper\" at 60% for \"Make it look calmer, not so busy\".\nIn design words: A warm, pared-back reading page with soft paper tones and plenty of breathing room..\n\nKnobs: flat 0.54, chroma 0.67, warm 0.48, contrast 0.94, shadow none, round 4, border 1, grain 0.11, space 1.12, weight -36, tracking -0.02, font serif, page #f5f2e9, card #fbfaf6, ink #30332e, main #64745f\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(248, 248, 244) -> #f5f2e9\n  color: rgb(41, 45, 42) -> #3a3d38\n  background-image: none -> fine grain, an SVG feTurbulence noise tile at low opacity\nmain.article > p (text, 3 of them)\n  color: rgb(41, 45, 42) -> #3a3d38\npre.code-box (surface)\n  background-color: rgb(255, 255, 255) -> #fbfaf6\n  color: rgb(70, 82, 72) -> #5a5c56\n  border-radius: 8px -> 5.6px\n  border-color: rgb(225, 226, 220) -> #dad9d5\n  padding: 20px 22px -> 22.4px 24.64px\ndiv.related-grid (layout)\n  color: rgb(41, 45, 42) -> #3a3d38\n  gap: 16px -> 17.92px\nsection.newsletter (surface)\n  background-color: rgb(240, 242, 235) -> #fbfaf6\n  color: rgb(41, 45, 42) -> #3a3d38\n  border-radius: 10px -> 6.4px\n  border-color: rgb(225, 226, 220) -> #dad9d5\n  padding: 26px -> 29.12px\narticle.post-card (surface, 3 of them)\n  background-color: rgb(255, 255, 255) -> #fbfaf6\n  border-radius: 8px -> 5.6px\n  border-color: rgb(225, 226, 220) -> #dad9d5\n  padding: 18px -> 20.16px\nmain.article > h1 (heading)\n  color: rgb(41, 45, 42) -> #3a3d38\n  letter-spacing: -3.168px -> -0.021em\n  font-family: Georgia, serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\nheader.site-header (layout)\n  border-color: rgb(41, 45, 42) -> #dcdad2\nmain.article > blockquote (text)\n  color: rgb(77, 88, 76) -> #60625c\n  border-color: rgb(77, 88, 76) -> #64745f\narticle.post-card > h3 (heading, 3 of them)\n  letter-spacing: normal -> -0.021em\n  font-family: Georgia, serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\ndiv.form-row (layout)\n  color: rgb(41, 45, 42) -> #3a3d38\n  gap: 10px -> 11.2px\n#related-title (heading)\n  color: rgb(41, 45, 42) -> #3a3d38\n  letter-spacing: normal -> -0.021em\n  font-family: Georgia, serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\n#newsletter-title (heading)\n  letter-spacing: normal -> -0.021em\n  font-family: Georgia, serif -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\ndiv.form-row > input (input)\n  background-color: rgb(255, 255, 255) -> #fbfaf6\n  color: rgb(0, 0, 0) -> #3a3d38\n  border-radius: 5px -> 3.8px\n  border-color: rgb(205, 208, 199) -> #dad9d5\n  padding: 0px 12px -> 0px 12.65px\narticle.post-card > p (text, 3 of them)\n  color: rgb(116, 120, 112) -> #73746e\nsection.newsletter > p (text)\n  color: rgb(98, 103, 95) -> #70716a\ndiv.eyebrow (text)\n  color: rgb(102, 125, 101) -> #5f6e5a\ndiv.byline (text)\n  color: rgb(115, 119, 112) -> #6d6d68\nnav.nav (layout)\n  color: rgb(101, 106, 100) -> #6c6e67\n  gap: 24px -> 26.88px\ndiv.form-row > button (button)\n  background-color: rgb(67, 91, 69) -> #64745f\n  color: rgb(255, 255, 255) -> #fcf9f0\n  border-radius: 5px -> 3.8px\n  padding: 0px 16px -> 0px 16.86px\narticle.post-card > span (text, 3 of them)\n  color: rgb(120, 133, 113) -> #70716b\ndiv.byline > strong (text)\n  color: rgb(52, 57, 52) -> #454842\n\n\nWhen the code is written, call check_page with id \"723074e4\".",
+  "with": 0.8431
+ },
+ {
+  "words": "Give it that old money look",
+  "page": "shop",
+  "without": [
+   0.3808,
+   0.2432,
+   0.2736,
+   0.1802
+  ],
+  "tokens": {
+   "without": [
+    1439,
+    2192,
+    2259,
+    2221
+   ],
+   "with": [
+    4380,
+    8754
+   ]
+  },
+  "looks": [
+   {
+    "name": "Country estate",
+    "see": "Warm ivory, deep racing green, and classic serif details—like a quiet English garden shop.",
+    "knobs": {
+     "page": "#f6f2e8",
+     "card": "#fffdf7",
+     "ink": "#26372d",
+     "main": "#315b43",
+     "flat": 0.8,
+     "chroma": 0.65,
+     "warm": 0.8,
+     "shadow": "soft",
+     "depth": 0.2,
+     "round": 2,
+     "border": 1,
+     "grain": 0.12,
+     "space": 1.1,
+     "size": 1.05,
+     "weight": -80,
+     "tracking": 0.01,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Townhouse library",
+    "see": "Parchment and oxblood with restrained brass accents, composed like an inherited book collection.",
+    "knobs": {
+     "page": "#f1eadc",
+     "card": "#faf6ed",
+     "ink": "#34251f",
+     "main": "#713c34",
+     "flat": 0.9,
+     "chroma": 0.55,
+     "warm": 1,
+     "shadow": "hard",
+     "depth": 0.12,
+     "round": 0,
+     "border": 1,
+     "grain": 0.18,
+     "space": 1.05,
+     "size": 1.08,
+     "weight": -60,
+     "tracking": 0.025,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Coastal club",
+    "see": "Sea-glass blue, chalk white, and navy in a crisp, tailored country-club palette.",
+    "knobs": {
+     "page": "#edf1ec",
+     "card": "#fbfcf8",
+     "ink": "#263642",
+     "main": "#496c70",
+     "flat": 0.85,
+     "chroma": 0.5,
+     "warm": -0.25,
+     "shadow": "soft",
+     "depth": 0.15,
+     "round": 1,
+     "border": 1,
+     "grain": 0.04,
+     "space": 1.12,
+     "size": 1.05,
+     "weight": -100,
+     "tracking": 0.04,
+     "font": "serif"
+    }
+   },
+   {
+    "name": "Heritage conservatory",
+    "see": "Deep botanical green and aged cream, with the stately feel of a Victorian glasshouse.",
+    "knobs": {
+     "page": "#e9e4d5",
+     "card": "#f7f3e8",
+     "ink": "#24352c",
+     "main": "#3c6047",
+     "flat": 0.65,
+     "chroma": 0.6,
+     "warm": 0.9,
+     "shadow": "soft",
+     "depth": 0.28,
+     "round": 3,
+     "border": 1,
+     "grain": 0.1,
+     "space": 1.08,
+     "size": 1.12,
+     "weight": -40,
+     "tracking": 0.02,
+     "font": "serif",
+     "accent": 135
+    }
+   }
+  ],
+  "shown": [
+   {
+    "look": "Country estate",
+    "l": 0,
+    "k": 0,
+    "s": 60,
+    "far": 0.8319
+   },
+   {
+    "look": "Country estate",
+    "l": 0,
+    "k": 0,
+    "s": 100,
+    "far": 0.6274
+   },
+   {
+    "look": "Country estate",
+    "l": 0,
+    "k": 0,
+    "s": 140,
+    "far": 0.6208
+   },
+   {
+    "look": "Country estate / Townhouse library",
+    "l": 0,
+    "k": 1,
+    "s": 60,
+    "far": 0.8648
+   },
+   {
+    "look": "Country estate / Townhouse library",
+    "l": 0,
+    "k": 1,
+    "s": 100,
+    "far": 0.6625
+   },
+   {
+    "look": "Country estate / Townhouse library",
+    "l": 0,
+    "k": 1,
+    "s": 140,
+    "far": 0.6562
+   },
+   {
+    "look": "Country estate / Coastal club",
+    "l": 0,
+    "k": 2,
+    "s": 60,
+    "far": 0.851
+   },
+   {
+    "look": "Country estate / Coastal club",
+    "l": 0,
+    "k": 2,
+    "s": 100,
+    "far": 0.6458
+   },
+   {
+    "look": "Country estate / Coastal club",
+    "l": 0,
+    "k": 2,
+    "s": 140,
+    "far": 0.6394
+   },
+   {
+    "look": "Country estate / Heritage conservatory",
+    "l": 0,
+    "k": 3,
+    "s": 60,
+    "far": 0.8558
+   },
+   {
+    "look": "Country estate / Heritage conservatory",
+    "l": 0,
+    "k": 3,
+    "s": 100,
+    "far": 0.6547
+   },
+   {
+    "look": "Country estate / Heritage conservatory",
+    "l": 0,
+    "k": 3,
+    "s": 140,
+    "far": 0.6484
+   },
+   {
+    "look": "Townhouse library / Country estate",
+    "l": 1,
+    "k": 0,
+    "s": 60,
+    "far": 0.6593
+   },
+   {
+    "look": "Townhouse library / Country estate",
+    "l": 1,
+    "k": 0,
+    "s": 100,
+    "far": 0.6138
+   },
+   {
+    "look": "Townhouse library / Country estate",
+    "l": 1,
+    "k": 0,
+    "s": 140,
+    "far": 0.6064
+   },
+   {
+    "look": "Townhouse library",
+    "l": 1,
+    "k": 1,
+    "s": 60,
+    "far": 0.6943
+   },
+   {
+    "look": "Townhouse library",
+    "l": 1,
+    "k": 1,
+    "s": 100,
+    "far": 0.6491
+   },
+   {
+    "look": "Townhouse library",
+    "l": 1,
+    "k": 1,
+    "s": 140,
+    "far": 0.6421
+   },
+   {
+    "look": "Townhouse library / Coastal club",
+    "l": 1,
+    "k": 2,
+    "s": 60,
+    "far": 0.6777
+   },
+   {
+    "look": "Townhouse library / Coastal club",
+    "l": 1,
+    "k": 2,
+    "s": 100,
+    "far": 0.6324
+   },
+   {
+    "look": "Townhouse library / Coastal club",
+    "l": 1,
+    "k": 2,
+    "s": 140,
+    "far": 0.6253
+   },
+   {
+    "look": "Townhouse library / Heritage conservatory",
+    "l": 1,
+    "k": 3,
+    "s": 60,
+    "far": 0.6864
+   },
+   {
+    "look": "Townhouse library / Heritage conservatory",
+    "l": 1,
+    "k": 3,
+    "s": 100,
+    "far": 0.6411
+   },
+   {
+    "look": "Townhouse library / Heritage conservatory",
+    "l": 1,
+    "k": 3,
+    "s": 140,
+    "far": 0.6339
+   },
+   {
+    "look": "Coastal club / Country estate",
+    "l": 2,
+    "k": 0,
+    "s": 60,
+    "far": 0.6509
+   },
+   {
+    "look": "Coastal club / Country estate",
+    "l": 2,
+    "k": 0,
+    "s": 100,
+    "far": 0.6113
+   },
+   {
+    "look": "Coastal club / Country estate",
+    "l": 2,
+    "k": 0,
+    "s": 140,
+    "far": 0.598
+   },
+   {
+    "look": "Coastal club / Townhouse library",
+    "l": 2,
+    "k": 1,
+    "s": 60,
+    "far": 0.6857
+   },
+   {
+    "look": "Coastal club / Townhouse library",
+    "l": 2,
+    "k": 1,
+    "s": 100,
+    "far": 0.6464
+   },
+   {
+    "look": "Coastal club / Townhouse library",
+    "l": 2,
+    "k": 1,
+    "s": 140,
+    "far": 0.6335
+   },
+   {
+    "look": "Coastal club",
+    "l": 2,
+    "k": 2,
+    "s": 60,
+    "far": 0.6691
+   },
+   {
+    "look": "Coastal club",
+    "l": 2,
+    "k": 2,
+    "s": 100,
+    "far": 0.6297
+   },
+   {
+    "look": "Coastal club",
+    "l": 2,
+    "k": 2,
+    "s": 140,
+    "far": 0.6166
+   },
+   {
+    "look": "Coastal club / Heritage conservatory",
+    "l": 2,
+    "k": 3,
+    "s": 60,
+    "far": 0.678
+   },
+   {
+    "look": "Coastal club / Heritage conservatory",
+    "l": 2,
+    "k": 3,
+    "s": 100,
+    "far": 0.6386
+   },
+   {
+    "look": "Coastal club / Heritage conservatory",
+    "l": 2,
+    "k": 3,
+    "s": 140,
+    "far": 0.6257
+   },
+   {
+    "look": "Heritage conservatory / Country estate",
+    "l": 3,
+    "k": 0,
+    "s": 60,
+    "far": 0.8389
+   },
+   {
+    "look": "Heritage conservatory / Country estate",
+    "l": 3,
+    "k": 0,
+    "s": 100,
+    "far": 0.6639
+   },
+   {
+    "look": "Heritage conservatory / Country estate",
+    "l": 3,
+    "k": 0,
+    "s": 140,
+    "far": 0.6418
+   },
+   {
+    "look": "Heritage conservatory / Townhouse library",
+    "l": 3,
+    "k": 1,
+    "s": 60,
+    "far": 0.8721
+   },
+   {
+    "look": "Heritage conservatory / Townhouse library",
+    "l": 3,
+    "k": 1,
+    "s": 100,
+    "far": 0.6997
+   },
+   {
+    "look": "Heritage conservatory / Townhouse library",
+    "l": 3,
+    "k": 1,
+    "s": 140,
+    "far": 0.678
+   },
+   {
+    "look": "Heritage conservatory / Coastal club",
+    "l": 3,
+    "k": 2,
+    "s": 60,
+    "far": 0.8583
+   },
+   {
+    "look": "Heritage conservatory / Coastal club",
+    "l": 3,
+    "k": 2,
+    "s": 100,
+    "far": 0.6828
+   },
+   {
+    "look": "Heritage conservatory / Coastal club",
+    "l": 3,
+    "k": 2,
+    "s": 140,
+    "far": 0.661
+   },
+   {
+    "look": "Heritage conservatory",
+    "l": 3,
+    "k": 3,
+    "s": 60,
+    "far": 0.8629
+   },
+   {
+    "look": "Heritage conservatory",
+    "l": 3,
+    "k": 3,
+    "s": 100,
+    "far": 0.6915
+   },
+   {
+    "look": "Heritage conservatory",
+    "l": 3,
+    "k": 3,
+    "s": 140,
+    "far": 0.6697
+   }
+  ],
+  "pick": {
+   "look": "Coastal club / Country estate",
+   "l": 2,
+   "k": 0,
+   "s": 140,
+   "far": 0.598
+  },
+  "told": "They picked \"Coastal club with the colours of Country estate\" at 140% for \"Give it that old money look\".\nIn design words: Coastal club with the colours of Country estate.\n\nKnobs: flat 1, chroma 0.51, warm 1.12, shadow soft, depth 0.21, round 1, border 1, grain 0.06, space 1.17, size 1.07, weight -140, tracking 0.06, font serif, page #f6f2e8, card #fffdf7, ink #26372d, main #315b43\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(255, 255, 255) -> #f6f2e8\n  color: rgb(28, 36, 48) -> #26372d\n  background-image: none -> fine grain, an SVG feTurbulence noise tile at low opacity\nsection.hero (surface)\n  background-image: linear-gradient(120deg, rgb(230, 255, 246), rgb(223, 241, 255)) -> none\n  background-color: rgba(0, 0, 0, 0) -> #ebe8de\n  padding: 72px 40px -> 84.1px 46.72px\n#plants (layout)\n  gap: 20px -> 23.36px\narticle.card (surface, 3 of them)\n  background-color: rgb(255, 255, 255) -> #fffdf7\n  box-shadow: rgba(20, 40, 60, 0.14) 0px 6px 18px 0px -> 0 1.42px 4.05px rgba(20, 20, 30, 0.063), 0 9.78px 24.4px rgba(20, 20, 30, 0.065)\n  border-radius: 10px -> 1px\n  border-width: 0px -> 1px\n  border-style: none -> solid\n  border-color: rgb(28, 36, 48) -> #dedcd6\n  padding: 20px -> 23.36px\nform (layout)\n  gap: 10px -> 11.68px\nheader (layout)\n  border-color: rgb(28, 36, 48) -> #dfded4\n  gap: 24px -> 28.03px\nsection.hero > h1 (heading)\n  font-size: 44px -> 47.08px\n  letter-spacing: normal -> 0.056em\n  font-weight: 700 -> 600\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\narticle.card > p (text, 3 of them)\n  color: rgb(91, 102, 117) -> #657066\narticle.card > h3 (heading, 3 of them)\n  font-size: 20px -> 21.4px\n  letter-spacing: normal -> 0.056em\n  font-weight: 700 -> 600\n  font-family: system-ui -> Charter, \"Iowan Old Style\", \"Palatino Linotype\", Georgia, serif\nsection.hero > p (text)\n  color: rgb(74, 85, 99) -> #556257\nbutton.btn (button, 2 of them)\n  background-image: linear-gradient(rgb(23, 163, 127), rgb(15, 123, 95)) -> none\n  background-color: rgba(0, 0, 0, 0) -> #39634b\n  color: rgb(255, 255, 255) -> #f6f2e8\n  box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 6px 0px -> 0 1.25px 3.63px rgba(20, 20, 30, 0.058), 0 8.27px 21.04px rgba(20, 20, 30, 0.055)\n  border-radius: 8px -> 0.75px\n  padding: 12px 20px -> 12.91px 21.51px\n  font-weight: 600 -> 500\nform > input (input)\n  background-color: rgb(255, 255, 255) -> #fffdf7\n  border-radius: 8px -> 0.75px\n  border-color: rgb(197, 204, 212) -> #dedcd6\n  padding: 11px 12px -> 11.83px 12.91px\nspan.price (text, 3 of them)\n  color: rgb(15, 123, 95) -> #315b43\n\n\nWhen the code is written, call check_page with id \"cb2d4639\".",
+  "with": 0.598
+ },
+ {
+  "words": "Can you make it feel more welcoming",
+  "page": "dashboard",
+  "without": [
+   0.1805,
+   0.1758,
+   0.1758,
+   0.176
+  ],
+  "tokens": {
+   "without": [
+    2956,
+    3769,
+    3677,
+    3775
+   ],
+   "with": [
+    9254,
+    15406
+   ]
+  },
+  "looks": [
+   {
+    "name": "Warm studio",
+    "see": "A soft, sunlit workspace with creamy surfaces, gentle corners, and a welcoming teal accent.",
+    "knobs": {
+     "page": "#f5f2eb",
+     "card": "#fffdf8",
+     "ink": "#24332f",
+     "main": "#378e76",
+     "warm": 0.8,
+     "chroma": 0.8,
+     "light": 0.12,
+     "round": 14,
+     "shadow": "soft",
+     "depth": 0.25,
+     "space": 1.08,
+     "font": "round"
+    }
+   },
+   {
+    "name": "Garden café",
+    "see": "A relaxed café-inspired dashboard with leafy greens, warm paper tones, and pillowy shapes.",
+    "knobs": {
+     "page": "#f1f3e9",
+     "card": "#fffdf3",
+     "ink": "#30382b",
+     "main": "#668b58",
+     "warm": 0.7,
+     "chroma": 1.1,
+     "light": 0.1,
+     "round": 22,
+     "shadow": "soft",
+     "depth": 0.3,
+     "space": 1.12,
+     "font": "round"
+    }
+   },
+   {
+    "name": "Friendly notebook",
+    "see": "A bright, tidy paper notebook with crisp blue details and subtle, practical borders.",
+    "knobs": {
+     "page": "#f4f7fb",
+     "card": "#ffffff",
+     "ink": "#243449",
+     "main": "#4d83bd",
+     "warm": -0.25,
+     "chroma": 0.9,
+     "light": 0.1,
+     "round": 8,
+     "shadow": "soft",
+     "depth": 0.15,
+     "border": 1,
+     "space": 1.06,
+     "font": "grotesk"
+    }
+   },
+   {
+    "name": "Peach lounge",
+    "see": "A cheerful, cozy lounge feel with peachy highlights, rosy surfaces, and generous rounded cards.",
+    "knobs": {
+     "page": "#f8efeb",
+     "card": "#fffaf6",
+     "ink": "#42312f",
+     "main": "#c8755d",
+     "warm": 1,
+     "chroma": 1.15,
+     "light": 0.12,
+     "round": 18,
+     "shadow": "soft",
+     "depth": 0.28,
+     "space": 1.1,
+     "font": "round"
+    }
+   }
+  ],
+  "shown": [
+   {
+    "look": "Warm studio",
+    "l": 0,
+    "k": 0,
+    "s": 60,
+    "far": 0.4746
+   },
+   {
+    "look": "Warm studio",
+    "l": 0,
+    "k": 0,
+    "s": 100,
+    "far": 0.4801
+   },
+   {
+    "look": "Warm studio",
+    "l": 0,
+    "k": 0,
+    "s": 140,
+    "far": 0.488
+   },
+   {
+    "look": "Warm studio / Garden café",
+    "l": 0,
+    "k": 1,
+    "s": 60,
+    "far": 0.4752
+   },
+   {
+    "look": "Warm studio / Garden café",
+    "l": 0,
+    "k": 1,
+    "s": 100,
+    "far": 0.4808
+   },
+   {
+    "look": "Warm studio / Garden café",
+    "l": 0,
+    "k": 1,
+    "s": 140,
+    "far": 0.4886
+   },
+   {
+    "look": "Warm studio / Friendly notebook",
+    "l": 0,
+    "k": 2,
+    "s": 60,
+    "far": 0.4643
+   },
+   {
+    "look": "Warm studio / Friendly notebook",
+    "l": 0,
+    "k": 2,
+    "s": 100,
+    "far": 0.4699
+   },
+   {
+    "look": "Warm studio / Friendly notebook",
+    "l": 0,
+    "k": 2,
+    "s": 140,
+    "far": 0.4777
+   },
+   {
+    "look": "Warm studio / Peach lounge",
+    "l": 0,
+    "k": 3,
+    "s": 60,
+    "far": 0.4894
+   },
+   {
+    "look": "Warm studio / Peach lounge",
+    "l": 0,
+    "k": 3,
+    "s": 100,
+    "far": 0.4949
+   },
+   {
+    "look": "Warm studio / Peach lounge",
+    "l": 0,
+    "k": 3,
+    "s": 140,
+    "far": 0.5027
+   },
+   {
+    "look": "Garden café / Warm studio",
+    "l": 1,
+    "k": 0,
+    "s": 60,
+    "far": 0.4863
+   },
+   {
+    "look": "Garden café / Warm studio",
+    "l": 1,
+    "k": 0,
+    "s": 100,
+    "far": 0.5165
+   },
+   {
+    "look": "Garden café / Warm studio",
+    "l": 1,
+    "k": 0,
+    "s": 140,
+    "far": 0.5297
+   },
+   {
+    "look": "Garden café",
+    "l": 1,
+    "k": 1,
+    "s": 60,
+    "far": 0.4869
+   },
+   {
+    "look": "Garden café",
+    "l": 1,
+    "k": 1,
+    "s": 100,
+    "far": 0.5171
+   },
+   {
+    "look": "Garden café",
+    "l": 1,
+    "k": 1,
+    "s": 140,
+    "far": 0.5303
+   },
+   {
+    "look": "Garden café / Friendly notebook",
+    "l": 1,
+    "k": 2,
+    "s": 60,
+    "far": 0.476
+   },
+   {
+    "look": "Garden café / Friendly notebook",
+    "l": 1,
+    "k": 2,
+    "s": 100,
+    "far": 0.5062
+   },
+   {
+    "look": "Garden café / Friendly notebook",
+    "l": 1,
+    "k": 2,
+    "s": 140,
+    "far": 0.5194
+   },
+   {
+    "look": "Garden café / Peach lounge",
+    "l": 1,
+    "k": 3,
+    "s": 60,
+    "far": 0.501
+   },
+   {
+    "look": "Garden café / Peach lounge",
+    "l": 1,
+    "k": 3,
+    "s": 100,
+    "far": 0.5312
+   },
+   {
+    "look": "Garden café / Peach lounge",
+    "l": 1,
+    "k": 3,
+    "s": 140,
+    "far": 0.5444
+   },
+   {
+    "look": "Friendly notebook / Warm studio",
+    "l": 2,
+    "k": 0,
+    "s": 60,
+    "far": 0.2508
+   },
+   {
+    "look": "Friendly notebook / Warm studio",
+    "l": 2,
+    "k": 0,
+    "s": 100,
+    "far": 0.2541
+   },
+   {
+    "look": "Friendly notebook / Warm studio",
+    "l": 2,
+    "k": 0,
+    "s": 140,
+    "far": 0.2574
+   },
+   {
+    "look": "Friendly notebook / Garden café",
+    "l": 2,
+    "k": 1,
+    "s": 60,
+    "far": 0.2514
+   },
+   {
+    "look": "Friendly notebook / Garden café",
+    "l": 2,
+    "k": 1,
+    "s": 100,
+    "far": 0.2547
+   },
+   {
+    "look": "Friendly notebook / Garden café",
+    "l": 2,
+    "k": 1,
+    "s": 140,
+    "far": 0.258
+   },
+   {
+    "look": "Friendly notebook",
+    "l": 2,
+    "k": 2,
+    "s": 60,
+    "far": 0.2406
+   },
+   {
+    "look": "Friendly notebook",
+    "l": 2,
+    "k": 2,
+    "s": 100,
+    "far": 0.2439
+   },
+   {
+    "look": "Friendly notebook",
+    "l": 2,
+    "k": 2,
+    "s": 140,
+    "far": 0.2472
+   },
+   {
+    "look": "Friendly notebook / Peach lounge",
+    "l": 2,
+    "k": 3,
+    "s": 60,
+    "far": 0.2657
+   },
+   {
+    "look": "Friendly notebook / Peach lounge",
+    "l": 2,
+    "k": 3,
+    "s": 100,
+    "far": 0.269
+   },
+   {
+    "look": "Friendly notebook / Peach lounge",
+    "l": 2,
+    "k": 3,
+    "s": 140,
+    "far": 0.2723
+   },
+   {
+    "look": "Peach lounge / Warm studio",
+    "l": 3,
+    "k": 0,
+    "s": 60,
+    "far": 0.476
+   },
+   {
+    "look": "Peach lounge / Warm studio",
+    "l": 3,
+    "k": 0,
+    "s": 100,
+    "far": 0.499
+   },
+   {
+    "look": "Peach lounge / Warm studio",
+    "l": 3,
+    "k": 0,
+    "s": 140,
+    "far": 0.5089
+   },
+   {
+    "look": "Peach lounge / Garden café",
+    "l": 3,
+    "k": 1,
+    "s": 60,
+    "far": 0.4766
+   },
+   {
+    "look": "Peach lounge / Garden café",
+    "l": 3,
+    "k": 1,
+    "s": 100,
+    "far": 0.4996
+   },
+   {
+    "look": "Peach lounge / Garden café",
+    "l": 3,
+    "k": 1,
+    "s": 140,
+    "far": 0.5096
+   },
+   {
+    "look": "Peach lounge / Friendly notebook",
+    "l": 3,
+    "k": 2,
+    "s": 60,
+    "far": 0.4657
+   },
+   {
+    "look": "Peach lounge / Friendly notebook",
+    "l": 3,
+    "k": 2,
+    "s": 100,
+    "far": 0.4887
+   },
+   {
+    "look": "Peach lounge / Friendly notebook",
+    "l": 3,
+    "k": 2,
+    "s": 140,
+    "far": 0.4987
+   },
+   {
+    "look": "Peach lounge",
+    "l": 3,
+    "k": 3,
+    "s": 60,
+    "far": 0.4907
+   },
+   {
+    "look": "Peach lounge",
+    "l": 3,
+    "k": 3,
+    "s": 100,
+    "far": 0.5137
+   },
+   {
+    "look": "Peach lounge",
+    "l": 3,
+    "k": 3,
+    "s": 140,
+    "far": 0.5237
+   }
+  ],
+  "pick": {
+   "look": "Friendly notebook",
+   "l": 2,
+   "k": 2,
+   "s": 60,
+   "far": 0.2406
+  },
+  "told": "They picked \"Friendly notebook\" at 60% for \"Can you make it feel more welcoming\".\nIn design words: A bright, tidy paper notebook with crisp blue details and subtle, practical borders..\n\nKnobs: chroma 0.94, light 0.06, warm -0.15, shadow soft, depth 0.09, round 8, border 1, space 1.04, font grotesk, page #f4f7fb, card #ffffff, ink #243449, main #4d83bd\n\nMake these exact changes in the project's own styles. Change a shared token or variable where one exists instead of repeating values:\nbody (page)\n  background-color: rgb(13, 17, 23) -> #f4f7fb\n  color: rgb(230, 237, 243) -> #243449\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nsection.panel (surface)\n  background-color: rgb(19, 26, 34) -> #ffffff\n  color: rgb(230, 237, 243) -> #243449\n  box-shadow: none -> 0 1.18px 3.45px rgba(20, 20, 30, 0.055), 0 7.62px 19.6px rgba(20, 20, 30, 0.051)\n  border-radius: 9px -> 8.4px\n  border-color: rgb(34, 44, 54) -> #dedede\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\naside.sidebar (surface)\n  background-color: rgb(17, 24, 32) -> #ebeff4\n  color: rgb(230, 237, 243) -> #243449\n  padding: 28px 18px -> 29.01px 18.65px\n  border-color: rgb(230, 237, 243) -> #d2d8df\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ntd (text, 19 of them)\n  color: rgb(230, 237, 243) -> #243449\n  border-color: rgb(230, 237, 243) -> #d8dde4\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nsection.cards (layout)\n  color: rgb(230, 237, 243) -> #243449\n  gap: 16px -> 16.58px\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\narticle.card (surface, 4 of them)\n  background-color: rgb(19, 26, 34) -> #ffffff\n  box-shadow: none -> 0 1.18px 3.45px rgba(20, 20, 30, 0.055), 0 7.62px 19.6px rgba(20, 20, 30, 0.051)\n  border-radius: 9px -> 8.4px\n  border-color: rgb(34, 44, 54) -> #dedede\n  padding: 18px -> 18.65px\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ntd.page (text, 5 of them)\n  color: rgb(223, 231, 238) -> #28384d\n  border-color: rgb(223, 231, 238) -> #d8dde4\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.panel-head (layout)\n  border-color: rgb(230, 237, 243) -> #d2d8df\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nnav.nav > a (text, 6 of them)\n  color: rgb(169, 181, 192) -> #4e5c6f\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nth (text, 5 of them)\n  color: rgb(132, 145, 157) -> #677383\n  border-color: rgb(132, 145, 157) -> #d8dde4\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.card-value (text, 4 of them)\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.card-label (text, 4 of them)\n  color: rgb(154, 167, 178) -> #5a6779\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.change (text, 4 of them)\n  color: rgb(87, 199, 165) -> #4878ab\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.actions (layout)\n  color: rgb(230, 237, 243) -> #243449\n  gap: 10px -> 10.36px\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nspan.muted (text, 5 of them)\n  color: rgb(132, 145, 157) -> #677383\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nheader.topbar > div > h1 (heading)\n  color: rgb(230, 237, 243) -> #243449\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\na.active (button)\n  background-color: rgb(32, 44, 54) -> #d3d8df\n  color: rgb(230, 237, 243) -> #243449\n  box-shadow: none -> 0 1.11px 3.27px rgba(20, 20, 30, 0.053), 0 6.97px 18.16px rgba(20, 20, 30, 0.046)\n  padding: 9px 11px -> 9.15px 11.18px\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nspan.status (surface, 5 of them)\n  background-color: rgb(23, 53, 46) -> #dee8f3\n  color: rgb(102, 211, 175) -> #3c6693\n  box-shadow: none -> 0 1.18px 3.45px rgba(20, 20, 30, 0.055), 0 7.62px 19.6px rgba(20, 20, 30, 0.051)\n  border-width: 0px -> 1px\n  border-style: none -> solid\n  border-color: rgb(102, 211, 175) -> #bec7d2\n  padding: 3px 8px -> 3.11px 8.29px\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.nav-label (text, 2 of them)\n  color: rgb(119, 133, 147) -> #616b78\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nh2.brand (heading)\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.actions > button (button)\n  color: rgb(220, 229, 236) -> #2a3a4e\n  box-shadow: none -> 0 1.11px 3.27px rgba(20, 20, 30, 0.053), 0 6.97px 18.16px rgba(20, 20, 30, 0.046)\n  border-color: rgb(53, 66, 77) -> #d3d6da\n  padding: 9px 14px -> 9.15px 14.23px\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.muted (text)\n  color: rgb(132, 145, 157) -> #616d7c\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nbutton.primary (button)\n  background-color: rgb(66, 185, 148) -> #4177b0\n  color: rgb(7, 20, 15) -> #fcfdff\n  box-shadow: none -> 0 1.11px 3.27px rgba(20, 20, 30, 0.053), 0 6.97px 18.16px rgba(20, 20, 30, 0.046)\n  border-color: rgb(66, 185, 148) -> #505963\n  padding: 9px 14px -> 9.15px 14.23px\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\ndiv.panel-head > h2 (heading)\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\nh2.brand > span (text)\n  color: rgb(87, 199, 165) -> #406c9c\n  font-family: system-ui, -apple-system, sans-serif -> \"Helvetica Neue\", Helvetica, Arial, sans-serif\n\n\nWhen the code is written, call check_page with id \"a27f241c\".",
+  "with": 0.2412
  }
 ]

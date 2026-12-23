@@ -18,15 +18,15 @@ export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => 
 export const over = (top, under) => top.a >= 1 ? top : { r: top.r * top.a + under.r * (1 - top.a), g: top.g * top.a + under.g * (1 - top.a), b: top.b * top.a + under.b * (1 - top.a), a: 1 };
 
 // ---------- the knobs. These values change nothing. ----------
-export const NOTHING = { flat: 0, chroma: 1, light: 0, warm: 0, contrast: 1, dark: 0, shadow: 'keep', depth: 0, round: null, border: null, grain: 0, glass: 0, space: 1, size: 1, weight: 0, tracking: 0, font: null, accent: null, page: null, card: null, ink: null, main: null };
+export const NOTHING = { flat: 0, chroma: 1, light: 0, warm: 0, contrast: 1, dark: 0, shadow: 'keep', depth: 0, round: null, border: null, grain: 0, glass: 0, space: 1, size: 1, weight: 0, tracking: 0, font: null, text: null, accent: null, page: null, card: null, ink: null, main: null };
 /** The knobs that are about colour. The picker can take these from one look and the rest from another. */
 export const COLOURS = ['page', 'card', 'ink', 'main', 'accent', 'chroma', 'warm', 'dark', 'light', 'contrast'];
 export const KNOBS = {
   page: 'colour of the page, #hex', card: 'colour of cards and boxes, #hex', ink: 'colour of the text, #hex', main: 'colour of buttons and links, #hex',
   flat: 'gradients, gloss and shadows taken out, 0 to 1', chroma: 'how colourful, 1 is as it was, 0 is grey', light: 'surfaces lighter or darker, -0.2 to 0.2', warm: 'whites and greys towards cream (1) or cool blue (-1)', contrast: 'text against its background, 1 is as it was',
   dark: '1 turns a light page dark, -1 a dark page light, not needed with page and ink', shadow: 'soft, hard, glow, none or keep', depth: 'how strong that shadow is, 0 to 1', round: 'corner radius in px', border: 'border width in px', grain: 'fine paper texture, 0 to 1', glass: 'see-through blurred surfaces, 0 to 1',
-  space: 'padding and gaps, 1 is as it was', size: 'headings, 1 is as it was', weight: 'headings and buttons bolder or lighter, -300 to 300', tracking: 'heading letter spacing in em', font: 'serif, mono, round, grotesk or null', accent: 'accent hue in degrees or null' };
-const FONTS = { serif: 'Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif', mono: 'ui-monospace, "JetBrains Mono", Menlo, monospace', round: 'ui-rounded, "SF Pro Rounded", Nunito, Quicksand, sans-serif', grotesk: '"Helvetica Neue", Helvetica, Arial, sans-serif' };
+  space: 'padding and gaps, 1 is as it was', size: 'headings, 1 is as it was', weight: 'headings and buttons bolder or lighter, -300 to 300', tracking: 'heading letter spacing in em', font: 'typeface of the headings: serif, sans, mono, round, grotesk', text: 'typeface of everything else, the same choices', accent: 'accent hue in degrees or null' };
+export const FONTS = { sans: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif', mono: 'ui-monospace, "JetBrains Mono", Menlo, monospace', round: 'ui-rounded, "SF Pro Rounded", Nunito, Quicksand, sans-serif', grotesk: '"Helvetica Neue", Helvetica, Arial, sans-serif' };
 
 // ---------- looks: [name, the design words, what you see, knobs] ----------
 const L = (name, terms, see, k) => ({ name, terms, see, k });
@@ -91,7 +91,7 @@ export function meaning(text, learned = {}, n = 4) {
 }
 
 // ---------- knobs -> styles ----------
-const mix = (a, b, k) => a + (b - a) * k, px = v => `${+v.toFixed(2)}px`;
+const mix = (a, b, k) => a + (b - a) * k, px = v => `${Math.abs(v) < 4 ? Math.round(v * 2) / 2 : Math.round(v)}px`;
 /** A look at some strength: 0 is the page as it was, 1 is the look, 1.5 is too much on purpose. `tuned` is what the person set by hand. */
 export function knobs(look, strength = 1, tuned = {}) {
   const k = { ...NOTHING, ...look }, out = { ...k }; for (const n of ['flat', 'light', 'warm', 'depth', 'grain', 'glass', 'weight', 'tracking']) out[n] = k[n] * strength; for (const n of ['chroma', 'contrast', 'space', 'size']) out[n] = Math.max(0, mix(1, k[n], strength));
@@ -151,7 +151,7 @@ export function turn(s, role, k, under, page) {
   if (s.gap && k.space !== 1) out.gap = s.gap.split(' ').map(v => /px/.test(v) ? px(parseFloat(v) * k.space) : v).join(' ');
   if (role === 'heading') { if (k.size !== 1) out.fontSize = px(parseFloat(s.fontSize) * k.size); if (k.tracking) out.letterSpacing = `${+k.tracking.toFixed(3)}em`; if (k.size > 1.2) out.lineHeight = '1.1'; }
   if ((role === 'heading' || role === 'button') && Math.abs(k.weight) >= 50) out.fontWeight = String(Math.round(Math.min(900, Math.max(300, +s.fontWeight + k.weight)) / 100) * 100);
-  if (k.font && (role === 'heading' || k.font !== 'serif')) out.fontFamily = FONTS[k.font];
+  const face = role === 'heading' ? k.font : k.text || (k.font === 'serif' ? null : k.font); if (FONTS[face]) out.fontFamily = FONTS[face];
   const same = { backgroundColor: css(bg || { r: 0, g: 0, b: 0, a: 0 }), color: t && css(t), padding: s.padding, gap: s.gap, borderRadius: s.borderTopLeftRadius, borderColor: s.line ? css(parse(s.line)) : parse(s.borderTopColor) && css(parse(s.borderTopColor)), borderStyle: s.borderTopStyle, backgroundImage: s.backgroundImage };
   const near = (a, b) => { const x = a && b && parse2(a), y = x && parse2(b); return x && y && x.a === y.a && Math.max(Math.abs(x.r - y.r), Math.abs(x.g - y.g), Math.abs(x.b - y.b)) < 3; };
   for (const p of Object.keys(out)) if (out[p] === same[p] || /olor/.test(p) && near(out[p], same[p])) delete out[p]; return { out, behind };

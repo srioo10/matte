@@ -2,7 +2,7 @@
 // matte: an MCP server that turns "make it matte" into exact design values by letting you pick on your own page. No packages needed.
 import http from 'node:http'; import https from 'node:https'; import net from 'node:net'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { randomBytes, timingSafeEqual } from 'node:crypto'; import { spawn } from 'node:child_process'; import { createInterface } from 'node:readline'; import { fileURLToPath } from 'node:url';
-import { borrow, sources } from './borrow.mjs'; import { LOOKS, KNOBS, NOTHING, meaning, telling } from './looks.mjs';
+import { borrow, sources } from './borrow.mjs'; import { LOOKS, KNOBS, NOTHING, meaning, telling, parse, parse2 } from './looks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), KEPT = path.join(process.env.MATTE_HOME || path.join(os.homedir(), '.local/share/matte'), 'words.json');
 const learned = () => { try { return JSON.parse(fs.readFileSync(KEPT, 'utf8')); } catch { return {}; } };
@@ -61,10 +61,16 @@ const get = id => { const s = sessions.get(id) || [...sessions.values()].at(-1);
 function told(s) {
   const p = s.pick; if (p.none) return `None of the looks was right. They pictured: "${p.note}"\nCall show_looks again with words closer to that, or with your own looks in \`looks\`.`;
   const need = p.rules.map(r => ({ ...r, change: r.change.filter(c => !c.inherited) })).filter(r => r.change.length), shown = need.slice(0, 40), base = { ...LOOKS, ...learned().looks }[p.look], k = Object.entries(p.knobs).filter(([n, v]) => n in NOTHING && v !== NOTHING[n]).map(([n, v]) => `${n} ${typeof v === 'number' ? +v.toFixed(2) : v}`).join(', ');
-  return [`They picked "${p.name}" at ${Math.round(p.strength * 100)}% for "${s.words}"${p.scope ? `, only for ${p.scope}` : ''}.`, base && `In design words: ${base.terms}.`, p.note && `They added: "${p.note}"`, `Knobs: ${k}`, '', 'Make these exact changes in the project\'s own styles. Change a shared token or variable where one exists instead of repeating values:',
-    ...shown.map(r => `${r.sel} (${r.role}${r.count > 1 ? `, ${r.count} of them` : ''})\n` + r.change.map(c => `  ${c.p}: ${short(c.from)} -> ${short(c.to)}`).join('\n')), need.length > shown.length ? `...and ${need.length - shown.length} smaller ones that follow the same pattern.` : '', '', `When the code is written, call check_page with id "${s.id}".`].filter(x => x !== false && x != null && x !== '' || x === '').join('\n');
+  return [`They picked "${p.name}" at ${Math.round(p.strength * 100)}% for "${s.words}"${p.scope ? `, only for ${p.scope}` : ''}.`, base && `In design words: ${base.terms}.`, p.note && `They added: "${p.note}"`, `Knobs: ${k}`, '', 'These values are final, they come from what the person saw. Put them into the project\'s own styles as they are:',
+    '```css', ...sheet(p, shown), '```', need.length > shown.length ? `...and ${need.length - shown.length} smaller ones that follow the same pattern.` : '', `When the code is written, call check_page with id "${s.id}".`].filter(x => x !== false && x != null && x !== '' || x === '').join('\n');
 }
-const short = v => v.startsWith('url(') ? 'fine grain, an SVG feTurbulence noise tile at low opacity' : v.length > 150 ? v.slice(0, 147) + '...' : v;
+/** The pick as CSS, as short as it gets: the page's own variables first, then what they don't cover, and rules that say the same together. */
+function sheet(p, rules) {
+  const vars = p.vars || [], covered = c => /color/.test(c.p) && vars.some(v => v.to === c.to && near(c.from, v.from)), by = new Map(), out = []; if (vars.length) out.push(`${vars[0].on} { ${vars.map(v => `${v.name}: ${v.to}`).join('; ')} }`);
+  for (const r of rules) { const body = r.change.filter(c => !covered(c)).map(c => `${c.p}: ${short(c.to)}`).join('; '); if (body) by.set(body, [...new Set([...(by.get(body) || []), r.sel])]); } for (const [body, sels] of by) out.push(`${sels.join(', ')} { ${body} }`); return out;
+}
+const near = (a, b) => { const [x, y] = [a, b].map(v => v[0] === '#' ? parse2(v) : parse(v)); return x && y && Math.abs(x.r - y.r) + Math.abs(x.g - y.g) + Math.abs(x.b - y.b) < 2; };
+const short = v => v.startsWith('url(') ? v : v.length > 150 ? v.slice(0, 147) + '...' : v;
 const TOOLS = {
   show_looks: ['Use this when someone asks for a look in words that can mean different things, like "matte", "premium", "cleaner" or "make it pop", before you write any CSS. It puts 4 meanings on their own running page and opens it, so they pick what they pictured instead of correcting your guess. Then call wait_for_pick. Bring 4 `looks` of your own in short knobs: read the page first, think of what these words make people picture (a place, a material, a brand, a time), and make the 4 clearly different from each other in colour and in shape, each with its own page, card, ink and main colours. Add `from` when they name a site, a template or a design file. Without either, matte uses its own list.',
     { page: { type: 'string', description: 'The page on this computer: http://localhost:3000/pricing, or the path of an HTML file or a folder' }, words: { type: 'string', description: 'What they said, in their own words' }, like: { type: 'array', items: { type: 'string', enum: Object.keys(LOOKS) }, description: 'Optional: which looks to show, if the words are unusual' },
