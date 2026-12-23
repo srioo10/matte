@@ -2,13 +2,14 @@
 // matte: an MCP server that turns "make it matte" into exact design values by letting you pick on your own page. No packages needed.
 import http from 'node:http'; import https from 'node:https'; import net from 'node:net'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { randomBytes, timingSafeEqual } from 'node:crypto'; import { spawn } from 'node:child_process'; import { createInterface } from 'node:readline'; import { fileURLToPath } from 'node:url';
-import { LOOKS, KNOBS, NOTHING, WORDS, meaning } from './looks.mjs';
+import { LOOKS, KNOBS, NOTHING, meaning, telling } from './looks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), KEPT = path.join(process.env.MATTE_HOME || path.join(os.homedir(), '.local/share/matte'), 'words.json');
 const learned = () => { try { return JSON.parse(fs.readFileSync(KEPT, 'utf8')); } catch { return {}; } };
 /** Remembers what these words meant to you: which look, how strong, and what you set by hand. */
-function learn(words, pick) {
-  const all = learned(); for (const w of words) { const e = all[w] ||= { looks: {} }; e.looks[pick.look] = (e.looks[pick.look] || 0) + 1; for (const o of Object.keys(e.looks)) if (o !== pick.look) e.looks[o] = Math.max(0, e.looks[o] - .5); (e.set ||= {})[pick.look] = { strength: pick.strength, tuned: pick.tuned }; }
+function learn(words, pick, look) {
+  const all = learned(); all.words ||= {}; all.looks ||= {}; if (!LOOKS[pick.look] && look) { pick.look = 'my-' + look.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); all.looks[pick.look] = { name: look.name, terms: look.terms || look.see, see: look.see, k: look.k }; }      // a look the agent made up is kept too
+  for (const w of words) { const e = all.words[w] ||= { looks: {} }; e.looks[pick.look] = (e.looks[pick.look] || 0) + 1; for (const o of Object.keys(e.looks)) if (o !== pick.look) e.looks[o] = Math.max(0, e.looks[o] - .5); (e.set ||= {})[pick.look] = { strength: pick.strength, tuned: pick.tuned }; }
   fs.mkdirSync(path.dirname(KEPT), { recursive: true }); fs.writeFileSync(KEPT + '.new', JSON.stringify(all, null, 1)); fs.renameSync(KEPT + '.new', KEPT);
 }
 
@@ -27,7 +28,7 @@ function own(s, req, res) {
   if (url === 'next') { if (s.check) return json({ reload: true, page: s.pick.page }); s.tab = { at: Date.now(), json }; const t = setTimeout(() => json({}), 25000); s.tab.json = o => { clearTimeout(t); s.tab = null; json(o); }; res.on('close', () => { clearTimeout(t); if (s.tab?.json && !res.writableEnded) s.tab = null; }); return; }
   let body = ''; req.on('data', d => { body += d; if (body.length > 4e6) req.destroy(); }); req.on('end', () => {
     let o; try { o = JSON.parse(body); } catch { return json({ error: 'not json' }, 400); }
-    if (url === 'pick') { s.pick = o; if (!o.none) learn(s.said, o); s.wake.splice(0).forEach(f => f()); return json({ ok: true }); } if (url === 'measured') { s.measured = o; s.check = null; s.wake.splice(0).forEach(f => f()); return json({ ok: true }); } json({ error: 'what?' }, 404);
+    if (url === 'pick') { s.pick = o; if (!o.none) learn(s.said, o, s.looks.find(l => l.id === o.look)); s.wake.splice(0).forEach(f => f()); return json({ ok: true }); } if (url === 'measured') { s.measured = o; s.check = null; s.wake.splice(0).forEach(f => f()); return json({ ok: true }); } json({ error: 'what?' }, 404);
   });
 }
 function file(s, req, res) {
@@ -59,7 +60,7 @@ const lookText = id => `${id}: ${LOOKS[id].name}. ${LOOKS[id].terms}.`, wait = (
 const get = id => { const s = sessions.get(id) || [...sessions.values()].at(-1); if (!s) throw new Error('Nothing is open. Call show_looks first.'); return s; };
 function told(s) {
   const p = s.pick; if (p.none) return `None of the looks was right. They pictured: "${p.note}"\nCall show_looks again with words closer to that, or with your own looks in \`looks\`.`;
-  const need = p.rules.map(r => ({ ...r, change: r.change.filter(c => !c.inherited) })).filter(r => r.change.length), shown = need.slice(0, 40), base = LOOKS[p.look], k = Object.entries(p.knobs).filter(([n, v]) => n in NOTHING && v !== NOTHING[n]).map(([n, v]) => `${n} ${typeof v === 'number' ? +v.toFixed(2) : v}`).join(', ');
+  const need = p.rules.map(r => ({ ...r, change: r.change.filter(c => !c.inherited) })).filter(r => r.change.length), shown = need.slice(0, 40), base = { ...LOOKS, ...learned().looks }[p.look], k = Object.entries(p.knobs).filter(([n, v]) => n in NOTHING && v !== NOTHING[n]).map(([n, v]) => `${n} ${typeof v === 'number' ? +v.toFixed(2) : v}`).join(', ');
   return [`They picked "${p.name}" at ${Math.round(p.strength * 100)}% for "${s.words}"${p.scope ? `, only for ${p.scope}` : ''}.`, base && `In design words: ${base.terms}.`, p.note && `They added: "${p.note}"`, `Knobs: ${k}`, '', 'Make these exact changes in the project\'s own styles. Change a shared token or variable where one exists instead of repeating values:',
     ...shown.map(r => `${r.sel} (${r.role}${r.count > 1 ? `, ${r.count} of them` : ''})\n` + r.change.map(c => `  ${c.p}: ${short(c.from)} -> ${short(c.to)}`).join('\n')), need.length > shown.length ? `...and ${need.length - shown.length} smaller ones that follow the same pattern.` : '', '', `When the code is written, call check_page with id "${s.id}".`].filter(x => x !== false && x != null && x !== '' || x === '').join('\n');
 }
@@ -69,9 +70,9 @@ const TOOLS = {
     { page: { type: 'string', description: 'The page on this computer: http://localhost:3000/pricing, or the path of an HTML file or a folder' }, words: { type: 'string', description: 'What they said, in their own words' }, like: { type: 'array', items: { type: 'string', enum: Object.keys(LOOKS) }, description: 'Optional: which looks to show, if the words are unusual' },
       looks: { type: 'array', description: `Optional: your own looks. Knobs: ${Object.entries(KNOBS).map(([k, v]) => `${k} (${v})`).join('; ')}`, items: { type: 'object', properties: { name: { type: 'string' }, see: { type: 'string', description: 'What they will see, in one plain sentence' }, knobs: { type: 'object' } }, required: ['name', 'see', 'knobs'] } } }, ['page', 'words'],
     async ({ page, words, like = [], looks = [] }) => {
-      const known = learned(), m = meaning(words, known), mine = looks.map((l, i) => ({ id: `own${i}`, name: String(l.name).slice(0, 60), see: String(l.see).slice(0, 160), k: Object.fromEntries(Object.entries(l.knobs || {}).filter(([k]) => k in NOTHING)) })), ids = [...new Set([...like.filter(id => LOOKS[id]), ...m.looks])];
+      const known = learned(), all = { ...LOOKS, ...known.looks }, m = meaning(words, known), mine = looks.map((l, i) => ({ id: `own${i}`, name: String(l.name).slice(0, 60), see: String(l.see).slice(0, 160), k: Object.fromEntries(Object.entries(l.knobs || {}).filter(([k]) => k in NOTHING)) })), ids = [...new Set([...like.filter(id => LOOKS[id]), ...m.looks])];
       if (!ids.length && !mine.length) return `"${words}" isn't in matte's dictionary, so you choose. Call show_looks again with \`like\` set to 4 of these that differ from each other, or with your own \`looks\`:\n${Object.keys(LOOKS).map(lookText).join('\n')}`;
-      const list = [...mine, ...ids.map(id => { const set = m.words.map(w => known[w]?.looks[id] > 0 && known[w].set?.[id]).find(Boolean); return { id, ...LOOKS[id], terms: undefined, ...(set ? { before: true, strength: set.strength, tuned: set.tuned } : {}) }; })].slice(0, 4), s = await open(page, words, list, m.words.length ? m.words : [words.toLowerCase().trim().slice(0, 60)]);
+      const list = [...mine, ...ids.map(id => { const set = m.words.map(w => known.words?.[w]?.looks[id] > 0 && known.words[w].set?.[id]).find(Boolean); return { id, ...all[id], ...(set ? { before: true, strength: set.strength, tuned: set.tuned } : {}) }; })].slice(0, 4), s = await open(page, words, list, m.words.length ? m.words : telling(words));
       if (!process.env.MATTE_NO_OPEN) spawn(process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer' : 'xdg-open', [s.url], { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
       return `id: ${s.id}\nTheir page is open at ${s.url} with ${list.length} looks on it: ${list.map(l => l.name + (l.before ? ' (their pick last time)' : '')).join(', ')}.\nGive them that link and say they can pick one there. Then call wait_for_pick. Don't write any CSS yet.`; }],
   wait_for_pick: ['Waits until they have picked a look and gives you the exact values. If they are still looking, call it again.', { id: { type: 'string' } }, [], async ({ id }) => { const s = get(id); return await wait(s, () => s.pick, +process.env.MATTE_WAIT || 50000) ? told(s) : 'Still choosing. Call wait_for_pick again.'; }],
@@ -79,7 +80,7 @@ const TOOLS = {
     const s = get(id); if (!s.pick || s.pick.none) return 'No look has been picked yet.'; s.measured = null; s.check = s.pick.rules; s.tab?.json({ reload: true, page: s.pick.page });
     if (!await wait(s, () => s.measured, +process.env.MATTE_WAIT || 20000)) return `The page isn't open any more. Ask them to open ${s.url} once, then call check_page again.`;
     const { good, off } = s.measured; return off.length ? `${good} values match, ${off.length} don't:\n${off.slice(0, 40).map(o => `${o.sel} ${o.p}: should be ${short(o.want)}, is ${short(o.got)}`).join('\n')}` : `All ${good} values match what they picked.`; }],
-  design_words: ['Translates a vague look into design words without opening a page. Use show_looks if there is a page to show.', { words: { type: 'string' } }, ['words'], async ({ words }) => { const known = learned(), m = meaning(words, known); return m.looks.length ? `"${words}" can mean:\n${m.looks.map(id => `- ${LOOKS[id].name}: ${LOOKS[id].terms}. ${LOOKS[id].see}${m.words.some(w => known[w]?.looks[id] > 0) ? ' (their pick before)' : ''}`).join('\n')}\nAsk which one, or show them with show_looks.` : `Not in the dictionary. Looks there are:\n${Object.keys(LOOKS).map(lookText).join('\n')}`; }],
+  design_words: ['Translates a vague look into design words without opening a page. Use show_looks if there is a page to show.', { words: { type: 'string' } }, ['words'], async ({ words }) => { const known = learned(), all = { ...LOOKS, ...known.looks }, m = meaning(words, known); return m.looks.length ? `"${words}" can mean:\n${m.looks.map(id => `- ${all[id].name}: ${all[id].terms}. ${all[id].see}${m.words.some(w => known.words?.[w]?.looks[id] > 0) ? ' (their pick before)' : ''}`).join('\n')}\nAsk which one, or show them with show_looks.` : `Not in the dictionary. Looks there are:\n${Object.keys(LOOKS).map(lookText).join('\n')}`; }],
 };
 
 // ---------- MCP over stdin and stdout, the 2026-07-28 way and the older one with a handshake ----------

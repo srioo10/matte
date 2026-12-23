@@ -73,15 +73,18 @@ export const WORDS = Object.fromEntries([
 ]);
 const tidy = t => ' ' + t.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 const NOT = /\b(?:not|no|less|isnt|isn t|never|without|avoid|too|dont|stop)\s+(?:\w+\s+){0,2}$/;
+const PLAIN = new Set('a an and are as at be bit but can could do for from give go has have i im in into is it its just kind like little look looks looking make makes me more my of on or page pages please really section see should site so some something style styled than that the their them theme there this to up us very vibe vibes want was way we website with would you feel feels feeling finish app button buttons header whole bring get'.split(' '));
+/** The words in a request that say something about the look, for requests that no word in the list fits. */
+export const telling = text => [...new Set(tidy(text).trim().split(' ').filter(w => w.length > 2 && !PLAIN.has(w)))].slice(0, 4);
 /** What the words can mean: up to `n` looks, the best first. `learned` is what this person picked before. Words nobody knows are left to the agent. */
 export function meaning(text, learned = {}, n = 4) {
-  const t = tidy(text), found = Object.keys(WORDS).filter(w => t.includes(` ${w} `)).filter((w, _, all) => !all.some(o => o !== w && ` ${o} `.includes(` ${w} `) )), score = {}, FIX = /^(boring|dull|bland|plain|flat|lifeless|dead|cheap|unprofessional|amateur|ugly|generic|looks ai|busy|cluttered|noisy|messy|crowded|too much|overwhelming|outdated|old|dated|cramped|tight|non glossy|not shiny|less shiny|less)/;
+  const t = tidy(text), mine = Object.keys(learned.words || {}).filter(w => !Object.hasOwn(WORDS, w) && t.includes(` ${w} `)), known = { ...LOOKS, ...(learned.looks || {}) }, found = Object.keys(WORDS).filter(w => t.includes(` ${w} `)).filter((w, _, all) => !all.some(o => o !== w && ` ${o} `.includes(` ${w} `) )), score = {}, FIX = /^(boring|dull|bland|plain|flat|lifeless|dead|cheap|unprofessional|amateur|ugly|generic|looks ai|busy|cluttered|noisy|messy|crowded|too much|overwhelming|outdated|old|dated|cramped|tight|non glossy|not shiny|less shiny|less)/;
   const wanted = found.filter(w => FIX.test(w) || !NOT.test(t.slice(0, t.indexOf(` ${w} `) + 1))), off = found.filter(w => !wanted.includes(w));
   for (const w of wanted) WORDS[w].forEach((id, i) => score[id] = (score[id] || 0) + 4 - i);
   for (const w of off) WORDS[w].slice(0, 3).forEach(id => score[id] = (score[id] || 0) - 5);
   if (off.length && !wanted.length) for (const id of ['quiet', 'crisp', 'airy', 'paper']) score[id] = (score[id] || 0) + 2;
-  for (const w of wanted) for (const [id, times] of Object.entries(learned[w]?.looks || {})) if (LOOKS[id]) score[id] = (score[id] || 0) + 6 * Math.min(times, 3);
-  return { words: wanted, not: off, looks: Object.entries(score).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(e => e[0]) };
+  for (const w of [...wanted, ...mine]) for (const [id, times] of Object.entries(learned.words?.[w]?.looks || {})) if (known[id]) score[id] = (score[id] || 0) + 6 * Math.min(times, 3);
+  return { words: [...wanted, ...mine], not: off, looks: Object.entries(score).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(e => e[0]) };
 }
 
 // ---------- knobs -> styles ----------

@@ -43,5 +43,6 @@ test('"none of these" goes back to the agent in their words', { skip: !B }, asyn
 test('an agent can bring its own look, and a running dev server works', { skip: !B }, async () => {
   const site = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html', 'content-security-policy': "script-src 'none'" }); r.end('<body style="background:#fff"><h1>Hello</h1><button style="background:#06c;color:#fff;border:0">Go</button></body>'); }); await new Promise(r => site.listen(0, '127.0.0.1', r));
   const p = await open({ page: `http://localhost:${site.address().port}/a?b=1`, words: 'kawaii', looks: [{ name: 'Kawaii', see: 'Pink and round.', knobs: { accent: 350, round: 24, nonsense: 1 } }] }); await p.run(`${R}.querySelector('#use').click()`); const t = await say('wait_for_pick'); assert.match(t, /"Kawaii"/); assert.match(t, /accent 350/); assert.ok(!/nonsense/.test(t)); await p.close(); site.close();
+  assert.match(await say('design_words', { words: 'a kawaii header' }), /Kawaii.*their pick before/); assert.match(await say('show_looks', { page: DEMO, words: 'kawaii please' }), /: Kawaii \(their pick last time\)/);                     // a word and a look it had never heard of
 });
 test('no errors on the page', { skip: !B }, () => assert.deepEqual(B.errors, []));
