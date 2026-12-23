@@ -1,0 +1,36 @@
+# matte (working name)
+
+You say "I want a matte finish on this page". The AI builds one guess, it's not what you pictured, and you go around again. Every round costs time and tokens, because the picture is in your head and the word isn't exact.
+
+matte sits between you and the AI. It takes your words, puts four things they could mean **on your own running page**, lets you pick one and turn it up or down with your eyes, and hands the AI the exact design words and values. Afterwards it checks that the page really
+came out like the one you picked. It's an MCP server, so any coding agent can call it.
+
+## What's different
+
+[Lingo](https://lingo.clawhard.com/) turns vague phrases into design words with sample pictures. [AI UI Picker](https://github.com/Lotin77/ai-ui-picker) has the AI build five versions of every component. Impeccable's live mode has the AI write variants into your code. What matte adds:
+
+1. **Your page, not a sample.** The four looks are worked out from the styles your page has right now, in the browser. No model writes them, so they cost no tokens and appear at once.
+2. **It learns your words.** If "matte" means warm paper to you, that comes first next time, at the strength you liked.
+3. **It checks the result.** After the AI has written the code, matte measures the page again and lists what doesn't match your pick.
+
+## How it works
+
+Everything is one small list of knobs: how flat, how colourful, how warm, how light, how much contrast, shadow, corners, borders, grain, glass, space, type. **A look is a setting of those knobs, and a word is a list of looks.** The page's own styles go in, the knobs turn them, new styles come out (`looks.mjs`).
+Text is never allowed to become harder to read than 4.5:1, or than it was.
+
+The page is shown through a small local proxy that adds the picker to it. Your files aren't touched. It only opens pages from this computer.
+
+## Test, written 2026-12-24 before any result
+
+30 vague requests on 3 different pages. For each, a model that knows nothing about matte's looks writes what one person pictures, as finished CSS. That stays hidden.
+
+- **Without matte:** a coding model gets the request and the page's CSS and answers with CSS. The person says in one sentence what's still off, up to 4 rounds.
+- **With matte:** the person picks the closest of the four looks and a strength (weak, normal, strong), as someone would by eye. The same coding model gets matte's answer and writes the CSS once.
+
+How close a result is gets measured on the page: colours, shadows, corners, borders, space and type against the hidden picture.
+
+It passes if all hold:
+1. With matte the result is at least as close as after all 4 rounds without it, in at least 70% of the cases.
+2. It takes at most half the tokens.
+3. When the same person says the same word again on another page, their look comes first in at least 80%.
+4. `check` finds a wrong value that was slipped in on purpose in at least 95% of the cases, and stays quiet on a right page in at least 95%.
