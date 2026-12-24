@@ -43,4 +43,15 @@ Practice on 8 of the 30 requests showed that matte's own list of looks was often
 - The person in the test doesn't have perfect eyes anymore. What they see is off by about a tenth, so they sometimes pick the second best, like people do.
 - The pictures and the person's sentences come from a different model family than the one that writes the code. In practice both came from the same model, which made it easy for plain prompting: it was guessing its own taste.
 
-The 30 practice requests are used up. The exam takes 30 new ones on 3 new pages. Its rule gets written here before it runs.
+The 30 practice requests are used up.
+
+## The exam, written 2026-12-24 before any of it exists
+
+30 new requests on 3 new pages (a restaurant booking, documentation, account settings), made with `EXAM=1 node tests/person.mjs prepare`. A model from one family (`mimo-v2.6-flash-free`) writes the pages, the requests, the pictures in the person's head and what the person says.
+A model from another family (`deepseek-v4.1-flash-free`) is the coding model on both sides, with matte and without. Nobody changes a request, a page or a picture after seeing it, except a picture that isn't valid CSS, which gets written again before the run.
+
+- Rules 1 and 2 above, with the same limits: at least as close as after all 4 rounds in 70% of the 30 cases (21), for at most half the tokens. `EXAM=1 node tests/person.mjs run`.
+- Rules 3 and 4 with 60 words on the new pages, with other random choices than in practice: `EXAM=1 node tests/keeps.mjs 60`.
+- A case where matte breaks counts as a loss. A case where the model gives no usable answer on either side is run again once, then it counts as a loss too.
+
+It runs once. If the free quota ends in the middle, it waits and goes on with the same case. Whatever comes out goes in the README.

@@ -1,9 +1,9 @@
 // Rules 3 and 4 from DESIGN.md, no model needed: does it bring your look back for the same word, and does check_page find a wrong value and stay quiet otherwise?
 //   node tests/keeps.mjs [how many]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-const HERE = path.dirname(new URL(import.meta.url).pathname), PAGES = path.join(HERE, '../results/pages'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-keeps-')); Object.assign(process.env, { MATTE_HOME: path.join(tmp, 'home'), MATTE_NO_OPEN: '1', MATTE_WAIT: '15000' });
+const HERE = path.dirname(new URL(import.meta.url).pathname), PAGES = path.join(HERE, '../results', process.env.EXAM ? 'exam_pages' : 'pages'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-keeps-')); Object.assign(process.env, { MATTE_HOME: path.join(tmp, 'home'), MATTE_NO_OPEN: '1', MATTE_WAIT: '15000' });
 const { answer } = await import('../server.mjs'), M = await import('../looks.mjs'), { browser } = await import('./browser.mjs'), B = await browser(), N = +process.argv[2] || 60, S = `document.querySelector('#matte-ui').shadowRoot`;
-const say = async (name, args) => (await answer({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result.content[0].text; let seed = 11; const r = n => (seed = (seed * 1664525 + 1013904223) >>> 0) % 65521 % n;
+const say = async (name, args) => (await answer({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result.content[0].text; let seed = process.env.EXAM ? 2027 : 11; const r = n => (seed = (seed * 1664525 + 1013904223) >>> 0) % 65521 % n;
 const pages = fs.readdirSync(PAGES), html = n => fs.readFileSync(path.join(PAGES, n), 'utf8'), put = (h, css) => h.replace('</head>', `<style>\n${css}\n</style></head>`), words = Object.keys(M.WORDS), show = async (f, w) => { const t = await say('show_looks', { page: f, words: w }), p = await B.page(/http:\S+/.exec(t)[0]); await p.until(`${S}?.querySelectorAll('.look').length`); return { p, id: /^id: (\w+)/.exec(t)[1] }; };
 /** One value changed so that a person would see it. */
 function spoil(css) {
