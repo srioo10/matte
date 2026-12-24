@@ -45,6 +45,9 @@ Practice on 8 of the 30 requests showed that matte's own list of looks was often
 - A second round of practice, on 8 more requests, showed two things the sliders couldn't fix: all four looks being dark when the person pictured a light page, and small things only that person had in mind. So there is a switch for a light or dark page, and what the person types under the sliders goes to the AI as a few extra rules on top of the pick.
 - The person's eyes are off by a random tenth, and on the same looks that luck alone spread one result from 0.65 to 0.91. So every case is played by 5 people with different eye errors and their average counts. Without matte nobody compares pages by eye, so that side has no such luck to average.
 
+- On the 14 practice requests that shaped neither redesign, matte was at least as close in 9 (64%) for 52.5% of the tokens, so it missed both limits. The biggest waste was sending the finished CSS back to an agent that only has to copy a file. Now it gets the start of it and the file's place.
+  By arithmetic on the old runs that saves about 240 tokens a request; no model has run with it yet.
+
 The 30 practice requests are used up.
 
 ## The exam, written 2026-12-24 before any of it exists
@@ -57,3 +60,12 @@ A model from another family (`deepseek-v4.1-flash-free`) is the coding model on 
 - A case where matte breaks counts as a loss. A case where the model gives no usable answer on either side is run again once, then it counts as a loss too.
 
 It runs once. If the free quota ends in the middle, it waits and goes on with the same case. Whatever comes out goes in the README.
+
+### Changed before the run, 2026-12-24
+
+None of the exam's pages, requests or pictures exist yet, and the limits above stay as they are.
+
+- **Other models.** The two free ones answer about once a day by now. `gpt-6-luna` writes the pages, the requests, the pictures and what the person says. `gemma-4-31b-it` writes the code on both sides. Both go through private Kaggle benchmark tasks. They are still two different families.
+- **An empty answer** is asked again up to three times inside the case, on both sides. A case that still has none is run again once, then it counts as a loss.
+- **Five people per case.** The person's eye is off by a random tenth, so with matte each case is played by 5 people with different errors, and their average distance and average tokens count. Without matte nobody compares pages by eye, so that side is one run.
+- **The person also types what is still off** after using the controls, once, with the same question as on the other side. Those tokens count.
