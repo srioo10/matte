@@ -31,6 +31,9 @@ export function apart(a, b) {                                                   
 }
 const total = (A, B) => A.reduce((s, a, i) => { const d = B[i] ? Object.values(apart(a, B[i])).reduce((x, y) => x + y, 0) : 0; return s + d * a.heavy; }, 0);
 
+// nobody sees which of two pages is closer to the decimal: what the person thinks they see is off by about a tenth, the same way every time
+const eyes = seed => { let s = [...seed].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) + .5) / 2 ** 32; return v => v * (1 + .1 * Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r())); };
+
 async function run(out, n) {
   const { answer, about } = await import('../server.mjs'), { browser } = await import('./browser.mjs'), B = await browser(), cases = JSON.parse(fs.readFileSync(CASES)), done = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out)) : []; { const s = []; await ask('Reply with just: ok', s); own = s[0] - 12; }
   const tool = async (name, args) => (await answer({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result.content[0].text, S = `document.querySelector('#matte-ui').shadowRoot`;
@@ -50,12 +53,12 @@ async function run(out, n) {
     const id = /^id: (\w+)/.exec(t)[1], p = await B.page(/http:\S+/.exec(t)[0]); await p.until(`${S}.querySelectorAll('.look').length`); const looks = await p.run('return window.__matte.looks.map(l => l.name)'); r.shown = [];
     const set = (l, k, s) => `${S}.querySelectorAll('.look')[${l}].click(); ${S}.querySelectorAll('[data-c]')[${k}].click(); { const s = ${S}.querySelector('#strength'); s.value = ${s}; s.dispatchEvent(new Event('input')); }`;
     for (let l = 0; l < looks.length; l++) for (let k = 0; k < looks.length; k++) for (const s of [60, 100, 140]) { const v = await p.run(`${set(l, k, s)} window.__matteDebug.settle(); ${LOOKAT}`); r.shown.push({ look: looks[l] + (k === l ? '' : ' / ' + looks[k]), l, k, s, far: far(v) }); }
-    const best = r.shown.reduce((a, b) => b.far < a.far ? b : a); r.pick = best; await p.run(set(best.l, best.k, best.s));
+    const eye = eyes(c.words); for (const x of r.shown) x.seems = eye(x.far); const best = r.shown.reduce((a, b) => b.seems < a.seems ? b : a); r.pick = best; await p.run(set(best.l, best.k, best.s));
     // then the person nudges the controls once, from top to bottom, and leaves each where it looks most like the picture
     const turn = (id, v) => `{ const e = ${S}.querySelector('#${id}'); e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event('${/font|text/.test(id) ? 'change' : 'input'}')); }`; let now = best.far; r.nudged = {};
     for (const [id, stops] of [['space', [70, 85, 115, 130, 150, 175]], ['round', [0, 4, 8, 14, 20, 28]], ['size', [80, 90, 110, 125, 145]], ['weight', [-300, -200, -100, 100, 200]], ['font', ['sans', 'serif', 'mono', 'round', 'grotesk']], ['text', ['sans', 'serif', 'mono', 'round', 'grotesk']], ['chroma', [40, 70, 130]]]) {
-      const before = await p.run(`return ${S}.querySelector('#${id}').value`); let top = [now, before]; for (const v of stops) { const f2 = far(await p.run(`${turn(id, v)} window.__matteDebug.settle(); ${LOOKAT}`)); if (f2 < top[0] - .01) top = [f2, v]; }
-      if (top[1] === before && !r.nudged[id]) await p.run(id === 'font' || id === 'text' ? turn(id, before) : `delete window.__matteTuned?.['${id}']; ${turn(id, before)}`); else { await p.run(turn(id, top[1])); r.nudged[id] = top[1]; now = top[0]; }
+      const before = await p.run(`return ${S}.querySelector('#${id}').value`); let top = [now, before], seems = eye(now) * .95; for (const v of stops) { const f2 = far(await p.run(`${turn(id, v)} window.__matteDebug.settle(); ${LOOKAT}`)); const e = eye(f2); if (e < seems) { top = [f2, v]; seems = e; } }
+      if (top[1] === before && !r.nudged[id]) await p.run(id === 'font' || id === 'text' ? turn(id, before) : `${turn(id, before)}`); else { await p.run(turn(id, top[1])); r.nudged[id] = top[1]; now = top[0]; }
     }
     r.after = now; await p.run(`${S}.querySelector('#use').click()`); const told = await tool('wait_for_pick', { id }); r.told = told;
     const mine = code(await ask(`You are a coding agent. This is the user's web page:\n\`\`\`html\n${html}\n\`\`\`\nThe user asked for this look: "${c.words}"\nThen they picked a look, and the tool says:\n${told}\n\nWrite the CSS that does that. It's added after the page's own CSS. Don't change the content. Give only the CSS in one code block.`, r.tokens.with)); r.with = far(await look(mine)); await p.close();
