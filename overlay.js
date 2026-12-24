@@ -165,8 +165,9 @@ function ui() {
   show();
 }
 async function listen() { for (;;) { try { const r = await fetch('/__matte/next', { headers: { 'x-matte': CFG.token } }).then(r => r.json()); if (r.reload) { location.href = r.page || location.href; if (!r.page || r.page === location.pathname) location.reload(); return; } if (r.quit) return; } catch { await new Promise(r => setTimeout(r, 2000)); } } }
+/** A tab in the background never gets a frame, so it can't be the only thing to wait for: the check runs while the person is back in their editor. */
 async function start() {
-  await document.fonts?.ready; await new Promise(r => requestAnimationFrame(() => setTimeout(r, 60))); settle(); if (CFG.check && THUMB == null) { await send('measured', measure(CFG.check)); listen(); return; }
+  await document.fonts?.ready; await new Promise(r => { requestAnimationFrame(() => setTimeout(r, 60)); setTimeout(r, 1000); }); settle(); if (CFG.check && THUMB == null) { await send('measured', measure(CFG.check)); listen(); return; }
   if (CFG.picked) { listen(); return; } tag(); if (THUMB != null) { const l = CFG.looks[+THUMB]; if (l) { if (l.css) { layer('matte-own').textContent = l.css; settle(); tag(); } if (Object.keys(l.k).length) wear(knobs(l.k, l.strength || 1, l.tuned)); } return; } if (CFG.looks.some(l => l.css)) plain = new Map(every().map(e => [e, style(e)])); ui(); listen();
 }
 /** A picked look in a few knobs, so the same words can bring it back on another page. */
