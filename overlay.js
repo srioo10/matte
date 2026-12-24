@@ -57,7 +57,7 @@ const GRAIN = a => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='ht
 /** The page's own ground, ink and main colour. */
 function whatItIs() {
   if (seen.is) return seen.is; const bg = toLch(seen.page), ink = toLch(parse(rgb(getComputedStyle(document.body).color))), paint = g => { const c = parse(g.s.backgroundColor); if (c?.a > .5) return toLch(c); const n = [...g.s.backgroundImage.matchAll(/rgba?\([^)]+\)/g)].map(m => toLch(parse(m[0]))); return n[n.length >> 1]; };
-  const strong = seen.groups.flatMap(g => g.role === 'button' ? [[paint(g), 9 * g.area]] : g.role === 'text' ? [[toLch(parse(g.s.color)), g.area / 9]] : []).filter(([c]) => c && c.c > .06).sort((a, b) => b[1] - a[1])[0]; return seen.is = { mode: bg.l > .55 ? 'light' : 'dark', bg, ink, main: strong?.[0] || null };
+  const strong = seen.groups.flatMap(g => g.role === 'button' ? [[paint(g), 9 * g.area]] : g.role === 'text' ? [[toLch(parse(g.s.color)), g.area / 9]] : []).filter(([c]) => c && c.c > .06).sort((a, b) => b[1] - a[1])[0]; return seen.is = { mono: MONO.test(getComputedStyle(document.body).fontFamily), mode: bg.l > .55 ? 'light' : 'dark', bg, ink, main: strong?.[0] || null };
 }
 /** The knobs with the light or dark switch worked in: only where the look isn't already on that side of this page. */
 function lit(look, strength, tuned, is = whatItIs()) {

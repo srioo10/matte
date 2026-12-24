@@ -26,6 +26,7 @@ export const KNOBS = {
   flat: 'gradients, gloss and shadows taken out, 0 to 1', chroma: 'how colourful, 1 is as it was, 0 is grey', light: 'surfaces lighter or darker, -0.2 to 0.2', warm: 'whites and greys towards cream (1) or cool blue (-1)', contrast: 'text against its background, 1 is as it was',
   dark: '1 turns a light page dark, -1 a dark page light, not needed with page and ink', shadow: 'soft, hard, glow, none or keep', depth: 'how strong that shadow is, 0 to 1', round: 'corner radius in px', border: 'border width in px', grain: 'fine paper texture, 0 to 1', glass: 'see-through blurred surfaces, 0 to 1',
   space: 'padding and gaps, 1 is as it was', size: 'headings, 1 is as it was', weight: 'headings and buttons bolder or lighter, -300 to 300', tracking: 'heading letter spacing in em', font: 'typeface of the headings: serif, sans, mono, round, grotesk', text: 'typeface of everything else, the same choices', accent: 'accent hue in degrees or null' };
+export const MONO = /mono|consol|courier|menlo/i;
 export const FONTS = { sans: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif', mono: 'ui-monospace, "JetBrains Mono", Menlo, monospace', round: 'ui-rounded, "SF Pro Rounded", Nunito, Quicksand, sans-serif', grotesk: '"Helvetica Neue", Helvetica, Arial, sans-serif' };
 
 // ---------- looks: [name, the design words, what you see, knobs] ----------
@@ -154,7 +155,7 @@ export function turn(s, role, k, under, page) {
   if (s.gap && k.space !== 1) out.gap = s.gap.split(' ').map(v => /px/.test(v) ? px(parseFloat(v) * k.space) : v).join(' ');
   if (role === 'heading') { if (k.size !== 1) out.fontSize = px(parseFloat(s.fontSize) * k.size); if (k.tracking) out.letterSpacing = `${+k.tracking.toFixed(3)}em`; if (k.size > 1.2) out.lineHeight = '1.1'; }
   if ((role === 'heading' || role === 'button') && Math.abs(k.weight) >= 50) out.fontWeight = String(Math.round(Math.min(900, Math.max(300, +s.fontWeight + k.weight)) / 100) * 100);
-  const face = role === 'heading' ? k.font : k.text || (k.font === 'serif' ? null : k.font); if (FONTS[face]) out.fontFamily = FONTS[face];
+  const face = role === 'heading' ? k.font : k.text || (k.font === 'serif' ? null : k.font); if (FONTS[face] && (page.mono || face === 'mono' || !MONO.test(s.fontFamily))) out.fontFamily = FONTS[face];          // code stays in a code font
   const same = { backgroundColor: css(bg || { r: 0, g: 0, b: 0, a: 0 }), color: t && css(t), padding: s.padding, gap: s.gap, borderRadius: s.borderTopLeftRadius, borderColor: s.line ? css(parse(s.line)) : parse(s.borderTopColor) && css(parse(s.borderTopColor)), borderStyle: s.borderTopStyle, backgroundImage: s.backgroundImage };
   const near = (a, b) => { const x = a && b && parse2(a), y = x && parse2(b); return x && y && x.a === y.a && Math.max(Math.abs(x.r - y.r), Math.abs(x.g - y.g), Math.abs(x.b - y.b)) < 3; };
   for (const p of Object.keys(out)) if (out[p] === same[p] || /olor/.test(p) && near(out[p], same[p])) delete out[p]; return { out, behind };
