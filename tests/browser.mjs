@@ -1,6 +1,8 @@
 // A headless Chromium for the tests, over its own debugging socket. No packages.
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const root = path.join(os.homedir(), '.cache/ms-playwright'), found = process.env.CHROME || fs.existsSync(root) && fs.readdirSync(root).filter(d => d.startsWith('chromium-')).sort().map(d => path.join(root, d, 'chrome-linux64/chrome')).filter(f => fs.existsSync(f)).at(-1) || ['google-chrome', 'chromium', 'chrome'].flatMap(n => process.env.PATH.split(':').map(d => path.join(d, n))).find(f => fs.existsSync(f));
+/** The CSS file that wait_for_pick talks about. */
+export const finished = told => fs.readFileSync(/CSS is in (.+\.css)$/m.exec(told)[1], 'utf8');
 export async function browser() {
   if (!found) return null; const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-chrome-')), p = spawn('nice', ['-n', '19', found, '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', '--no-sandbox', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const ws = await new Promise((ok, no) => { let t = ''; p.stderr.on('data', d => { t += d; const m = /ws:\/\/\S+/.exec(t); if (m) ok(m[0]); }); p.on('exit', () => no(new Error('no browser: ' + t.slice(-300)))); }), sock = new WebSocket(ws); await new Promise(r => sock.onopen = r);
