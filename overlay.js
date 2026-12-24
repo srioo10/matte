@@ -9,12 +9,6 @@ const style = e => { const c = getComputedStyle(e), s = {}; for (const p of PROP
   const sides = ['Top', 'Right', 'Bottom', 'Left'].map(d => [c[`border${d}Style`] === 'none' ? 0 : parseFloat(c[`border${d}Width`]) || 0, colours(c[`border${d}Color`])]).filter(([w]) => w > 0); s.lines = sides.length; s.line = sides[0]?.[1] || ''; return s; };
 const HEAD = 'h1,h2,h3,h4', BUTTON = 'button,[role=button],input[type=submit],input[type=button]', INPUT = 'input:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select';
 
-/** A selector the person's own code would use, not a generated one. */
-function selector(e) {
-  if (e === document.body) return 'body'; if (e.id && !/\d{3,}|:/.test(e.id)) return '#' + CSS.escape(e.id);
-  const cls = [...e.classList].filter(c => !/^(css|sc|jsx)-|[A-Za-z0-9]{5,}_{2}|\d{4,}/.test(c)).slice(0, 3).map(c => '.' + CSS.escape(c)).join(''); if (cls) return e.localName + cls;
-  const p = e.parentElement && e.parentElement !== document.body ? selector(e.parentElement) + ' > ' : ''; return p.split(' > ').length > 4 ? e.localName : p + e.localName;
-}
 /** Everything on the page that a look can touch, in groups that look the same and have the same selector. */
 function read(scope) {
   const root = scope || document.body, groups = new Map(), page = (() => { for (const e of [document.body, document.documentElement]) { const s = getComputedStyle(e), c = parse(rgb(s.backgroundColor)); if (c?.a) return c; const n = [...colours(s.backgroundImage).matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(c => c.a > .5); if (n.length) return { ...Object.fromEntries(['r', 'g', 'b'].map(v => [v, Math.round(n.reduce((t, c) => t + c[v], 0) / n.length)])), a: 1 }; } return { r: 255, g: 255, b: 255, a: 1 }; })();

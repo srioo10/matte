@@ -163,3 +163,10 @@ export function turn(s, role, k, under, page) {
   for (const p of Object.keys(out)) if (out[p] === same[p] || /olor/.test(p) && near(out[p], same[p])) delete out[p]; return { out, behind };
 }
 export const parse2 = c => c[0] === '#' ? c.length < 6 ? parse2('#' + [...c.slice(1, 4)].map(x => x + x).join('')) : { r: parseInt(c.slice(1, 3), 16), g: parseInt(c.slice(3, 5), 16), b: parseInt(c.slice(5, 7), 16), a: 1 } : parse(c);
+
+/** A selector the person's own code would use, not a generated one. */
+export function selector(e) {
+  if (e === document.body) return 'body'; if (e.id && !/\d{3,}|:/.test(e.id)) return '#' + CSS.escape(e.id);
+  const cls = [...e.classList].filter(c => !/^(css|sc|jsx)-|[A-Za-z0-9]{5,}_{2}|\d{4,}/.test(c)).slice(0, 3).map(c => '.' + CSS.escape(c)).join(''); if (cls) return e.localName + cls;
+  const p = e.parentElement && e.parentElement !== document.body ? selector(e.parentElement) + ' > ' : ''; return p.split(' > ').length > 4 ? e.localName : p + e.localName;
+}
