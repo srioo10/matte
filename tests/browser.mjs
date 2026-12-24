@@ -11,7 +11,8 @@ export async function browser() {
     const { targetId } = await call('Target.createTarget', { url: 'about:blank' }), { sessionId } = await call('Target.attachToTarget', { targetId, flatten: true }), go = (m, a) => call(m, a, sessionId); await go('Runtime.enable'); await go('Page.enable'); await go('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }); await go('Page.navigate', { url });
     const run = async js => { const r = await go('Runtime.evaluate', { expression: `(async()=>{${js}})()`, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
     const until = async (js, ms = 40000) => { for (const t = Date.now(); Date.now() - t < ms;) { try { const v = await run(`return ${js}`); if (v) return v; } catch { /* the page is still loading */ } await new Promise(r => setTimeout(r, 80)); } throw new Error('waited too long for ' + js); };
-    return { run, until, shot: async f => fs.writeFileSync(f, Buffer.from((await go('Page.captureScreenshot', { format: 'png' })).data, 'base64')), close: () => call('Target.closeTarget', { targetId }) };
+    const key = async (key, code = key, windowsVirtualKeyCode = { Tab: 9, ArrowLeft: 37, ArrowRight: 39 }[key]) => { for (const type of ['rawKeyDown', 'keyUp']) await go('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode }); };
+    return { run, until, key, shot: async f => fs.writeFileSync(f, Buffer.from((await go('Page.captureScreenshot', { format: 'png' })).data, 'base64')), close: () => call('Target.closeTarget', { targetId }) };
   };
   return { page, errors, close: async () => { p.removeAllListeners('exit'); p.kill(); await new Promise(r => p.on('exit', r)); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } };
 }

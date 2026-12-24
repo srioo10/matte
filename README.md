@@ -29,9 +29,11 @@ Then talk like you always do: "make the pricing page less corporate".
 
 - See the four looks side by side, live, and switch between them.
 - Put the colours of one look on the shape of another.
+- Make the page light or dark, whichever way the look came.
 - Set strength, corners, space, heading size, weight, typeface, colour and hue.
 - Change only one part of the page: click the part.
 - Hold a button to see it as it was.
+- Type what is still off, like "the button should be orange". Your AI puts your pick in and adds just that.
 - Say "none of these" and write what you pictured. Your AI comes back with closer ones.
 
 ## Where the looks come from
@@ -60,6 +62,6 @@ If "matte" means warm paper to you, warm paper comes first next time, as strong 
 The test is in [DESIGN.md](DESIGN.md), written before the results. The part that compares it with plain prompting hasn't been run yet.
 
 ```
-node --test tests/          the tests, about 4 seconds
+node --test tests/test.mjs  the tests, about 10 seconds
 node tests/keeps.mjs 60     does it remember, and does the check catch wrong values
 ```

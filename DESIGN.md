@@ -42,6 +42,8 @@ Practice on 8 of the 30 requests showed that matte's own list of looks was often
 - There are sliders for weight and typeface now. The person in the test uses each slider once.
 - The person in the test doesn't have perfect eyes anymore. What they see is off by about a tenth, so they sometimes pick the second best, like people do.
 - The pictures and the person's sentences come from a different model family than the one that writes the code. In practice both came from the same model, which made it easy for plain prompting: it was guessing its own taste.
+- A second round of practice, on 8 more requests, showed two things the sliders couldn't fix: all four looks being dark when the person pictured a light page, and small things only that person had in mind. So there is a switch for a light or dark page, and what the person types under the sliders goes to the AI as a few extra rules on top of the pick.
+- The person's eyes are off by a random tenth, and on the same looks that luck alone spread one result from 0.65 to 0.91. So every case is played by 5 people with different eye errors and their average counts. Without matte nobody compares pages by eye, so that side has no such luck to average.
 
 The 30 practice requests are used up.
 

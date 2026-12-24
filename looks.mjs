@@ -102,11 +102,13 @@ const SHADOW = {
   clay: d => `inset 0 ${px(-4 * d - 2)} ${px(8 + 6 * d)} rgba(20, 20, 40, .08), inset 0 ${px(3 * d + 1)} ${px(6 * d + 2)} rgba(255, 255, 255, .7), 0 ${px(6 + 10 * d)} ${px(18 + 18 * d)} rgba(20, 20, 40, .12)`, glow: (d, _, c) => `0 0 ${px(8 + 26 * d)} ${css({ ...c, a: .25 + .3 * d })}` };
 const lab = x => [x.l, x.c * Math.cos(x.h * Math.PI / 180), x.c * Math.sin(x.h * Math.PI / 180)], unlab = ([l, a, b]) => ({ l, c: Math.hypot(a, b), h: (Math.atan2(b, a) * 180 / Math.PI + 360) % 360 }), blend = (a, b, t) => unlab(lab(a).map((v, i) => mix(v, lab(b)[i], t)));
 /** The colours a look brings, for this page: null if it only turns the ones that are there. `was`: the page's own ground, ink and main colour. */
-function palette(k, was) {
-  const flip = k.dark === 1 && was.mode === 'light' ? { bg: '#171717', ink: '#ededed' } : k.dark === -1 && was.mode === 'dark' ? { bg: '#fbfbfa', ink: '#1d1d1f' } : null, of = v => { const c = v && parse2(v); return c && [c.r, c.g, c.b].every(Number.isFinite) ? toLch(c) : null; };
-  if (!flip && !of(k.page) && !of(k.ink)) return null; const bg = of(k.page) || (flip ? { ...of(flip.bg), ...(k.warm ? { c: .012 * Math.min(1, Math.abs(k.warm)), h: k.warm > 0 ? 75 : 255 } : {}) } : was.bg), ink = of(k.ink) || (flip ? of(flip.ink) : Math.abs(bg.l - was.bg.l) > .45 ? { l: bg.l > .55 ? .2 : .94, c: Math.min(bg.c, .02), h: bg.h } : was.ink);
-  if (flip && !of(k.page)) bg.l = Math.min(1, Math.max(.03, bg.l + k.light)); return { bg, ink, card: of(k.card) };
+export function palette(k, was) {
+  const other = k.dark === 1 && was.mode === 'light' ? { bg: '#171717', ink: '#ededed' } : k.dark === -1 && was.mode === 'dark' ? { bg: '#fbfbfa', ink: '#1d1d1f' } : null, of = v => { const c = v && parse2(v); return c && [c.r, c.g, c.b].every(Number.isFinite) ? toLch(c) : null; };
+  if (!other && !of(k.page) && !of(k.ink)) return null; const bg = of(k.page) || (other ? { ...of(other.bg), ...(k.warm ? { c: .012 * Math.min(1, Math.abs(k.warm)), h: k.warm > 0 ? 75 : 255 } : {}) } : was.bg), ink = of(k.ink) || (other ? of(other.ink) : Math.abs(bg.l - was.bg.l) > .45 ? { l: bg.l > .55 ? .2 : .94, c: Math.min(bg.c, .02), h: bg.h } : was.ink);
+  if (other && !of(k.page)) bg.l = Math.min(1, Math.max(.03, bg.l + k.light)); return { bg, ink, card: of(k.card) };
 }
+/** The look's own colours on the other side: a dark page made light, or a light one dark. The hue stays, so cream turns into a warm dark and not into plain grey. */
+export function flip({ bg, ink }, to) { const c = (l, x, most) => css(toRgb({ l, c: Math.min(x.c, most), h: x.h })); return to === 'dark' ? { page: c(.2, bg, .025), card: c(.25, bg, .025), ink: c(.93, bg, .015) } : { page: c(.975, bg, .015), card: '#ffffff', ink: c(.26, ink.l < .5 ? ink : bg, .03) }; }
 /** One colour turned by the knobs. `kind`: surface, text or line. */
 export function colour(c, k, kind, page, card) {
   if (!c || c.a === 0) return c; const x = toLch(c), neutral = x.c < .035, p = palette(k, page), main = k.main && parse2(k.main) && toLch(parse2(k.main));
@@ -114,6 +116,7 @@ export function colour(c, k, kind, page, card) {
     const t = (x.l - page.bg.l) / ((page.ink.l - page.bg.l) || 1); let y = kind === 'surface' && card && p.card ? p.card : kind === 'surface' ? blend(p.bg, p.ink, Math.min(1, t < 0 && p.bg.l < .5 ? -t : t)) : blend(p.bg, p.ink, Math.min(1, Math.max(0, t)));
     if (kind === 'surface' && card && !p.card && Math.abs(t) < .03 && p.bg.l < .5) y = { ...y, l: y.l + .045 }; if (kind === 'text' && k.contrast !== 1) y = blend(p.bg, y, Math.min(1.1, k.contrast)); return toRgb({ ...y, l: Math.min(1, Math.max(0, y.l)), a: x.a });
   }
+  if (p && kind === 'surface' && !card && Math.hypot(...lab(x).map((v, i) => v - lab(page.bg)[i])) < .02) return toRgb({ ...p.bg, a: x.a });      // the page's own colour, however strong it is
   if (!neutral && (main || p)) {
     const y = main || { ...x, c: x.c * k.chroma, h: k.accent ?? x.h }, bg = p ? p.bg : page.bg; if (kind === 'surface' && x.c < .085 && Math.abs(x.l - page.bg.l) < .25) return toRgb({ ...blend(bg, y, .13), a: x.a });      // a pale tint stays a pale tint
     const off = page.main ? x.l - page.main.l : 0; return toRgb({ ...y, l: Math.min(1, Math.max(0, y.l + (Math.abs(off) < .12 ? off * .5 : 0))), a: x.a });
