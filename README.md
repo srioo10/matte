@@ -2,11 +2,11 @@
 
 You tell your AI "I want a matte finish on this page". It guesses, it isn't what you pictured, and you go around again.
 
-matte puts four things you could mean on your own running page. You pick one, nudge it with a few sliders, and your AI gets the exact values. When the code is written, matte measures the page and says what doesn't match your pick.
+matte puts six things you could mean on your own running page: three your AI made for it, three from matte's own list. You pick one, nudge it with a few sliders, and your AI gets the exact values. When the code is written, matte measures the page and says what doesn't match your pick.
 
 ```
 you      make this feel like a cosy cabin
-agent    opens your page with 4 looks on it
+agent    opens your page with 6 looks on it
 you      click the second one, colours of the third, corners a bit rounder
 agent    puts that CSS in your project, then checks the page against it
 ```
@@ -27,7 +27,7 @@ Then talk like you always do: "make the pricing page less corporate".
 
 ## What you can do on the page
 
-- See the four looks side by side, live, and switch between them.
+- See the looks side by side, live, and switch between them.
 - Put the colours of one look on the shape of another.
 - Make the page light or dark, whichever way the look came.
 - Set strength, corners, space, heading size, weight, typeface, colour and hue.

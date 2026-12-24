@@ -90,6 +90,8 @@ export function meaning(text, learned = {}, n = 4) {
   for (const w of [...wanted, ...mine]) for (const [id, times] of Object.entries(learned.words?.[w]?.looks || {})) if (known[id]) score[id] = (score[id] || 0) + 6 * Math.min(times, 3);
   return { words: [...wanted, ...mine], not: off, looks: Object.entries(score).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n).map(e => e[0]) };
 }
+/** Looks to fill up with when the words name fewer than there is room for: far apart from each other, and none that the person said no to. */
+export const others = ({ not = [] }, had = []) => ['warmth', 'crisp', 'friendly', 'luxe', 'charcoal', 'pastel'].filter(id => !had.includes(id) && !not.some(w => WORDS[w]?.slice(0, 3).includes(id)));
 
 // ---------- knobs -> styles ----------
 const mix = (a, b, k) => a + (b - a) * k, px = v => `${Math.abs(v) < 4 ? Math.round(v * 2) / 2 : Math.round(v)}px`;

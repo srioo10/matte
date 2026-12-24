@@ -2,14 +2,14 @@
 
 You say "I want a matte finish on this page". The AI builds one guess, it's not what you pictured, and you go around again. Every round costs time and tokens, because the picture is in your head and the word isn't exact.
 
-matte sits between you and the AI. It takes your words, puts four things they could mean **on your own running page**, lets you pick one and turn it up or down with your eyes, and hands the AI the exact design words and values. Afterwards it checks that the page really
+matte sits between you and the AI. It takes your words, puts six things they could mean **on your own running page**, lets you pick one and turn it up or down with your eyes, and hands the AI the exact design words and values. Afterwards it checks that the page really
 came out like the one you picked. It's an MCP server, so any coding agent can call it.
 
 ## What's different
 
 [Lingo](https://lingo.clawhard.com/) turns vague phrases into design words with sample pictures. [AI UI Picker](https://github.com/Lotin77/ai-ui-picker) has the AI build five versions of every component. Impeccable's live mode has the AI write variants into your code. What matte adds:
 
-1. **Your page, not a sample.** The AI brings four looks written for the page you have open and you see all four on it, running. If it brings none, matte works some out from its own list, which costs no tokens.
+1. **Your page, not a sample.** The AI brings three looks written for the page you have open, matte adds three from its own list, which cost no tokens, and you see all six on it, running.
 2. **It learns your words.** If "matte" means warm paper to you, that comes first next time, at the strength you liked.
 3. **It checks the result.** After the AI has written the code, matte measures the page again and lists what doesn't match your pick.
 
@@ -25,7 +25,7 @@ The page is shown through a small local proxy that adds the picker to it. Your f
 30 vague requests on 3 different pages. For each, a model that knows nothing about matte's looks writes what one person pictures, as finished CSS. That stays hidden.
 
 - **Without matte:** a coding model gets the request and the page's CSS and answers with CSS. The person says in one sentence what's still off, up to 4 rounds.
-- **With matte:** the person picks the closest of the four looks and a strength (weak, normal, strong), as someone would by eye. The same coding model gets matte's answer and writes the CSS once.
+- **With matte:** the person picks the closest of the looks and a strength (weak, normal, strong), as someone would by eye. The same coding model gets matte's answer and writes the CSS once.
 
 How close a result is gets measured on the page: colours, shadows, corners, borders, space and type against the hidden picture.
 
@@ -69,3 +69,6 @@ None of the exam's pages, requests or pictures exist yet, and the limits above s
 - **An empty answer** is asked again up to three times inside the case, on both sides. A case that still has none is run again once, then it counts as a loss.
 - **Five people per case.** The person's eye is off by a random tenth, so with matte each case is played by 5 people with different errors, and their average distance and average tokens count. Without matte nobody compares pages by eye, so that side is one run.
 - **The person also types what is still off** after using the controls, once, with the same question as on the other side. Those tokens count.
+- **Six looks instead of four.** The AI makes three and matte adds three from its list. This was tried without a model, on the looks and pictures saved from practice (30 requests, 2 people each): the distance after picking and adjusting went from 0.617 to 0.564, 95% range of the change -0.10 to -0.01. Most of that comes from a few requests where all four looks were far off. The number of requests matte would win stayed about the same (16 or 17 of 30), and with looks from a third model there was no change (0.565 and 0.568). It stays because it's never worse and the AI has one look less to write.
+
+Also tried on the same saved runs and left out, because none of them brought more wins: controls for contrast, warmth, lightness, shadow, lines and texture, a colour picker for page, boxes, text and buttons, asking the person what they see before making the looks, and three other texts for the last step. With perfect eyes the colour picker helps (0.494 to 0.436), with eyes that are off by a tenth it doesn't.
