@@ -70,7 +70,7 @@ function told(s) {
 /** The pick as CSS, as short as it gets: the page's own variables first, then what they don't cover, and rules that say the same together. */
 function sheet(p, rules) {
   const vars = p.vars || [], covered = c => /color/.test(c.p) && vars.some(v => v.to === c.to && near(c.from, v.from)), by = new Map(), out = []; if (vars.length) out.push(`${vars[0].on} { ${vars.map(v => `${v.name}: ${v.to}`).join('; ')} }`);
-  for (const r of rules) { const body = r.change.filter(c => !covered(c)).map(c => `${c.p}: ${short(c.to)}`).join('; '); if (body) by.set(body, [...new Set([...(by.get(body) || []), r.sel])]); } for (const [body, sels] of by) out.push(`${sels.join(', ')} { ${body} }`); return out;
+  for (const r of rules) { const body = r.change.filter(c => !covered(c)).map(c => `${c.p}: ${short(c.to)}${c.must ? ' !important' : ''}`).join('; '); if (body) by.set(body, [...new Set([...(by.get(body) || []), r.sel])]); } for (const [body, sels] of by) out.push(`${sels.join(', ')} { ${body} }`); return out;
 }
 const near = (a, b) => { const [x, y] = [a, b].map(v => v[0] === '#' ? parse2(v) : parse(v)); return x && y && Math.abs(x.r - y.r) + Math.abs(x.g - y.g) + Math.abs(x.b - y.b) < 2; };
 const short = v => v.startsWith('url(') ? v : v.length > 150 ? v.slice(0, 147) + '...' : v;

@@ -9,7 +9,7 @@ came out like the one you picked. It's an MCP server, so any coding agent can ca
 
 [Lingo](https://lingo.clawhard.com/) turns vague phrases into design words with sample pictures. [AI UI Picker](https://github.com/Lotin77/ai-ui-picker) has the AI build five versions of every component. Impeccable's live mode has the AI write variants into your code. What matte adds:
 
-1. **Your page, not a sample.** The four looks are worked out from the styles your page has right now, in the browser. No model writes them, so they cost no tokens and appear at once.
+1. **Your page, not a sample.** The AI brings four looks written for the page you have open and you see all four on it, running. If it brings none, matte works some out from its own list, which costs no tokens.
 2. **It learns your words.** If "matte" means warm paper to you, that comes first next time, at the strength you liked.
 3. **It checks the result.** After the AI has written the code, matte measures the page again and lists what doesn't match your pick.
 
@@ -34,3 +34,13 @@ It passes if all hold:
 2. It takes at most half the tokens.
 3. When the same person says the same word again on another page, their look comes first in at least 80%.
 4. `check` finds a wrong value that was slipped in on purpose in at least 95% of the cases, and stays quiet on a right page in at least 95%.
+
+## What changed during practice (2026-12-24)
+
+Practice on 8 of the 30 requests showed that matte's own list of looks was often no closer to the hidden picture than the page as it was. Plain prompting got closer. So the design changed, not the goal:
+- The AI now brings the four looks itself, as CSS for that page or as knobs. The sliders work on top of either, and the colours of one look can go on the shape of another.
+- There are sliders for weight and typeface now. The person in the test uses each slider once.
+- The person in the test doesn't have perfect eyes anymore. What they see is off by about a tenth, so they sometimes pick the second best, like people do.
+- The pictures and the person's sentences come from a different model family than the one that writes the code. In practice both came from the same model, which made it easy for plain prompting: it was guessing its own taste.
+
+The 30 practice requests are used up. The exam takes 30 new ones on 3 new pages. Its rule gets written here before it runs.

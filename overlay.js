@@ -73,6 +73,32 @@ function wear(k) {
   sheet.textContent = rows.map(({ out, i }) => `[data-matte="${i}"]{${Object.entries(out).map(([p, v]) => `${dash(p)}:${v} !important`).join(';')}}`).join('\n') + (k.motion === false ? '\n*{transition:none!important}' : '\n[data-matte]{transition:background-color .25s,color .25s,box-shadow .25s,border-radius .25s}'); return rows;
 }
 const LONG = { borderRadius: 'borderTopLeftRadius', borderWidth: 'borderTopWidth', borderStyle: 'borderTopStyle', borderColor: 'borderTopColor' };
+/** How strong a selector is: ids, then classes, then tags. */
+const weight = sel => { const t = sel.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, '').replace(/:(?:is|not|has)\(/g, ' ').replace(/::[\w-]+/g, ' x'); return 1e4 * (t.match(/#[\w-]+/g) || []).length + 100 * (t.match(/\.[\w\\-]+|\[[^\]]*\]|:[\w-]+/g) || []).length + (t.replace(/[#.:][\w\\-]+|\[[^\]]*\]/g, ' ').match(/[a-z][\w-]*/gi) || []).length; };
+const parts = sel => { const out = ['']; let deep = 0; for (const c of sel) { deep += '([{'.includes(c) - ')]}'.includes(c); if (c === ',' && !deep) out.push(''); else out[out.length - 1] += c; } return out.map(s => s.trim()); };
+/** The page's strongest rule for this element that says something about one of these properties. */
+function strongest(e, props) {
+  let top = 0, must = false; const go = list => { for (const r of list) { if (r.selectorText) { if (!props.some(p => r.style.getPropertyValue(p))) { if (r.cssRules?.length) go(r.cssRules); continue; } for (const s of parts(r.selectorText)) { let hit; try { hit = e.matches(s); } catch { hit = false; } if (hit) { top = Math.max(top, weight(s)); must ||= props.some(p => r.style.getPropertyPriority(p)); } } } if (r.cssRules?.length && (!r.media || matchMedia(r.media.mediaText).matches)) go(r.cssRules); } };
+  for (const sh of document.styleSheets) { if (['matte-paint', 'matte-sheet'].includes(sh.ownerNode?.id) || sh.media.length && !matchMedia(sh.media.mediaText).matches) continue; try { go(sh.cssRules); } catch { /* a sheet from another site */ } } return { top, must };
+}
+/** The person's selector, made just strong enough to win against the page's own rules. */
+function winning(e, sel, props) {
+  const { top, must } = strongest(e, props); let up = e.parentElement, s = sel; while (weight(s) < top && up && up !== document.documentElement) { const p = up === document.body ? 'body' : up.id && !/\d{3,}|:/.test(up.id) ? '#' + CSS.escape(up.id) : up.localName + [...up.classList].slice(0, 2).map(c => '.' + CSS.escape(c)).join(''), next = sel.includes(' > ') || s !== sel ? `${p} ${s}` : `${p} ${sel}`; try { if (e.matches(next)) s = next; } catch { break; } up = up.parentElement; }
+  const last = /[.#][\w\\-]+$/.exec(s)?.[0]; while (weight(s) < top && last && weight(s) + weight(last) < 9e5) s += last; return { sel: s, must };
+}
+/** A wide rule can catch elements it wasn't meant for. The narrower rule has to win, and what's caught by accident keeps its own value. */
+function apartFrom(rules) {
+  const hits = s => { try { return all(s).filter(e => !e.closest('#matte-ui')); } catch { return []; } }, said = r => r.change.filter(c => !c.inherited), of = e => rules.find(r => r.els.has(e));
+  for (const r of rules) if (r.els.size === 1 && rules.some(o => o !== r && o.sel === r.sel)) { const e = [...r.els][0]; r.sel += `:nth-child(${[...e.parentElement.children].filter(x => !x.id.startsWith('matte')).indexOf(e) + 1})`; }
+  const wide = rules.map(r => ({ r, on: hits(r.sel) })).sort((a, b) => b.on.length - a.on.length);
+  for (const { r } of wide) for (const e of hits(r.sel)) {
+    if (r.els.has(e) || !said(r).length) continue; let o = of(e); const s = style(e);
+    for (const c of said(r)) { const p = LONG[c.p.replace(/-(.)/g, (_, x) => x.toUpperCase())] || c.p.replace(/-(.)/g, (_, x) => x.toUpperCase()), mine = o?.change.find(x => x.p === c.p); if (mine) { mine.inherited = false; continue; } if (matches(c.p, c.measured, s[p])) continue; if (p === 'borderTopColor' && !s.lines || p === 'gap' && !s.gap) continue; if (!o) { rules.push(o = { els: new Set([e]), sel: selector(e), role: 'text', count: 1, area: 1, at: where(e), change: [] }); } o.change.push({ p: c.p, from: s[p], to: s[p], measured: s[p] }); }
+    if (o && said(o).length) for (let n = 0; weight(o.sel) <= weight(r.sel) && n < 6; n++) { const last = /[.#][\w\\-]+$/.exec(o.sel)?.[0], up = [...o.els][0].parentElement; o.sel = last && last[0] === '.' ? o.sel + last : n < 1 && up && up !== document.body ? `${selector(up)} > ${o.sel.split(' > ').at(-1)}` : `body ${o.sel}`; }
+  }
+  return rules.map(({ els, ...r }) => r).filter(r => r.change.length);
+}
+const LONGHANDS = { 'border-radius': 'border-top-left-radius', 'border-width': 'border-top-width', 'border-style': 'border-top-style', 'border-color': 'border-top-color', padding: 'padding-top', gap: 'row-gap' };
 /** Does this element really get it from that parent, or does it set the same value itself? Change the parent for a moment and look. */
 function follows(e, mum, prop) {
   const mine = ['matte-paint', 'matte-sheet'].map(id => $('#' + id)).filter(Boolean), had = mum.getAttribute('style'), mark = prop === 'color' ? 'rgb(1, 2, 3)' : 'matte-mark'; mine.forEach(s => s.disabled = true); mum.style.setProperty('transition', 'none', 'important'); mum.style.setProperty(prop, mark, 'important'); settle();
@@ -81,8 +107,8 @@ function follows(e, mum, prop) {
 /** What the page has to measure like once the code is written: read back from the preview itself. */
 function spec(rows) {
   const byRule = new Map(); settle();
-  for (const { g, out } of rows) { const s = style(g.els[0]), change = Object.entries(out).map(([p, v]) => ({ p: dash(p), from: g.s[LONG[p] || p], to: v, measured: s[LONG[p] || p] })).filter(c => c.from !== c.measured); if (!change.length) continue; for (const [css, p] of [['color', 'color'], ['font-family', 'fontFamily']]) { const c = change.find(c => c.p === css); if (!c) continue; let up = g.els[0].parentElement, mum; while (up && !(mum = rows.find(r => r.i === +(up.dataset.matte ?? -1) && r.out[p]))) up = up.parentElement; if (mum && mum.out[p] === out[p] && mum.g.s[p] === g.s[p] && follows(g.els[0], up, css)) c.inherited = true; } const key = g.sel + JSON.stringify(change.map(c => [c.p, c.to])); const had = byRule.get(key); if (had) { had.count += g.els.length; had.area += g.area; } else byRule.set(key, { sel: g.sel, role: g.role, count: g.els.length, area: Math.round(g.area), at: where(g.els[0]), change }); }
-  const texts = rows.filter(r => ['text', 'heading', 'button'].includes(r.g.role)); return { rules: [...byRule.values()].sort((a, b) => b.area - a.area), vars: tokens(rows), texts: texts.length };
+  for (const { g, out } of rows) { const s = style(g.els[0]), change = Object.entries(out).map(([p, v]) => ({ p: dash(p), from: g.s[LONG[p] || p], to: v, measured: s[LONG[p] || p] })).filter(c => c.from !== c.measured); if (!change.length) continue; for (const [css, p] of [['color', 'color'], ['font-family', 'fontFamily']]) { const c = change.find(c => c.p === css); if (!c) continue; let up = g.els[0].parentElement, mum; while (up && !(mum = rows.find(r => r.i === +(up.dataset.matte ?? -1) && r.out[p]))) up = up.parentElement; if (mum && mum.out[p] === out[p] && mum.g.s[p] === g.s[p] && follows(g.els[0], up, css)) c.inherited = true; } const { sel, must } = winning(g.els[0], g.sel, change.filter(c => !c.inherited).map(c => LONGHANDS[c.p] || c.p)); if (must) change.forEach(c => c.must = true); const key = sel + JSON.stringify(change.map(c => [c.p, c.to])); const had = byRule.get(key); if (had) { g.els.forEach(e => had.els.add(e)); had.count += g.els.length; had.area += g.area; } else byRule.set(key, { els: new Set(g.els), sel, role: g.role, count: g.els.length, area: Math.round(g.area), at: where(g.els[0]), change }); }
+  const texts = rows.filter(r => ['text', 'heading', 'button'].includes(r.g.role)); return { rules: apartFrom([...byRule.values()]).sort((a, b) => b.area - a.area), vars: tokens(rows), texts: texts.length };
 }
 /** The page's own colour variables that say it all: every place with that colour turns into the same new one. */
 function tokens(rows) {

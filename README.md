@@ -1,0 +1,65 @@
+# matte
+
+You tell your AI "I want a matte finish on this page". It guesses, it isn't what you pictured, and you go around again.
+
+matte puts four things you could mean on your own running page. You pick one, nudge it with a few sliders, and your AI gets the exact values. When the code is written, matte measures the page and says what doesn't match your pick.
+
+```
+you      make this feel like a cosy cabin
+agent    opens your page with 4 looks on it
+you      click the second one, colours of the third, corners a bit rounder
+agent    puts that CSS in your project, then checks the page against it
+```
+
+It works with any agent that speaks MCP. Node 20 or newer, nothing to install besides that.
+
+```
+claude mcp add --scope user matte -- node /path/to/matte/server.mjs
+```
+
+For opencode, in `opencode.jsonc`:
+
+```jsonc
+{ "mcp": { "servers": { "matte": { "type": "local", "command": ["node", "/path/to/matte/server.mjs"] } } } }
+```
+
+Then talk like you always do: "make the pricing page less corporate".
+
+## What you can do on the page
+
+- See the four looks side by side, live, and switch between them.
+- Put the colours of one look on the shape of another.
+- Set strength, corners, space, heading size, weight, typeface, colour and hue.
+- Change only one part of the page: click the part.
+- Hold a button to see it as it was.
+- Say "none of these" and write what you pictured. Your AI comes back with closer ones.
+
+## Where the looks come from
+
+Your AI brings them, written for the page you have open. You can also name something whose feel you like, and matte takes its colours, type and spacing, not its layout or its content:
+
+- a website: "like stripe.com but warmer"
+- a template or a project on your computer
+- a design skill or a `DESIGN.md`
+
+`find_templates` lists the ones you already have. If nobody brings a look, matte has 30 of its own and knows what 187 words like "premium", "airy" or "retro" usually mean.
+
+## It learns your words
+
+If "matte" means warm paper to you, warm paper comes first next time, as strong as you liked it and with your corners. That works for looks your AI made up too. It's one file on your computer, `~/.local/share/matte/words.json`.
+
+## It won't break your page
+
+- Your files stay as they are until your AI writes the code. matte shows the page through a small local server that adds the picker.
+- It only opens pages on this computer, and other websites can't reach the picker.
+- Its sliders never make text harder to read than 4.5:1, or than it was.
+- The CSS it hands over is written to win against the rules your page already has, so what you saw is what you get.
+
+## How well it works
+
+The test is in [DESIGN.md](DESIGN.md), written before the results. The part that compares it with plain prompting hasn't been run yet.
+
+```
+node --test tests/          the tests, about 4 seconds
+node tests/keeps.mjs 60     does it remember, and does the check catch wrong values
+```
