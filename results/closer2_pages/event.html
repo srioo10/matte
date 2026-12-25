@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fieldwork 2026 — Small Systems &amp; Web Craft Conference</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: #1c1917; background: #fafaf9; line-height: 1.6; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .site-header { border-bottom: 1px solid #e7e5e4; background: #ffffff; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+    .brand { font-weight: 700; font-size: 1.1rem; color: #1c1917; text-decoration: none; }
+    .nav { display: flex; gap: 20px; list-style: none; }
+    .nav a { color: #57534e; text-decoration: none; font-size: 0.95rem; }
+    .nav a:hover { color: #1c1917; }
+    .hero { padding: 72px 0 64px; text-align: center; }
+    .hero-meta { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #b45309; margin-bottom: 12px; }
+    .hero h1 { font-size: 2.5rem; line-height: 1.15; margin-bottom: 16px; }
+    .hero p { max-width: 580px; margin: 0 auto 28px; color: #57534e; font-size: 1.1rem; }
+    .btn { display: inline-block; background: #b45309; color: #ffffff; padding: 12px 26px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+    .btn:hover { background: #92400e; }
+    section { padding: 48px 0; border-top: 1px solid #e7e5e4; }
+    h2 { font-size: 1.6rem; margin-bottom: 24px; }
+    .schedule { list-style: none; }
+    .talk { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e7e5e4; }
+    .talk:last-child { border-bottom: none; }
+    .talk-time { font-weight: 600; color: #b45309; }
+    .talk-title { font-weight: 600; }
+    .talk-speaker { color: #57534e; font-size: 0.95rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 24px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .card-role { color: #b45309; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+    .price { font-size: 2rem; font-weight: 700; margin: 12px 0; }
+    .card ul { margin: 12px 0 20px 18px; color: #57534e; }
+    .site-footer { padding: 32px 0; text-align: center; color: #78716c; font-size: 0.9rem; border-top: 1px solid #e7e5e4; }
+    @media (max-width: 700px) { .grid-3, .grid-2, .talk { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">Fieldwork 2026</a>
+      <ul class="nav">
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: none;">
+      <p class="hero-meta">October 14, 2026 &middot; Alder Hall, Portland, OR</p>
+      <h1>Practical Software for Small Teams</h1>
+      <p>A single-track, one-day gathering for engineers and designers building durable web tools without unnecessary complexity.</p>
+      <a class="btn" href="#tickets">Get Tickets</a>
+    </section>
+
+    <section id="schedule">
+      <h2>Schedule</h2>
+      <ul class="schedule">
+        <li class="talk">
+          <div class="talk-time">09:30 AM</div>
+          <div>
+            <div class="talk-title">Boring Architecture That Survives Five Years</div>
+            <div class="talk-speaker">Hannah Lindqvist</div>
+          </div>
+        </li>
+        <li class="talk">
+          <div class="talk-time">10:30 AM</div>
+          <div>
+            <div class="talk-title">Zero-Dependency Frontends with Modern CSS</div>
+            <div class="talk-speaker">Mateo Alvarez</div>
+          </div>
+        </li>
+        <li class="talk">
+          <div class="talk-time">11:30 AM</div>
+          <div>
+            <div class="talk-title">SQLite in Production: Lessons from Three Million Rows</div>
+            <div class="talk-speaker">Priya Nair</div>
+          </div>
+        </li>
+        <li class="talk">
+          <div class="talk-time">01:30 PM</div>
+          <div>
+            <div class="talk-title">Debugging Latency Without a Distributed Tracing Stack</div>
+            <div class="talk-speaker">Hannah Lindqvist</div>
+          </div>
+        </li>
+        <li class="talk">
+          <div class="talk-time">02:30 PM</div>
+          <div>
+            <div class="talk-title">Accessible Forms Without JavaScript Frameworks</div>
+            <div class="talk-speaker">Mateo Alvarez</div>
+          </div>
+        </li>
+        <li class="talk">
+          <div class="talk-time">03:45 PM</div>
+          <div>
+            <div class="talk-title">Calm On-Call Rotations for Four-Person Teams</div>
+            <div class="talk-speaker">Priya Nair</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="speakers">
+      <h2>Speakers</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Hannah Lindqvist</h3>
+          <p class="card-role">Principal Engineer, Northwind Mail</p>
+          <p>Builds high-throughput email delivery pipelines and writes about keeping infrastructure small enough for one person to understand.</p>
+        </article>
+        <article class="card">
+          <h3>Mateo Alvarez</h3>
+          <p class="card-role">Design Engineer, Studio Alder</p>
+          <p>Focuses on semantic HTML, keyboard-first interfaces, and fast-loading web applications that respect user hardware.</p>
+        </article>
+        <article class="card">
+          <h3>Priya Nair</h3>
+          <p class="card-role">Staff Systems Engineer, HarborDB</p>
+          <p>Maintains embedded storage engines and helps small product teams replace sprawling microservices with single-node systems.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tickets">
+      <h2>Tickets</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Individual</h3>
+          <p class="price">$145</p>
+          <ul>
+            <li>Full access to all six talks</li>
+            <li>Coffee, pastries, and catered lunch</li>
+            <li>Evening social at Alder Hall</li>
+          </ul>
+          <a class="btn" href="#">Register Individual</a>
+        </div>
+        <div class="card">
+          <h3>Team Pass</h3>
+          <p class="price">$480</p>
+          <ul>
+            <li>Four transferable conference seats</li>
+            <li>Coffee, pastries, and catered lunch</li>
+            <li>Reserved front-row seating</li>
+          </ul>
+          <a class="btn" href="#">Register Team</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Fieldwork 2026 &middot; Alder Hall, 412 SW Alder St, Portland, OR &middot; hello@fieldworkconf.example
+    </div>
+  </footer>
+</body>
+</html>
