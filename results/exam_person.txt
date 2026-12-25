@@ -1,0 +1,31 @@
+I want a moonlit observatory kind of look          without 0.3386 0.2884 0.3008 0.2516 | with 0.3832 (0.34 0.47 0.31 0.44 0.34) before the note 0.3801 | tokens 20538 8545
+Can the colors feel like late autumn?              without 0.9599 0.4853 0.2958 1.8587 | with 0.6372 (0.83 0.50 0.59 0.41 0.85) before the note 1.042 | tokens 14607 6987
+Make it feel like a neon arcade at midnight        without 0.4023 0.5559 0.3829 0.4305 | with 0.4826 (0.39 0.53 0.50 0.50 0.50) before the note 0.526 | tokens 20300 8902
+I want a soft lavender dusk kind of look           without 0.8949 0.5422 0.5085 0.794 | with 0.9681 (0.64 1.13 1.34 0.76 0.98) before the note 1.0847 | tokens 18542 10628
+I want colors that pop like a comic book           without 1.3957 0.7889 0.6969 0.568 | with 0.819 (0.73 0.80 0.72 0.95 0.88) before the note 0.8145 | tokens 16975 7811
+Can it feel like a greenhouse after rain?          without 1.1146 0.7522 0.619 0.7549 | with 0.9923 (1.04 0.97 0.90 1.03 1.03) before the note 1.0136 | tokens 19613 8572
+I want something with a chalky, matte finish       without 1.3157 0.935 1.1449 0.8083 | with 1.0886 (1.16 1.12 1.05 1.05 1.07) before the note 1.1018 | tokens 18487 9430
+Give it the dusty feel of an old bookstore         without 0.8373 0.7377 0.7314 0.6417 | with 0.851 (0.84 0.89 0.81 0.94 0.78) before the note 0.8423 | tokens 21036 9039
+Can it have the faded look of a roadside motel?    without 0.8819 0.8305 0.7808 0.7338 | with 0.8809 (0.83 1.12 0.68 0.73 1.05) before the note 0.7717 | tokens 16915 8318
+Could it look like a 1970s record sleeve?          without 1.4219 1.1486 1.8498 1.2978 | with 0.753 (0.87 0.64 0.89 0.77 0.59) before the note 0.8773 | tokens 24363 9873
+Give the colors a rich, painterly quality          without 0.8032 0.9767 0.7565 0.8022 | with 0.4898 (0.41 0.64 0.48 0.44 0.48) before the note 0.6314 | tokens 18805 8842
+Could the palette feel like an old swimming pool?  without 0.9996 0.7275 0.4962 1.0205 | with 0.993 (0.88 0.81 1.23 0.88 1.16) before the note 1.0944 | tokens 16216 7871
+Could the overall feel be cool and alpine?         without 0.8834 0.8652 0.8327 0.4095 | with 0.9625 (0.53 0.97 1.10 1.06 1.15) before the note 1.0773 | tokens 17508 9844
+Make it feel like a misty mountain morning         without 0.9162 0.7917 0.9006 0.8187 | with 0.9633 (0.92 0.99 0.98 1.06 0.86) before the note 0.9992 | tokens 16126 7531
+I want the look a bit rough and raw                without 0.8599 1.2006 0.9495 0.717 | with 0.7439 (0.74 0.61 0.74 0.77 0.86) before the note 0.6397 | tokens 21360 9862
+Give it the look of a velvet stage set             without 0.4864 0.4812 0.33 0.3136 | with 0.4341 (0.48 0.44 0.43 0.43 0.40) before the note 0.4034 | tokens 20407 9801
+Make the whole look sleek like a modern train stat without 2.617 1.4277 1.1129 1.8802 | with 1.2208 (1.38 1.13 1.09 1.12 1.39) before the note 1.1111 | tokens 27759 10363
+Give it a grainy, sun-bleached film look           without 0.9494 0.9417 0.8494 0.926 | with 0.8444 (0.73 0.96 0.95 0.81 0.77) before the note 0.893 | tokens 15700 8720
+Make the surfaces look like frosted glass          without 0.6312 0.705 2.0532 0.6944 | with 1.0183 (0.78 1.11 0.31 1.90 1.00) before the note 0.4585 | tokens 16295 9981
+Could it have a brushed-metal sort of finish?      without 0.554 0.4638 0.2244 0.3504 | with 0.7664 (0.59 0.53 0.77 1.24 0.71) before the note 0.8106 | tokens 18536 8840
+Make it feel crisp as a freshly painted tennis cou without 1.4188 0.848 1.0415 1.0943 | with 1.5868 (1.48 1.40 1.19 2.65 1.22) before the note 1.2484 | tokens 22086 10636
+Give everything a bright citrus color treatment    without 0.7679 1.0663 0.7036 0.9967 | with 1.1123 (0.95 0.94 1.10 1.28 1.29) before the note 1.021 | tokens 17648 8998
+Could the page look more sculptural and bold?      without 1.7547 1.1768 1.2147 1.208 | with 1.0889 (0.94 0.97 0.96 1.30 1.28) before the note 1.1428 | tokens 19039 10119
+I want a quiet monochrome city-night look          without 0.4709 0.3961 0.5251 0.4112 | with 0.3182 (0.28 0.34 0.34 0.30 0.33) before the note 0.3577 | tokens 16751 7898
+Make it look sun-faded and slightly uneven         without 0.9833 0.9953 0.5944 0.9056 | with 0.6392 (0.44 0.45 0.72 0.90 0.68) before the note 0.6917 | tokens 21065 9947
+I want a crisp seaside postcard look               without 0.9967 0.7377 1.166 1.5342 | with 1.0465 (1.04 1.08 1.03 1.07 1.01) before the note 1.0459 | tokens 19686 8309
+Make everything glossy, like hard candy            without 0.7647 0.7197 0.5746 0.5982 | with 0.7171 (0.75 0.57 0.91 0.72 0.63) before the note 0.5081 | tokens 25958 12154
+Give it a rugged desert highway look               without 1.4275 1.0957 1.6163 1.0353 | with 0.6823 (0.67 0.66 0.76 0.74 0.58) before the note 0.7322 | tokens 21465 8557
+Can the colors feel muted and smoky?               without 5.2061 0.6959 0.5949 1.2165 | with 0.9773 (1.27 0.88 0.70 1.08 0.96) before the note 0.6948 | tokens 15205 8919
+Make the colors deep and jewel-toned               without 0.3147 0.1418 0.2935 0.2271 | with 0.3606 (0.37 0.37 0.34 0.33 0.39) before the note 0.3656 | tokens 17658 10729
+12 of 30 at least as close as after four rounds (40%, 95% range 25% to 58%), first round beaten in 18. On average 0.827 with, 0.843 without. Tokens 276026 against 576649, 48%.

@@ -1,0 +1,44 @@
+3 their look comes first on another page: 60 of 60 (100%), needs 80%
+4 quiet on a right page: 22 of 60 (37%), needs 95%
+4 finds the wrong value: 58 of 60 (97%), needs 95%
+41 s
+LOUD futuristic | Midnight | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD fit more | Quiet | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD striking | Vivid colour | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD noisy | Swiss | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD delicate | Soft-touch matte | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD quiet | Quiet | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD natural | Editorial | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD subtle | Pastel | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD techy | Neon glow | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD retro | Neo-brutalist | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD tactile | Soft clay | settings.html | span.slider.slider.slider.slider background-color: should be #dee0da, is rgb(115, 128, 98)
+LOUD less loud | Pastel | settings.html | span.slider.slider.slider.slider background-color: should be #dbddd7, is rgb(115, 127, 99)
+LOUD nostalgic | Paper matte | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD approachable | Soft clay | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD more on screen | Crisp and precise | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD human | Paper matte | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD professional | Polished product | docs.html | li > a box-shadow: should be 0 1.5px 5px rgba(20, 20, 30, 0.07), 0 12px 29px rgba(20, 20, 30, 0.08), is none
+LOUD cleaner | Crisp and precise | settings.html | nav.tabs > a box-shadow: should be 0 1px 3.5px rgba(20, 20, 30, 0.054), 0 7px 19px rgba(20, 20, 30, 0.048), is none
+LOUD cool | Midnight | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD corporate | Crisp and precise | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD too much | Airy | settings.html | span.slider color: should be #0c0e09, is rgb(34, 37, 31)
+LOUD mat | Dark matte | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD relaxing | Paper matte | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD strong | Neo-brutalist | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD tight | Quiet luxury | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD rebellious | Neo-brutalist | settings.html | span.slider.slider.slider.slider color: should be #1b1e17, is rgb(14, 16, 10)
+LOUD bright | Pastel | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD magazine | Retro print | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD night | Midnight | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD looks ai | Quiet luxury | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD youthful | Neon glow | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD non glossy | Soft-touch matte | settings.html | span.slider.slider.slider.slider background-color: should be #cfd0cb, is rgb(115, 128, 98)
+LOUD softer | Quiet | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD lighter | Cool and clean | settings.html | body body body body body nav.tabs > a element: should be on the page, is not found
+LOUD raw | Retro print | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD cheerful | Vivid colour | docs.html | body body body body body li > a element: should be on the page, is not found
+LOUD glassy | Polished product | docs.html | li > a box-shadow: should be 0 2px 5px rgba(20, 20, 30, 0.078), 0 14px 34px rgba(20, 20, 30, 0.095), is none
+LOUD unprofessional | Polished product | docs.html | body body body body body li > a element: should be on the page, is not found
+MISSED less loud | Pastel | settings.html | color #242622 -> #424540
+MISSED lighter | Cool and clean | settings.html | color #626870 -> #41474e
