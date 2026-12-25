@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account settings — Stillframe</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f5f2; color: #22251f; font: 15px/1.5 system-ui, sans-serif; }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: 56px; max-width: 1120px; margin: 0 auto; padding: 56px 28px; }
+    aside { padding-top: 5px; }
+    .brand { font-size: 20px; font-weight: 750; letter-spacing: -1px; }
+    .brand span { color: #76845d; }
+    .side-note { margin: 8px 0 38px; color: #777b72; font-size: 13px; }
+    .nav-label { margin: 0 0 10px; color: #85887f; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .tabs { display: grid; gap: 5px; }
+    .tabs a { padding: 10px 12px; border-radius: 8px; color: #656960; text-decoration: none; }
+    .tabs a[aria-current="page"] { background: #e9ece3; color: #35422c; font-weight: 650; }
+    main { min-width: 0; }
+    h1 { margin: 0; font-size: 30px; letter-spacing: -1px; }
+    .intro { margin: 5px 0 28px; color: #73776e; }
+    .panel { margin-bottom: 18px; padding: 23px 25px; border: 1px solid #e7e8e2; border-radius: 12px; background: #fff; }
+    h2 { margin: 0 0 4px; font-size: 16px; }
+    .hint { margin: 0 0 20px; color: #81847c; font-size: 13px; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label.field { display: grid; gap: 6px; color: #55594f; font-size: 13px; font-weight: 600; }
+    input[type="text"], input[type="email"] { width: 100%; padding: 10px 11px; border: 1px solid #dedfd9; border-radius: 7px; background: #fff; color: #262922; font: inherit; }
+    input:focus { outline: 2px solid #9ba888; outline-offset: 1px; }
+    .setting { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid #eff0ec; }
+    .setting:first-of-type { border-top: 0; }
+    .setting strong { display: block; font-size: 14px; }
+    .setting small { display: block; margin-top: 2px; color: #81847c; font-size: 12px; }
+    .switch { position: relative; flex: 0 0 40px; width: 40px; height: 23px; }
+    .switch input { position: absolute; opacity: 0; }
+    .slider { position: absolute; inset: 0; border-radius: 20px; background: #d5d7d0; cursor: pointer; transition: .2s; }
+    .slider::before { position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: white; content: ""; transition: .2s; }
+    .switch input:checked + .slider { background: #71815b; }
+    .switch input:checked + .slider::before { transform: translateX(17px); }
+    .switch input:focus-visible + .slider { outline: 2px solid #35422c; outline-offset: 2px; }
+    .plan { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .plan-name { color: #71815b; font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .price { font-size: 22px; font-weight: 700; }
+    .price small { color: #777b72; font-size: 13px; font-weight: 400; }
+    .plan p { margin: 4px 0 0; color: #777b72; font-size: 13px; }
+    .button { padding: 10px 16px; border: 0; border-radius: 7px; background: #35422c; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    .actions { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+    .delete { padding: 8px 0; border: 0; background: transparent; color: #a0443d; font: inherit; font-weight: 600; cursor: pointer; }
+    @media (max-width: 700px) { .layout { grid-template-columns: 1fr; gap: 28px; padding: 30px 18px; } .side-note { margin-bottom: 18px; } .tabs { display: flex; overflow-x: auto; } .tabs a { white-space: nowrap; } }
+    @media (max-width: 480px) { .fields { grid-template-columns: 1fr; } .panel { padding: 19px; } .plan { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">still<span>frame</span></div>
+      <p class="side-note">Your photos, thoughtfully kept.</p>
+      <p class="nav-label">Settings</p>
+      <nav class="tabs" aria-label="Settings">
+        <a href="#" aria-current="page">Profile</a>
+        <a href="#">Account</a>
+        <a href="#">Notifications</a>
+        <a href="#">Privacy</a>
+      </nav>
+    </aside>
+
+    <main>
+      <h1>Profile settings</h1>
+      <p class="intro">Manage your personal details and how Stillframe keeps in touch.</p>
+
+      <form action="#" method="post">
+        <section class="panel" aria-labelledby="profile-heading">
+          <h2 id="profile-heading">Personal information</h2>
+          <p class="hint">These details appear on your public profile.</p>
+          <div class="fields">
+            <label class="field">Full name
+              <input type="text" name="name" value="Maya Bennett">
+            </label>
+            <label class="field">Email address
+              <input type="email" name="email" value="maya.bennett@example.com">
+            </label>
+            <label class="field">Username
+              <input type="text" name="username" value="mayabennett">
+            </label>
+            <label class="field">Location
+              <input type="text" name="location" value="Portland, Oregon">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="notifications-heading">
+          <h2 id="notifications-heading">Email preferences</h2>
+          <p class="hint">Choose which updates land in your inbox.</p>
+          <div class="setting">
+            <div><strong>Photo activity</strong><small>Comments and favorites on your photos</small></div>
+            <label class="switch"><input type="checkbox" checked aria-label="Photo activity"><span class="slider"></span></label>
+          </div>
+          <div class="setting">
+            <div><strong>Weekly digest</strong><small>A recap of your albums and activity</small></div>
+            <label class="switch"><input type="checkbox" checked aria-label="Weekly digest"><span class="slider"></span></label>
+          </div>
+          <div class="setting">
+            <div><strong>Product updates</strong><small>New features and occasional studio news</small></div>
+            <label class="switch"><input type="checkbox" aria-label="Product updates"><span class="slider"></span></label>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="plan-heading">
+          <h2 id="plan-heading">Your plan</h2>
+          <p class="hint">A little more room for the moments that matter.</p>
+          <div class="plan">
+            <div>
+              <div class="plan-name">Stillframe Plus</div>
+              <div class="price">$12 <small>/ month</small></div>
+              <p>Next billing date: January 18, 2027</p>
+            </div>
+            <button class="button" type="button">Manage plan</button>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="delete" type="button">Delete account</button>
+          <button class="button" type="submit">Save changes</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

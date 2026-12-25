@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve a Table | The Juniper Room</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #26352d;
+      --muted: #647168;
+      --cream: #f7f4ec;
+      --green: #315b45;
+      --line: #deded3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.6 Georgia, "Times New Roman", serif;
+    }
+    header {
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      background: #e8ede4;
+    }
+    header p { max-width: 540px; margin: 0 auto; color: var(--muted); }
+    h1 { margin: 0 0 .4rem; font-size: clamp(2.2rem, 6vw, 3.5rem); }
+    h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+    main { width: min(920px, 100% - 2rem); margin: 2rem auto 3rem; }
+    .booking, .details, .review {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fffefa;
+    }
+    .booking { max-width: 620px; margin: 0 auto 2rem; }
+    .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    label { display: block; margin-bottom: .35rem; font-weight: bold; }
+    input, select {
+      width: 100%;
+      min-height: 46px;
+      padding: .65rem;
+      border: 1px solid #b8c2b8;
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+    button {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: .85rem 1rem;
+      border: 0;
+      border-radius: 6px;
+      background: var(--green);
+      color: white;
+      font: bold 1rem Arial, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #244735; }
+    .lower { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .45rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-weight: normal; }
+    .reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .review p { margin: 0 0 .7rem; }
+    .review cite { color: var(--muted); font-style: normal; }
+    @media (max-width: 620px) {
+      .fields, .lower, .reviews { grid-template-columns: 1fr; }
+      header { padding: 2.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Juniper Room</h1>
+    <p>Welcome in. Join us for seasonal cooking, a relaxed evening, and a table saved just for you.</p>
+  </header>
+
+  <main>
+    <section class="booking" aria-labelledby="booking-title">
+      <h2 id="booking-title">Book a table</h2>
+      <form action="#" method="get">
+        <div class="fields">
+          <div>
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div>
+            <label for="time">Time</label>
+            <select id="time" name="time" required>
+              <option value="">Choose a time</option>
+              <option>5:30 PM</option>
+              <option>6:00 PM</option>
+              <option>6:30 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+            </select>
+          </div>
+          <div>
+            <label for="guests">Guests</label>
+            <select id="guests" name="guests" required>
+              <option value="">Party size</option>
+              <option>1 person</option>
+              <option>2 people</option>
+              <option>3 people</option>
+              <option>4 people</option>
+              <option>5 people</option>
+              <option>6 people</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Find a table</button>
+      </form>
+    </section>
+
+    <div class="lower">
+      <section class="details" aria-labelledby="hours-title">
+        <h2 id="hours-title">Opening hours</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">Monday–Thursday</th><td>5–9 PM</td></tr>
+            <tr><th scope="row">Friday–Saturday</th><td>5–10 PM</td></tr>
+            <tr><th scope="row">Sunday</th><td>Brunch, 10 AM–2 PM</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="reviews-title">
+        <h2 id="reviews-title">A few kind words</h2>
+        <div class="reviews">
+          <blockquote class="review">
+            <p>“Thoughtful food, warm service, and the best roast carrots I’ve had in ages.”</p>
+            <cite>— Maya R., neighborhood guest</cite>
+          </blockquote>
+          <blockquote class="review">
+            <p>“A lovely little place for a date night. The staff made us feel right at home.”</p>
+            <cite>— Daniel K., recent visitor</cite>
+          </blockquote>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
