@@ -311,3 +311,18 @@ What others do, read on 2026-12-26 in their own docs: [Impeccable](https://githu
 4. At least 98% of all layouts offered, for every part of every page, are whole at all five widths.
 
 Once, with the code of the commit that adds this text. The result goes here, whatever it is. It says nothing about taste: whether a page is nicer afterwards only people can say.
+
+**The result, run once on 2026-12-26: all four hold.**
+
+| | goal | result |
+|---|---|---|
+| Planted faults found | 85% | **93 of 96, 97%** |
+| Gone on the finished page | 95% | **93 of 93** |
+| Finished pages that broke | at most 3% | **0 of 93** |
+| Layouts whole at all five widths | 98% | **435 of 435** |
+
+What this doesn't show: I planted the faults myself and knew what matte looks for, so a fault nobody thought of isn't in here. The pages are small and were made by an AI. And nobody has judged yet if the pages look better.
+
+The three misses were one bug: in a narrow column a good fix was dropped, because the rule for "too narrow to read" was the strict one made for layouts. Changed after the test. A second run on the same pages found all 96, broke none, and all 425 layouts held, but by then I knew the pages, so the table keeps the first run.
+
+Also changed afterwards, from looking at it: a click on one card now means its whole row, small cards count as cards and not as a line of links, and the previews zoom in on the part and wear the fixes.

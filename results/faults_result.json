@@ -1,0 +1,83 @@
+[
+ {
+  "planted": 28,
+  "found": 28,
+  "gone": 28,
+  "broke": 0,
+  "missed": [],
+  "stayed": [],
+  "breaks": [],
+  "clean": [
+   [
+    "account",
+    "phone 1",
+    "pale 1",
+    "sizes 17"
+   ],
+   [
+    "event",
+    "sizes 16"
+   ],
+   [
+    "recipe"
+   ]
+  ],
+  "layouts": 198,
+  "bad": []
+ },
+ {
+  "planted": 33,
+  "found": 30,
+  "gone": 30,
+  "broke": 0,
+  "missed": [
+   "garden small",
+   "garden crowded",
+   "garden squeezed"
+  ],
+  "stayed": [],
+  "breaks": [],
+  "clean": [
+   [
+    "course"
+   ],
+   [
+    "garden",
+    "wide 1",
+    "sizes 15"
+   ],
+   [
+    "order"
+   ]
+  ],
+  "layouts": 110,
+  "bad": []
+ },
+ {
+  "planted": 35,
+  "found": 35,
+  "gone": 35,
+  "broke": 0,
+  "missed": [],
+  "stayed": [],
+  "breaks": [],
+  "clean": [
+   [
+    "museum",
+    "wide 1",
+    "sizes 18",
+    "small 1"
+   ],
+   [
+    "repair",
+    "pale 5"
+   ],
+   [
+    "trip",
+    "pale 1"
+   ]
+  ],
+  "layouts": 127,
+  "bad": []
+ }
+]

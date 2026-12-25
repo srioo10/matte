@@ -1,15 +1,24 @@
 # matte
 
-You tell your AI "I want a matte finish on this page". It guesses, it isn't what you pictured, and you go around again.
+Make your page look good without knowing any design words.
 
-matte puts six things you could mean on your own running page: three your AI made for it, three from matte's own list. You pick one, nudge it with a few sliders, and your AI gets the exact values. When the code is written, matte measures the page and says what doesn't match your pick.
+Your AI opens your own running page with a small bar under it. Four things to press:
+
+- **Fix.** matte measures the page and puts right what's wrong with it, in plain words: "Hard to read", "Too crowded", "Two buttons compete", "Too wide for a phone". It's already done when you look. Tap one to take it back.
+- **Look.** You said "a matte finish", or "like a cosy cabin". You see six things that could mean, on your page. Tap one, press **Closer** and walk towards what you pictured.
+- **Layout.** Click a part of the page and see up to six other ways to arrange it. The ones that would break your page never show up.
+- **Comment.** Click anything and say what should change. Your AI gets your words with the exact element.
+
+Then you press **Use this**. Your AI gets the finished CSS, puts it in your project, and matte measures the page to make sure it's what you picked.
 
 ```
-you      make this feel like a cosy cabin
-agent    opens your page with 6 looks on it
-you      click the second one, colours of the third, corners a bit rounder
+you      my page looks off, I don't know why
+agent    opens it with 14 things already fixed
+you      take one back, tap a look, put the cards in a list, press Use this
 agent    puts that CSS in your project, then checks the page against it
 ```
+
+Fix, Layout and Closer don't ask an AI anything. They work on the page itself, so they take about a second and cost nothing.
 
 It works with any agent that speaks MCP. You need Node 20 or newer, nothing else.
 
@@ -37,21 +46,15 @@ Cursor has no command for it. Put this in `~/.cursor/mcp.json`, with your own pa
 
 I've run the ones for Claude Code, Antigravity and opencode. The others come from their docs.
 
-In Claude Code that's all, you don't need the clone. Start a new session, say **"on matte"**, and your page opens with looks on it. In every agent you can also talk like you always do: "make the pricing page less corporate".
+In Claude Code that's all, you don't need the clone. Start a new session, say **"on matte"**, and your page opens with looks on it. In every agent you can also talk like you always do: "make the pricing page less corporate", "why does this look off", "another layout for the cards".
 
-## What you can do on the page
+## More you can do on the page
 
-- See the looks side by side, live, and switch between them.
-- Press **Closer** and get six new ones around the one you picked. Tap the nearest, press it again, and you walk towards what you pictured. If you only like its colours, or its shape, type or space, say so and the rest stays as you had it. It takes a fifth of a second and asks no AI.
-- **My colours**: set the page, cards, text or buttons to the exact colour you want. It stays that way in every round of Closer until you let go of it.
-- **Start from a photo**: drop one on the page and get six looks out of it, then go Closer from there. The photo never leaves the page.
-- **Movement and texture**: choose how buttons and cards answer to a hand (calm, springy or lively) and how much grain the page has. People who asked their system for less movement get none.
-- Put the colours of one look on the shape of another.
-- Make the page light or dark, whichever way the look came.
-- Set strength, corners, space, heading size, weight, typeface, colour and hue.
-- Change only one part of the page: click the part.
-- Hold a button to see it as it was.
-- Type what is still off, like "the button should be orange". Your AI puts your pick in and adds just that.
+- **Hold a button** to see the page as it was. The arrow keys flip through looks and layouts.
+- **Say what you like about a card**: only its colours, its shape, its type or its space. The rest stays as you had it.
+- **Start from a photo**: drop one on the page and get six looks out of it. The photo never leaves the page.
+- **Fine-tune** has the rest: exact colours for page, cards, text and buttons, light or dark, corners, space, headings, typeface, movement, texture, the colours of one look on the shape of another, or a look for only one part of the page.
+- Type what's still missing, like "the button should be orange". Your AI puts your pick in and adds just that.
 - Say "none of these" and write what you pictured. Your AI comes back with closer ones.
 
 ## Draw on it instead
@@ -80,12 +83,24 @@ If "matte" means warm paper to you, warm paper comes first next time, as strong 
 
 - Your files stay as they are until your AI writes the code. matte shows the page through a small local server that adds the picker.
 - It only opens pages on this computer, and other websites can't reach the picker.
+- A layout only starts at the width where it works. On smaller screens the page keeps its own.
 - Its sliders never make text harder to read than 4.5:1, or than it was.
 - The CSS it hands over is written to win against the rules your page already has, so what you saw is what you get.
 
 ## How well it works
 
-I wrote the test and its goals down before I ran it, then ran it once. A second AI played the person: it had a picture in its head, asked for it in vague words, and we measured how close the page got.
+**Fix and Layout.** I planted 96 faults into nine pages matte had never seen, one at a time. The goals were written down first, and it ran once:
+
+| | goal | result |
+|---|---|---|
+| Finds the fault | 85% | **97%** |
+| It's gone on the finished page | 95% | **100%** |
+| Something else broke | at most 3% | **0%** |
+| Layouts that hold from 390 to 1440 pixels | 98% | **100%, all 435** |
+
+I planted them myself, so faults nobody thought of aren't in there.
+
+**Look.** I wrote this test and its goals down before I ran it too, then ran it once. A second AI played the person: it had a picture in its head, asked for it in vague words, and we measured how close the page got.
 
 | | goal | result |
 |---|---|---|
@@ -103,8 +118,9 @@ I wrote the test and its goals down before I ran it, then ran it once. A second 
 The details are in [DESIGN.md](DESIGN.md).
 
 ```
-node --test tests/test.mjs  the tests, about 10 seconds
+node --test tests/test.mjs  the tests, about 30 seconds
 node --test tests/pencil.test.mjs  drawing, with a simulated pencil
 node tests/keeps.mjs 60     does it remember, and does the check catch wrong values
+node tests/faults.mjs page.html  plants faults into a page and sees if Fix finds them
 node tests/steer.mjs out.json 6  a made-up person taps their way to a picture
 ```

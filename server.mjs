@@ -127,7 +127,7 @@ const TOOLS = {
 };
 
 // ---------- MCP over stdin and stdout, the 2026-07-28 way and the older one with a handshake ----------
-const NEW = '2026-07-28', OLD = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], INFO = { name: 'matte', version: '0.1.0' };
+const NEW = '2026-07-28', OLD = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], INFO = { name: 'matte', version: '0.2.0' };
 export const about = name => ({ name, description: TOOLS[name][0], inputSchema: { type: 'object', properties: TOOLS[name][1], required: TOOLS[name][2] } });
 export async function answer(m) {
   const p = m.params || {}, asked = p._meta?.['io.modelcontextprotocol/protocolVersion'], modern = asked != null, done = r => ({ jsonrpc: '2.0', id: m.id, result: modern ? { resultType: 'complete', ...r } : r }), fail = (code, message, data) => ({ jsonrpc: '2.0', id: m.id, error: { code, message, ...(data ? { data } : {}) } });

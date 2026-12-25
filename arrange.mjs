@@ -6,13 +6,14 @@ const words = e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()
 /** Can this be arranged differently? Two things or more, each with room of its own. */
 export const fits = e => { if (!e || e === document.body || e === document.documentElement || e.closest(WHOLE) || words(e)) return false; const b = box(e), k = kids(e); return k.length > 1 && k.length < 40 && b.width >= 200 && b.height >= 28 && b.height < innerHeight * 3 && k.every(x => !/^inline$/.test(getComputedStyle(x).display)); };
 /** The smallest part around `e` that can be. */
-export const part = e => { for (let x = e; x && x !== document.body; x = x.parentElement) if (fits(x)) return x; return null; };
+/** The part they mean when they click here. One card of a row means the row: a layout for a single card would make it the odd one out. */
+export const part = e => { for (let x = e; x && x !== document.body; x = x.parentElement) if (fits(x)) { const p = x.parentElement; return p && fits(p) && kind(p) === 'set' ? p : x; } return null; };
 
 const like = (a, b) => a.localName === b.localName && (a.classList.length ? [...a.classList].some(c => b.classList.contains(c)) : !b.classList.length) && Math.abs(a.children.length - b.children.length) < 3;
 const rich = e => kids(e).length > 2 && kids(e).every((x, _, all) => like(all[0], x)) || MEDIA.test(e.localName) || !!e.querySelector('table,img,video,canvas,pre') && box(e).height > 120;
 /** What kind of thing it is: a line of small things, a set of the same thing, two halves, or a stack of different things. */
 export function kind(e) {
-  const k = kids(e), b = k.map(box), low = b.every(x => x.height < 90); if (low && (k.every(x => box(x).width < 300) && b.every(x => x.top < b[0].bottom) || box(e).height < 110 && b[1].top < b[0].bottom)) return 'line';
+  const k = kids(e), b = k.map(box), cards = k.length > 2 && k.every(x => like(k[0], x) && kids(x).length > 1 && x.querySelector('h1,h2,h3,h4,h5,h6,p')); if (cards) return 'set'; const low = b.every(x => x.height < 90); if (low && (k.every(x => box(x).width < 300) && b.every(x => x.top < b[0].bottom) || box(e).height < 110 && b[1].top < b[0].bottom)) return 'line';
   if (k.length > 2 && k.filter(x => like(k[0], x)).length === k.length) return 'set'; return k.length === 2 && !/^H[1-6]$/.test(k[0].tagName) ? 'halves' : 'stack';
 }
 
@@ -64,7 +65,7 @@ export function ideas(e) {
   if (n > head + 3 || end > 0) add('Headline as a margin', 'It stands on the left, all the rest runs beside it', { ...GRID(cols(1, 2.4)), 'grid-template-rows': n - head > 2 ? `repeat(${n - 2}, auto) 1fr` : 'none', 'column-gap': `${Math.round(Math.max(gapNow[1], 48))}px`, 'align-items': 'start' }, { each: { ...cell, 'grid-column': '2' }, nth: small({ ...Object.fromEntries(k.slice(0, head).map(x => [nth(x), across])), [nth(k[head])]: { 'grid-column': '1', 'grid-row': `${head + 1} / span ${n - head - 1}` } }) });
   if (n > 1 && !big[n - 1] && box(k[n - 1]).height < 120 && k[n - 1].matches('a,button,form,:has(a,button,input)')) add('Button at the side', 'The text on the left, what to press on the right', { ...GRID(cols(1, 'auto')), 'column-gap': `${Math.round(Math.max(gapNow[1], 40))}px`, 'align-items': 'start' }, { each: { ...cell, 'grid-column': '1' }, nth: { [last]: { 'grid-column': '2', 'grid-row': `1 / span ${n - 1}`, 'align-self': 'center', 'margin-top': '0', 'margin-bottom': '0' } } });
   add('To the left', 'Everything starts at the same edge', { ...stack('flex-start'), 'text-align': 'left' }, { each: { 'margin-left': '0', 'margin-right': '0' }, nth: Object.fromEntries(lines.map(i => [i, { 'justify-content': 'flex-start' }])), any: true });
-  add('Pushed to the right', 'A third of the width stays empty', { ...stack('stretch'), 'text-align': 'left' }, { each: { 'margin-left': '33%', 'margin-right': '0' }, nth: Object.fromEntries(k.flatMap((x, i) => big[i] ? [[nth(x), { 'margin-left': '0' }]] : [])) });
+  if (box(e).width >= 700) add('Pushed to the right', 'A third of the width stays empty', { ...stack('stretch'), 'text-align': 'left' }, { each: { 'margin-left': '33%', 'margin-right': '0' }, nth: Object.fromEntries(k.flatMap((x, i) => big[i] ? [[nth(x), { 'margin-left': '0' }]] : [])) });
   turned(); if (rest > 1 && rest - press.length > 1) add('Headline across, two columns below', 'The rest stands next to each other', { ...GRID(cols(1.2, 1)), 'column-gap': `${Math.round(Math.max(gapNow[1], 48))}px`, 'align-items': 'start' }, { each: cell, nth: small({ ...spread(across), [nth(k[head])]: across }) });
   if (end > 0) add('The big part first', 'Text comes below it', { ...(/flex|grid/.test(s.display) ? {} : { 'row-gap': '24px' }), display: 'grid', 'grid-template-columns': cols(1) }, { each: { ...cell }, nth: small({ [nth(k[end])]: { order: '-1' } }), any: true });
   return out;
@@ -84,12 +85,12 @@ const cross = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 
 /** What an arrangement breaks, in a word, or '' if nothing. */
 function broken(was, is, o) {
   if (is.wide > was.wide + 1) return 'the page scrolls sideways'; if (is.height > Math.max(was.height * 2.6, was.height + innerHeight * 1.1)) return 'far too long'; if (is.kids.length !== was.kids.length) return 'something is gone'; if (is.kids.some((x, i) => x.full < .38 && x.full < was.kids[i].full * .7)) return 'a big empty box'; if (o.scrolls && !is.slides) return 'nothing to swipe';
-  for (const [i, l] of is.leaf.entries()) { const w = was.leaf[i]; if (!w) return 'something is gone'; if (l.b.width < 2 && w.b.width >= 2) return 'something is gone'; if (l.out && !w.out && !o.scrolls) return 'sticks out'; if (l.cut && !w.cut) return 'cut off'; if (l.press && l.lines > Math.max(1, w.lines)) return 'a button breaks'; if (l.text && l.lines > 3 && l.lines > w.lines && l.b.width / (l.size * .5) < 24) return 'too narrow to read'; if (l.text && l.size > 27 && l.lines > 5 && l.lines > w.lines) return 'the headline falls apart'; if (l.b.height > w.b.height * 2.2 && MEDIA.test(l.x.localName)) return 'a picture blows up'; }
+  for (const [i, l] of is.leaf.entries()) { const w = was.leaf[i]; if (!w) return 'something is gone'; if (l.b.width < 2 && w.b.width >= 2) return 'something is gone'; if (l.out && !w.out && !o.scrolls) return 'sticks out'; if (l.cut && !w.cut) return 'cut off'; if (l.press && l.lines > Math.max(1, w.lines)) return 'a button breaks'; if (l.text && l.lines > 3 && l.lines > w.lines && l.b.width / (l.size * .5) < (o.least || 24)) return 'too narrow to read'; if (l.text && l.size > 27 && l.lines > 5 && l.lines > w.lines) return 'the headline falls apart'; if (l.b.height > w.b.height * 2.2 && MEDIA.test(l.x.localName)) return 'a picture blows up'; }
   if (!o.scrolls) for (let i = 0; i < is.leaf.length; i++) for (let j = i + 1; j < is.leaf.length; j++) { const a = is.leaf[i], b = is.leaf[j]; if (cross(a.b, b.b) && !cross(was.leaf[i].b, was.leaf[j].b) && !a.x.contains(b.x) && !b.x.contains(a.x)) return 'things overlap'; }
   return '';
 }
 /** What a change would break in `e`, or ''. The change is taken back either way. */
-export const breaks = (e, change, undo) => { const was = shot(e); change(); const bad = broken(was, shot(e), {}); undo(); return bad; };
+export const breaks = (e, change, undo) => { const was = shot(e); change(); const bad = broken(was, shot(e), { least: 13 }); undo(); return bad; };
 /** The look of an arrangement in numbers: where each thing starts and how wide it is, next to the part itself. */
 const print = s => s.leaf.slice(0, 60).flatMap(l => [l.b.left - s.top.left, l.b.top - s.top.top, l.b.width]), near = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 9);
 /** Tries every idea on the page as wide as it is now: what breaks, and what it looks like. */
