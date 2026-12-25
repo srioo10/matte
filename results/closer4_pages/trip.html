@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekend Trip: Coastal Maine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background: #f8fafc;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    h1 { font-size: 1.85rem; margin-bottom: 0.5rem; color: #0f172a; }
+    h2 { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; color: #0f172a; }
+    h3 { font-size: 1rem; margin: 1rem 0 0.4rem; color: #334155; }
+    .intro { color: #475569; margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tag {
+      font-size: 0.8rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .schedule { list-style: none; border-left: 2px solid #e2e8f0; padding-left: 1rem; }
+    .schedule li { margin-bottom: 0.45rem; }
+    .time { font-weight: 600; color: #0f172a; display: inline-block; width: 5.5rem; }
+    .pack-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.75rem;
+    }
+    .pack-box h2 { margin-top: 0; }
+    .pack-list { padding-left: 1.25rem; columns: 2; }
+    .pack-list li { margin-bottom: 0.3rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid #e2e8f0; }
+    th:last-child, td:last-child { text-align: right; }
+    .total-row td { font-weight: 700; border-top: 2px solid #94a3b8; border-bottom: none; }
+    .actions { margin-top: 2rem; }
+    .share-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .share-btn:hover { background: #0369a1; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Portland &amp; Cape Elizabeth Weekend</h1>
+    <p class="intro">
+      A relaxed three-day coastal getaway focused on harbor walks, lighthouse trails,
+      fresh seafood, and slow mornings in downtown Portland, Maine.
+    </p>
+
+    <div class="tags">
+      <span class="tag">2 Nights</span>
+      <span class="tag">Oct 16–18</span>
+      <span class="tag">Coastal</span>
+      <span class="tag">Food &amp; Walking</span>
+      <span class="tag">2 Travelers</span>
+    </div>
+
+    <section>
+      <h2>Itinerary</h2>
+
+      <h3>Friday — Arrival &amp; Old Port</h3>
+      <ul class="schedule">
+        <li><span class="time">4:00 PM</span> Check in at Press Hotel, Exchange Street</li>
+        <li><span class="time">5:30 PM</span> Sunset stroll along Commercial Street Pier</li>
+        <li><span class="time">7:15 PM</span> Dinner at Eventide Oyster Co., Middle Street</li>
+      </ul>
+
+      <h3>Saturday — Lighthouses &amp; Island Ferry</h3>
+      <ul class="schedule">
+        <li><span class="time">8:30 AM</span> Coffee and pastries at Tandem Bakery, Congress Street</li>
+        <li><span class="time">10:00 AM</span> Cliff Walk and Portland Head Light, Fort Williams Park</li>
+        <li><span class="time">1:00 PM</span> Lobster rolls at Bite Into Maine, Cape Elizabeth</li>
+        <li><span class="time">3:30 PM</span> Casco Bay ferry ride to Peaks Island</li>
+        <li><span class="time">7:30 PM</span> Wood-fired dinner at Fore Street Restaurant</li>
+      </ul>
+
+      <h3>Sunday — Market &amp; Departure</h3>
+      <ul class="schedule">
+        <li><span class="time">9:00 AM</span> Breakfast at Bayside American Cafe</li>
+        <li><span class="time">10:30 AM</span> Browse Maine Crafts shops on Danforth Street</li>
+        <li><span class="time">12:30 PM</span> Drive home via Route 1 coastal scenic stop</li>
+      </ul>
+    </section>
+
+    <section class="pack-box">
+      <h2>Things to Pack</h2>
+      <ul class="pack-list">
+        <li>Windproof jacket</li>
+        <li>Comfortable walking shoes</li>
+        <li>Light wool sweater</li>
+        <li>Sunglasses</li>
+        <li>Reusable water bottle</li>
+        <li>Phone charger</li>
+        <li>Small daypack</li>
+        <li>Umbrella</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Estimated Costs</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Details</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lodging</td>
+            <td>2 nights, downtown boutique hotel</td>
+            <td>$420</td>
+          </tr>
+          <tr>
+            <td>Food &amp; Coffee</td>
+            <td>2 dinners, 2 lunches, breakfasts</td>
+            <td>$245</td>
+          </tr>
+          <tr>
+            <td>Transport</td>
+            <td>Fuel, parking, Peaks Island ferry</td>
+            <td>$75</td>
+          </tr>
+          <tr>
+            <td>Activities</td>
+            <td>Museum entry &amp; park fees</td>
+            <td>$30</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="2">Total Estimated Cost</td>
+            <td>$770</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="share-btn">Share Trip Plan</button>
+    </div>
+  </main>
+</body>
+</html>

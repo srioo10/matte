@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprocket &amp; Spoke — Bicycle Repair Shop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: #111827; color: #fff; padding: 16px 0; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 1.25rem; font-weight: 700; color: #fff; text-decoration: none; }
+    nav { display: flex; gap: 18px; }
+    nav a { color: #d1d5db; text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: #fff; }
+    .hero { background: #fff; padding: 48px 0; border-bottom: 1px solid #e5e7eb; }
+    .hero h1 { margin: 0 0 12px; font-size: 2rem; color: #111827; }
+    .hero p { margin: 0 0 20px; max-width: 600px; color: #4b5563; }
+    .btn {
+      display: inline-block;
+      background: #d97706;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover { background: #b45309; }
+    section { padding: 36px 0; }
+    h2 { margin: 0 0 16px; font-size: 1.5rem; color: #111827; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e7eb; }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f3f4f6; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .box { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px; }
+    .step-num { font-weight: 700; color: #d97706; margin-bottom: 6px; }
+    .quote { margin: 0 0 10px; font-style: italic; color: #374151; }
+    .author { font-weight: 600; font-size: 0.9rem; color: #6b7280; }
+    form { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px; max-width: 520px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font: inherit;
+    }
+    footer { border-top: 1px solid #e5e7eb; padding: 20px 0; color: #6b7280; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">Sprocket &amp; Spoke</a>
+      <nav>
+        <a href="#prices">Prices</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#book">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container">
+        <h1>Honest Bicycle Repair, Ready When You Ride</h1>
+        <p>From quick flat fixes to full seasonal overhauls, our neighborhood mechanics keep commuters, road cyclists, and weekend riders rolling smoothly.</p>
+        <a href="#book" class="btn">Book a Repair</a>
+      </div>
+    </div>
+
+    <section id="prices">
+      <div class="container">
+        <h2>Repair Price List</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Includes</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Flat Tire Fix</td>
+              <td>New inner tube and tire inspection</td>
+              <td>$22</td>
+            </tr>
+            <tr>
+              <td>Brake Adjustment</td>
+              <td>Pad alignment, cable tension, and lever check</td>
+              <td>$30</td>
+            </tr>
+            <tr>
+              <td>Gear Tune-Up</td>
+              <td>Derailleur indexing and hanger check</td>
+              <td>$35</td>
+            </tr>
+            <tr>
+              <td>Wheel Truing</td>
+              <td>Spoke tensioning for straight, even spin</td>
+              <td>$38</td>
+            </tr>
+            <tr>
+              <td>Drivetrain Clean &amp; Lube</td>
+              <td>Degrease chain, cassette, and chainrings</td>
+              <td>$45</td>
+            </tr>
+            <tr>
+              <td>Full Annual Service</td>
+              <td>Complete safety check, brakes, gears, and hubs</td>
+              <td>$110</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <h2>How It Works</h2>
+        <div class="grid">
+          <div class="box">
+            <div class="step-num">Step 1</div>
+            <h3>Send a Request</h3>
+            <p>Tell us your name and what your bike needs using the form below, or stop by the shop.</p>
+          </div>
+          <div class="box">
+            <div class="step-num">Step 2</div>
+            <h3>Drop Off &amp; Quote</h3>
+            <p>We inspect your bike on the stand and confirm the exact price before turning a wrench.</p>
+          </div>
+          <div class="box">
+            <div class="step-num">Step 3</div>
+            <h3>Pick Up &amp; Ride</h3>
+            <p>Most standard repairs are finished within 24 hours so you can get back on the road.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <h2>What Riders Say</h2>
+        <div class="grid">
+          <div class="box">
+            <p class="quote">"They fixed my rear derailleur and trued my wheel the same afternoon. My morning commute feels effortless again."</p>
+            <div class="author">— Hannah Morales, Daily Commuter</div>
+          </div>
+          <div class="box">
+            <p class="quote">"Clear pricing with zero surprises. They explained what actually needed replacing and what still had plenty of life left."</p>
+            <div class="author">— David Chen, Gravel Rider</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="container">
+        <h2>Book a Repair</h2>
+        <form action="#book" method="post">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us about your bike and what needs attention" required></textarea>
+          </div>
+          <button type="submit" class="btn">Request Appointment</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Sprocket &amp; Spoke Bike Repair &middot; 418 Maple Street &middot; Open Tue–Sun, 9am–6pm
+    </div>
+  </footer>
+</body>
+</html>

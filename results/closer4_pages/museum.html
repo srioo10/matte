@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiet Forms — Exhibition at the Mercer Hall Museum</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+      color: #1f1f1d;
+      background: #f7f5f0;
+      padding: 0 20px 60px;
+    }
+    .container { max-width: 840px; margin: 0 auto; }
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid #d8d2c7;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.9rem; }
+    .nav { display: flex; gap: 20px; }
+    .nav a { color: #4a4843; text-decoration: none; font-size: 0.95rem; }
+    .nav a:hover { color: #1f1f1d; text-decoration: underline; }
+    .hero { padding: 48px 0 32px; border-bottom: 1px solid #d8d2c7; }
+    .dates {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b5e4c;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 20px; font-weight: 400; }
+    .btn {
+      display: inline-block;
+      background: #2c4a3e;
+      color: #ffffff;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      border-radius: 4px;
+    }
+    .btn:hover { background: #21382f; }
+    section { padding: 36px 0; }
+    h2 { font-size: 1.4rem; font-weight: 400; margin-bottom: 16px; }
+    .intro { max-width: 64ch; font-size: 1.08rem; color: #363532; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .card { background: #ffffff; border: 1px solid #e2ddd3; padding: 20px; border-radius: 4px; }
+    .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-family: system-ui, -apple-system, sans-serif; font-size: 0.9rem; color: #6b5e4c; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2ddd3; }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #e2ddd3; }
+    th {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #efece4;
+    }
+    .quote-box { background: #efece4; border-left: 4px solid #2c4a3e; padding: 24px 28px; }
+    .quote-box p { font-style: italic; font-size: 1.08rem; margin-bottom: 10px; }
+    .quote-box cite { font-style: normal; font-family: system-ui, -apple-system, sans-serif; font-size: 0.9rem; color: #4a4843; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">Mercer Hall Museum</div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#objects">Objects</a>
+        <a href="#visit">Hours &amp; Prices</a>
+        <a href="#curator">Curator</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="dates">October 12, 2026 – February 14, 2027</p>
+        <h1>Quiet Forms: Stoneware and Blown Glass from the Interwar Years</h1>
+        <a href="#visit" class="btn">Buy Tickets</a>
+      </section>
+
+      <section id="about">
+        <h2>About the Exhibition</h2>
+        <p class="intro">
+          Between 1919 and 1938, studio potters and glassmakers across Northern Europe turned away from heavy ornament in favor of restrained silhouettes and natural glazes. This intimate exhibition brings together thirty-two domestic vessels from private collections, tracing how everyday tableware became a quiet study in proportion, weight, and light.
+        </p>
+      </section>
+
+      <section id="objects">
+        <h2>Selected Objects</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Ash-Glazed Tea Jar</h3>
+            <p>1924</p>
+          </article>
+          <article class="card">
+            <h3>Smoked Carafe with Stopper</h3>
+            <p>1929</p>
+          </article>
+          <article class="card">
+            <h3>Fluted Stoneware Bowl</h3>
+            <p>1933</p>
+          </article>
+          <article class="card">
+            <h3>Cobalt Footed Pitcher</h3>
+            <p>1937</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="visit">
+        <h2>Opening Hours &amp; Admission</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Opening Hours</th>
+              <th>Ticket Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tuesday – Friday</td>
+              <td>10:00 – 17:30</td>
+              <td>$14 Adults / $9 Students &amp; Seniors</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>10:00 – 19:00</td>
+              <td>$16 Adults / $10 Students &amp; Seniors</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>11:00 – 16:30</td>
+              <td>$14 Adults / Free for under 18</td>
+            </tr>
+            <tr>
+              <td>Monday</td>
+              <td>Closed</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="curator">
+        <blockquote class="quote-box">
+          <p>“These pieces were never meant to sit behind velvet ropes. Looking closely at a slightly uneven rim or a pooling glaze reminds us that the finest craft of the period was made to be held at the kitchen table.”</p>
+          <cite>— Clara Lindqvist, Curator of Decorative Arts</cite>
+        </blockquote>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
