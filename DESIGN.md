@@ -205,3 +205,19 @@ It ran once and nothing crashed. The runs are in `results/closer2_result.json`.
 | 3. better than random cards | 0.03 | 0.043 (0.627 with random cards) | passed |
 
 By tap: 0.663, 0.628, 0.622, 0.614, 0.598, 0.591, 0.584. It no longer stands still after two taps. With every knob set exactly right it would have been 0.428, so Closer got 0.079 of the 0.235 there was to win. The knobs aren't the limit any more, finding the right setting in six taps is. The people in this test are made up, with eyes that are 10% off. These 30 requests are practice from now on.
+
+## Taking one thing from a card, 2026-12-25
+
+A tap used to mean "I like all of this", which is rarely true. Now, after a tap, you can say what you like: all of it, or only the colours, shape, type or space. The rest stays as you had it, and Closer learns from exactly that choice.
+
+The first three rounds now also deal bolder cards. A card is picked for the best thing you could take from it, even if the rest of it is wrong. After that the cards are judged whole again, because fine steps matter more by then.
+
+Measured in the browser on the 90 requests of the earlier tests, two runs each, six taps, eyes that are 10% off:
+
+| | first practice set | second test's set | exam set | all |
+|---|---|---|---|---|
+| whole cards only | 11.8% | 12.0% | 17.6% | 14.0% |
+| say what you like | 14.7% | 12.5% | 20.8% | 16.2% |
+| and bold cards first | 17.5% | 17.0% | 20.3% | 18.3% |
+
+These are practice numbers: I chose the settings while looking at these requests. The result that counts is still the second test's 12.0%, until there is a third test with new requests.

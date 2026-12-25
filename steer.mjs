@@ -25,10 +25,14 @@ function roomier(now, was) {
 /** How far apart two looks are, in about the order an eye would put them. */
 export const WEIGH = { page: 2.6, card: 1.6, ink: 1.8, main: .7, round: .8, border: .5, depth: .8, space: .6, size: .35, weight: .45, font: .35, text: 1, wash: 1.5 };
 const MOST = { round: 16, border: 3, depth: .6, space: .6, size: .4, weight: 300 };
-export function between(a, b) {
-  let d = 0; for (const c of INK) d += WEIGH[c] * Math.min(1, Math.hypot(a[c][0] - b[c][0], a[c][1] - b[c][1], a[c][2] - b[c][2]) / .35); for (const s in MOST) d += WEIGH[s] * Math.min(1, Math.abs(a[s] - b[s]) / MOST[s]);
-  return d + (a.font !== b.font ? WEIGH.font : 0) + (a.text !== b.text ? WEIGH.text : 0) + (a.wash !== b.wash ? (a.wash === 'none' || b.wash === 'none' ? 1 : .35) * WEIGH.wash : 0) + (a.hard !== b.hard && a.depth > .06 && b.depth > .06 ? .3 : 0);
+const KINDS = new Map(), kind = v => { if (!KINDS.has(v)) KINDS.set(v, KINDS.size); return KINDS.get(v); }, FOUR = INK.length, SHAPES = Object.keys(MOST);
+/** A look as plain numbers, so thousands can be compared in a blink. */
+const flat = p => { const v = new Float64Array(FOUR * 3 + SHAPES.length + 5); let i = 0; for (const c of INK) { v[i++] = p[c][0] / .35; v[i++] = p[c][1] / .35; v[i++] = p[c][2] / .35; } for (const s of SHAPES) v[i++] = p[s] / MOST[s]; v[i++] = kind(p.font); v[i++] = kind(p.text); v[i++] = p.wash === 'none' ? -1 : kind(p.wash); v[i++] = p.hard ? 1 : 0; v[i] = p.depth > .06 ? 1 : 0; return v; };
+function gap(a, b) {
+  let d = 0, i = 0; for (let c = 0; c < FOUR; c++, i += 3) { const x = a[i] - b[i], y = a[i + 1] - b[i + 1], z = a[i + 2] - b[i + 2], q = x * x + y * y + z * z; d += WEIGH[INK[c]] * (q >= 1 ? 1 : Math.sqrt(q)); } for (let s = 0; s < SHAPES.length; s++, i++) { const x = Math.abs(a[i] - b[i]); d += WEIGH[SHAPES[s]] * (x > 1 ? 1 : x); }
+  if (a[i] !== b[i]) d += WEIGH.font; if (a[i + 1] !== b[i + 1]) d += WEIGH.text; if (a[i + 2] !== b[i + 2]) d += (a[i + 2] < 0 || b[i + 2] < 0 ? 1 : .35) * WEIGH.wash; return a[i + 3] !== b[i + 3] && a[i + 4] && b[i + 4] ? d + .3 : d;
 }
+export const between = (a, b) => gap(flat(a), flat(b));
 
 // ---------- the pictures you could have in mind ----------
 /** The library that comes with matte (pictures.json), as points. */
@@ -42,30 +46,34 @@ const readable = p => Math.abs(p.ink[0] - p.page[0]) > .38 && Math.abs(p.ink[0] 
 /** The things you can like about a look on their own. Colours belong together, and so does what makes a card stand out. */
 const PARTS = { colour: [...INK, ...MORE], light: ['wash'], shape: ['round', 'border', 'depth', 'hard'], type: ['font', 'text', 'size', 'weight'], room: ['space'] };
 const lend = (to, from, part) => { const q = { ...to }; for (const f of PARTS[part]) { delete q[f]; if (from[f] !== undefined) q[f] = from[f]; } return q; };
+/** What someone can like about a card, as they'd say it. */
+export const LIKES = { all: 'All', colour: 'Colours', shape: 'Shape', type: 'Type', room: 'Space' };
+/** Everything a round offers: each card whole, and one thing of it on the look you have. `i`: which card, `p`: the look that comes out. What wouldn't change anything isn't offered. */
+export const offers = (here, cards) => cards.flatMap((c, i) => Object.keys(LIKES).map(like => ({ i, like, p: like === 'all' ? c : like === 'colour' ? lend(lend(here, c, 'colour'), c, 'light') : lend(here, c, like) })).filter(o => o.like === 'all' || between(o.p, here) > .08));
 /** Part of the way from one look to another. */
 function halfway(a, b, t) { const q = { ...b }; for (const c of [...INK, ...MORE]) if (a[c] && b[c]) q[c] = a[c].map((v, i) => v + (b[c][i] - v) * t); for (const f in SHAPE) q[f] = a[f] + (b[f] - a[f]) * t; return q; }
 /** One picture put together from the looks on the table and from looks other people had in mind: colours, shape, type and light each come from one of them. */
 function imagine(table, others, r, own) {
   const from = () => r() < own || !others.length ? any(table, r) : any(others, r), first = from(); let p = first; for (const part of ['light', 'shape', 'type', 'room']) if (r() < .5) p = lend(p, from(), part); return shake(p, r, 1);
 }
-export const HOW = { many: 1600, own: .3, sharp: 9, stay: .3, like: 2, same: .3, part: .5, pool: 220, heads: 260, turns: ['any'] };
+export const HOW = { split: 3, many: 1600, own: .3, sharp: 9, stay: .3, like: 2, same: .3, part: .5, pool: 220, heads: 260, turns: ['any'] };
 /** Starts from the looks on the table. `took`: which one was tapped, `paint`: whose colours were taken. */
 export function begin(table, took, paint = took, others = [], seed = 1, how = HOW) {
   const r = dice(seed), all = []; if (others.length && how.like) {                                      // pictures that resemble a look on the table come up more: those looks know what the words meant
-    const d = others.map(o => Math.min(...table.map(t => between(o, t)))), w = d.map(x => Math.exp(-x / how.like)), sum = w.reduce((a, b) => a + b, 0); let run = 0; const upTo = w.map(x => run += x / sum); others = Array.from({ length: 600 }, () => { const x = r(); let a = 0, b = upTo.length - 1; while (a < b) { const m = a + b >> 1; upTo[m] < x ? a = m + 1 : b = m; } return others[a]; }); } const here = { ...lend(table[took], table[paint], 'colour') };
+    const T = table.map(flat), d = others.map(o => { const f = flat(o); return Math.min(...T.map(t => gap(f, t))); }), w = d.map(x => Math.exp(-x / how.like)), sum = w.reduce((a, b) => a + b, 0); let run = 0; const upTo = w.map(x => run += x / sum); others = Array.from({ length: 600 }, () => { const x = r(); let a = 0, b = upTo.length - 1; while (a < b) { const m = a + b >> 1; upTo[m] < x ? a = m + 1 : b = m; } return others[a]; }); } const here = { ...lend(table[took], table[paint], 'colour') };
   for (let n = 0; all.length < how.many; n++) { let p = imagine(table, others, r, how.own); for (const part in PARTS) if (r() < how.same) p = lend(p, here, part); if (how.part < 1) p = halfway(here, p, how.part + (1 - how.part) * r()); if (readable(p) || n > how.many * 6) all.push(p); }
   return tapped({ all, here, r, how, round: 0 }, [here, ...table.filter((_, i) => i !== took && i !== paint)], 0);
 }
 /** What a tap says: pictures nearer to another card than to the tapped one get unlikely. What's left is drawn again, with small changes. */
 export function tapped(s, cards, i) {
-  const { r, how } = s, w = s.all.map(p => { const d = cards.map(c => between(c, p)), mine = d[i], off = .12 * (mine + 1); return 1 / d.reduce((t, x) => t + Math.exp(clamp((mine - x) / off * how.sharp / 9, -30, 30)), 0); }), sum = w.reduce((a, b) => a + b, 0), all = [], here = cards[i];
+  const { r, how } = s, C = cards.map(flat), w = s.all.map(p => { const f = flat(p), d = C.map(c => gap(c, f)), mine = d[i], off = .12 * (mine + 1); return 1 / d.reduce((t, x) => t + Math.exp(clamp((mine - x) / off * how.sharp / 9, -30, 30)), 0); }), sum = w.reduce((a, b) => a + b, 0), all = [], here = cards[i];
   let at = r() / how.many, k = 0, run = w[0] / sum; for (let n = 0; n < how.many; n++) { while (at > run && k < w.length - 1) run += w[++k] / sum; const p = s.all[k]; let q = r() < how.stay ? p : shake(p, r, .5); if (!readable(q)) q = p; all.push(q); at += 1 / how.many; }
   return { ...s, all, here, round: s.round + 1 };
 }
 /** The next looks: each one is picked so that, with the ones before it and the one you have, whatever you picture is as near as possible to one of them. */
 export function next(s, count = 6) {
-  const few = (n, step, off = 0) => Array.from({ length: n }, (_, i) => s.all[(i * step + off) % s.all.length]), heads = few(s.how.heads, 5, 3), near = heads.map(h => between(s.here, h)), out = [];
-  const turn = s.how.turns?.[(s.round - 1) % s.how.turns.length], parts = turn === 'any' ? Object.keys(PARTS) : turn && turn !== 'all' ? [turn] : [], pool = [...(turn && turn !== 'any' && turn !== 'all' ? [] : few(s.how.pool, 7)), ...parts.flatMap((part, i) => few(Math.ceil(s.how.pool / parts.length), 11, i).map(p => lend(s.here, p, part)))].filter(readable), D = pool.map(p => heads.map(h => between(p, h)));
+  const few = (n, step, off = 0) => Array.from({ length: n }, (_, i) => s.all[(i * step + off) % s.all.length]), here = flat(s.here), heads = few(s.how.heads, 5, 3).map(flat), near = heads.map(h => gap(here, h)), out = [];
+  const turn = s.how.turns?.[(s.round - 1) % s.how.turns.length], parts = turn === 'any' ? Object.keys(PARTS) : turn && turn !== 'all' ? [turn] : [], pool = [...(turn && turn !== 'any' && turn !== 'all' ? [] : few(s.how.pool, 7)), ...parts.flatMap((part, i) => few(Math.ceil(s.how.pool / parts.length), 11, i).map(p => lend(s.here, p, part)))].filter(readable), D = pool.map(p => { const ways = (s.round <= s.how.split ? offers(s.here, [p]).map(o => o.p) : [p]).map(flat); return heads.map(h => { let d = Infinity; for (const f of ways) { const g = gap(f, h); if (g < d) d = g; } return d; }); });
   for (let n = 0; n < count; n++) { let best = -1, top = -1; D.forEach((row, i) => { if (!row) return; let g = 0; for (let j = 0; j < row.length; j++) if (row[j] < near[j]) g += near[j] - row[j]; if (g > top) { top = g; best = i; } }); if (best < 0) break; out.push(pool[best]); D[best].forEach((v, j) => { if (v < near[j]) near[j] = v; }); D[best] = null; }
   return out;
 }

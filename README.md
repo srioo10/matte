@@ -42,7 +42,7 @@ Then talk like you always do: "make the pricing page less corporate".
 ## What you can do on the page
 
 - See the looks side by side, live, and switch between them.
-- Press **Closer** and get six new ones around the one you picked. Tap the nearest, press it again, and you walk towards what you pictured. It takes a fifth of a second and asks no AI.
+- Press **Closer** and get six new ones around the one you picked. Tap the nearest, press it again, and you walk towards what you pictured. If you only like its colours, or its shape, type or space, say so and the rest stays as you had it. It takes a fifth of a second and asks no AI.
 - **Start from a photo**: drop one on the page and get six looks out of it, then go Closer from there. The photo never leaves the page.
 - **Movement and texture**: choose how buttons and cards answer to a hand (calm, springy or lively) and how much grain the page has. People who asked their system for less movement get none.
 - Put the colours of one look on the shape of another.
