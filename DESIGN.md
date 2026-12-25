@@ -193,3 +193,15 @@ I also fitted how much each difference counts on 1,080 cards. On pages it hadn't
 ## The second test of Closer, written 2026-12-25 before it exists
 
 Everything is as in the first one, the three limits too: at least 10% closer after six taps, at least 20 of 30 requests closer, at least 0.03 better than random cards. New are the 30 requests, the 3 pages (a recipe, a conference, a library account) and the pictures. `node tests/closer.mjs prepare closer2`, then `run closer2`, once, with the code of the commit that adds this text. The result goes here, whatever it is.
+
+### The result, 2026-12-25: passed
+
+It ran once and nothing crashed. The runs are in `results/closer2_result.json`.
+
+| Rule | Needed | Got | |
+|---|---|---|---|
+| 1. closer after six taps | 10% | 12.0% (0.663 to 0.584) | passed |
+| 2. requests that end closer | 20 of 30 | 23 of 30 | passed |
+| 3. better than random cards | 0.03 | 0.043 (0.627 with random cards) | passed |
+
+By tap: 0.663, 0.628, 0.622, 0.614, 0.598, 0.591, 0.584. It no longer stands still after two taps. With every knob set exactly right it would have been 0.428, so Closer got 0.079 of the 0.235 there was to win. The knobs aren't the limit any more, finding the right setting in six taps is. The people in this test are made up, with eyes that are 10% off. These 30 requests are practice from now on.
