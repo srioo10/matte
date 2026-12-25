@@ -15,7 +15,7 @@ function learn(words, pick, look) {
 
 // ---------- the page, with the picker added ----------
 const sessions = new Map(), LOCAL = /^(localhost|127(\.\d+){3}|\[?::1\]?|0\.0\.0\.0|[\w-]+\.localhost)$/, TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', ico: 'image/x-icon', woff2: 'font/woff2', woff: 'font/woff' };
-const script = s => ['looks.mjs', s.code ? 'pencil.js' : 'overlay.js'].map(f => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/^export /gm, '')).join('\n');
+const plainly = f => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/^export |^import .*$/gm, ''), script = s => [plainly('looks.mjs'), ...(s.code ? [plainly('pencil.js')] : [`const CLOSER = (() => {\n${plainly('steer.mjs')}\nreturn { begin, tapped, next, against, toKnobs, library, says }; })();`, plainly('overlay.js')])].join('\n');
 function add(s, html) {
   const cfg = { token: s.token, words: s.words, looks: s.looks, picked: !!s.pick && !s.check, check: s.check }, put = `<script>window.__matte=${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script><script type="module" src="/__matte/on.js"></script>`;
   return /<\/body>(?![\s\S]*<\/body>)/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => put + '</body>') : html + put;
@@ -25,6 +25,7 @@ function own(s, req, res) {
   const url = req.url.split('?')[0].slice(9), json = (o, code = 200) => { res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
   if (url === 'on.js') { res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'no-store' }); return res.end(script(s)); }
   if (!same(req.headers['x-matte'], s.token)) return json({ error: 'no' }, 403);
+  if (url === 'pictures') return json(JSON.parse(fs.readFileSync(path.join(HERE, 'pictures.json'), 'utf8')).map(({ words, ...p }) => p));
   if (url === 'next') { if (s.reload) { s.reload = false; return json({ reload: true }); } if (s.check) return json({ reload: true, page: s.pick.page }); s.tab = { at: Date.now(), json }; const t = setTimeout(() => json({}), 25000); s.tab.json = o => { clearTimeout(t); s.tab = null; json(o); }; res.on('close', () => { clearTimeout(t); if (s.tab?.json && !res.writableEnded) s.tab = null; }); return; }
   let body = ''; req.on('data', d => { body += d; if (body.length > (s.code ? 2e7 : 4e6)) req.destroy(); }); req.on('end', () => {
     let o; try { o = JSON.parse(body); } catch { return json({ error: 'not json' }, 400); }

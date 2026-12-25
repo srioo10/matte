@@ -110,3 +110,23 @@ Average distance from the picture, and average tokens for one request:
 ### Fixed after the exam
 
 Rule 4 failed because the check mixed up elements that look alike, such as tabs and links in a list, and because one kind of selector matched nothing. After the fix, on 4 new pages neither the exam nor practice had used (80 cases), it was quiet on 79 of 80 right pages (25 before the fix) and found 80 of 80 wrong values (76 before). On the exam's own pages it now gets 60 of 60 for both, but those pages were known by then, so that doesn't count as passing.
+
+## Closer, 2026-12-25
+
+The exam said better looks matter more than better sliders. So now you tap the look nearest to your picture and get six new ones around it.
+
+How it works: matte imagines 1,600 pictures you could have in mind, put together from the looks on the table and from `pictures.json`, 272 pictures that Claude Sonnet wrote once for all kinds of requests (none of the test's). A tap makes the pictures that are nearer to another card unlikely. The next six cards are the ones that together come closest to what's left, and most of them change one thing about the look you have. `tests/steer.mjs` plays a made-up person whose eyes are 10% off.
+
+Distance to the picture, on requests that were used to build it:
+
+| | start | after 6 taps |
+|---|---|---|
+| whole looks, no library | 0.769 | 0.797 |
+| whole looks, with the library | 0.769 | 0.681 |
+| one thing at a time | 0.769 | 0.655 |
+| the same, with imagined pictures nearer to the tapped look | 0.769 | 0.640 |
+| 8 other requests that already started close | 0.609 | 0.626 |
+
+- With eyes that are never off, the last two rows end at 0.582 and 0.552. So near the goal it's the person who can't tell small differences apart, and that's what Back is for.
+- With every knob set exactly right the distance would still be about 0.50, because knobs can't make everything a picture has.
+- The settings differ by about 0.02 from run to run, so the last two rows of settings are not clearly different from each other.

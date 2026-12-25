@@ -28,6 +28,7 @@ Then talk like you always do: "make the pricing page less corporate".
 ## What you can do on the page
 
 - See the looks side by side, live, and switch between them.
+- Press **Closer** and get six new ones around the one you picked. Tap the nearest, press it again, and you walk towards what you pictured. It takes a fifth of a second and asks no AI.
 - Put the colours of one look on the shape of another.
 - Make the page light or dark, whichever way the look came.
 - Set strength, corners, space, heading size, weight, typeface, colour and hue.
@@ -79,6 +80,7 @@ I wrote the test and its goals down before I ran it, then ran it once. A second 
 
 - **On average it's a tie.** matte ended 0.83 away from the picture, four rounds of prompting 0.84. Two rounds were just as good (0.78) and cost about the same as matte. So it's a nicer way to say what you mean, but I can't say it gets you closer.
 - **The false alarms are fixed.** matte mixed up tabs and links that look alike. After the fix it stayed quiet on 79 of 80 pages it had never seen, and still caught all 80 wrong values.
+- **Closer is newer than this test.** On the same 30 requests, six taps got to 0.64. I built it on those requests, so that's practice and not a result. It needs a new test.
 - **No real person has done this test yet**, and the iPad part has only seen a simulated Pencil.
 
 The details are in [DESIGN.md](DESIGN.md).
@@ -87,4 +89,5 @@ The details are in [DESIGN.md](DESIGN.md).
 node --test tests/test.mjs  the tests, about 10 seconds
 node --test tests/pencil.test.mjs  drawing, with a simulated pencil
 node tests/keeps.mjs 60     does it remember, and does the check catch wrong values
+node tests/steer.mjs out.json 6  a made-up person taps their way to a picture
 ```

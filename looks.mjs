@@ -156,7 +156,7 @@ export function readable(text, back, least) {
 /** What a group of elements should look like. `s`: its computed style now, `role`: page, surface, button, input, heading or text, `under`: the new colour behind it, `page`: what the page is now, as mode (light or dark), bg, ink and main in OKLCH. Only what changes comes back. */
 export function turn(s, role, k, under, page) {
   const out = {}, bg = parse(s.backgroundColor), stops = (s.backgroundImage || '').includes('gradient') ? [...s.backgroundImage.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(c => c.a > .3) : [], box = role === 'surface' || role === 'button' || role === 'input';
-  const flatOf = () => { const n = stops.length, sum = stops.reduce((t, c) => ({ r: t.r + c.r / n, g: t.g + c.g / n, b: t.b + c.b / n, a: t.a + c.a / n }), { r: 0, g: 0, b: 0, a: 0 }); return sum; };
+  const flat = list => list.reduce((t, c) => ({ r: t.r + c.r / list.length, g: t.g + c.g / list.length, b: t.b + c.b / list.length, a: t.a + c.a / list.length }), { r: 0, g: 0, b: 0, a: 0 }), flatOf = () => flat(stops);
   let back = bg && bg.a > 0 ? bg : null; if (stops.length && k.flat > .5) { back = flatOf(); out.backgroundImage = 'none'; } else if (stops.length) out.backgroundImage = s.backgroundImage.replace(/rgba?\([^)]+\)/g, m => css(colour(parse(m), k, 'surface', page)));
   const P = s.part || s.tone ? paints(k, page) : null, own = (x, on) => ({ ...x, l: Math.min(.85, Math.max(.35, x.l)) });
   if (back) { let n = colour(back, k, 'surface', page, role === 'surface' && s.card || role === 'input'); const x = toLch(back);
@@ -168,12 +168,13 @@ export function turn(s, role, k, under, page) {
     const words = colour(parse(s.color), k, 'text', page), light = lum(parse(s.color)) > .6 || k.main && toLch(parse2(out.backgroundColor)).l < .7, white = { r: 255, g: 255, b: 255, a: 1 }; let b = toLch(over(parse2(out.backgroundColor), under));
     if (light && b.c > .05 && ratio(white, toRgb(b)) > 2.9) { while (ratio(white, toRgb(b)) < 4.55) b = { ...b, l: b.l - .01 }; out.backgroundColor = css(toRgb(b)); s = { ...s, keep: lum(words) > .7 ? words : white }; }
   }
-  const behind = out.backgroundColor ? over(parse2(out.backgroundColor), under) : back ? over(back, under) : under;
+  const shine = !back && stops.length && over(flatOf(), under), glow = shine && over(flat(stops.map(c => colour(c, k, 'surface', page))), under);          // a gradient that stays is what the text stands on, not the page behind it
+  const behind = out.backgroundColor ? over(parse2(out.backgroundColor), under) : back ? over(back, under) : glow || under;
   if (P && s.tone && role !== 'button') {                                                                // the text's own part, seen from what's behind it now
     const b = toLch(behind), over_ = Math.abs(b.l - P.page.l) > .4, ink = !over_ ? P.ink : b.l < .55 ? { ...P.page, l: Math.max(.94, P.page.l), c: Math.min(.03, P.page.c) } : { ...P.page, l: .2, c: Math.min(.03, P.page.c) }, x = toLch(parse(s.color));
     s = { ...s, keep: toRgb({ ...{ ink, soft: over_ ? blend(b, ink, .74) : P.soft, link: P.link, own: own(x) }[s.tone], a: 1 }) };
   }
-  const t = parse(s.color); if (t && t.a) { const was = ratio(over(t, s.was || under), s.was || under), big = parseFloat(s.fontSize) >= 24, least = Math.min(Math.max(big ? 3 : 4.5, 0), Math.max(big ? 3 : 4.5, was)); out.color = css(readable(over(s.keep || colour(t, k, 'text', page), behind), behind, least)); }
+  const t = parse(s.color); if (t && t.a) { const big = parseFloat(s.fontSize) >= 24, least = Math.min(big ? 3 : 4.5, shine ? .95 * ratio(over(t, shine), shine) : 21); out.color = css(readable(over(s.keep || colour(t, k, 'text', page), behind), behind, least)); }
   if (box) {
     if (k.shadow !== 'keep') { const has = s.boxShadow && s.boxShadow !== 'none'; if (k.shadow === 'none') { if (has) out.boxShadow = 'none'; } else if (role !== 'input' && (has || role === 'button' || s.card)) out.boxShadow = SHADOW[k.shadow](role === 'button' ? k.depth * .6 : k.depth, (palette(k, page) || page).bg.l < .4 ? 1 : 0, back && toLch(back).c > .05 ? back : { r: 90, g: 120, b: 255 }); }
     const r = parseFloat(s.borderTopLeftRadius) || 0, h = s.height || 100, pill = r >= h / 2 - 1 && r > 0; if (k.round != null && !(pill && k.round >= 8) && (role !== 'surface' || s.card || r > 0)) out.borderRadius = px(mix(r, role === 'surface' ? k.round : Math.min(k.round, 14) * .75, k.mix));
