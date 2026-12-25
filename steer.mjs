@@ -72,6 +72,7 @@ export function tapped(s, cards, i) {
 }
 /** What you set by hand stays as it is, in every picture you could still have in mind. `fields`: page, ink, round and so on. Text that can't be read on it takes the text colour you have. */
 export function hold(s, here, fields) {
+  if (!Array.isArray(fields)) { here = { ...here, ...Object.fromEntries(Object.entries(fields).map(([c, x]) => [c, lab(toLch(parse2(x)))])) }; fields = Object.keys(fields); }      // colours as they were picked: measuring them again would drift
   const held = { ...s.held }; for (const f of fields) if (here[f] !== undefined) held[f] = here[f]; return { ...s, held, here, all: s.all.map(p => kept(p, held, here)) };
 }
 const kept = (p, held, here) => { const q = { ...p, ...held }; return readable(q) ? q : { ...q, ink: here.ink }; };

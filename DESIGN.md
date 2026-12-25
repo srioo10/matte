@@ -269,3 +269,7 @@ The third one also sits in what I measure with, so numbers from here on can't be
 | now, with random cards | 0.673 | 0.590 | 12.4% closer |
 
 This is practice, on requests I worked with. It isn't a fourth test.
+
+### Colours you set yourself
+
+Four colour pickers in the panel. What you set is held as you picked it, not measured again: with a gradient on top the visible colour is a little lighter, and measuring it each round made the page drift. Closer drops every idea that doesn't fit your colours. In the simulation above, setting page and cards by hand cost two of the six taps and ended at 0.579 against 0.556 with six taps, so it's there for when you know the colour, not as a faster way.
