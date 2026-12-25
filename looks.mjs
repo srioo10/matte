@@ -198,3 +198,14 @@ export function selector(e) {
   const cls = [...e.classList].filter(c => !/^(css|sc|jsx)-|[A-Za-z0-9]{5,}_{2}|\d{4,}/.test(c)).slice(0, 3).map(c => '.' + CSS.escape(c)).join(''); if (cls) return e.localName + cls;
   const p = e.parentElement && e.parentElement !== document.body ? selector(e.parentElement) + ' > ' : ''; return p.split(' > ').length > 4 ? e.localName : p + e.localName;
 }
+
+// ---------- movement ----------
+export const MOVES = { calm: 'Calm', springy: 'Springy', lively: 'Lively' };
+/** How buttons and cards answer to a hand, as CSS. `translate` and `scale` are used on their own, so a page's own transforms stay. Someone who asked their system for less movement gets none. */
+export function movement(kind, buttons, cards) {
+  if (!Object.hasOwn(MOVES, kind)) return ''; const all = (list, end = '') => list.map(s => s + end).join(', '), calm = kind === 'calm', ease = calm ? '.35s cubic-bezier(.2, .7, .3, 1)' : '.5s cubic-bezier(.3, 1.8, .5, 1)', out = [], both = [...buttons, ...cards]; if (!both.length) return '';
+  out.push(`${all(both)} { transition: translate ${ease}, scale ${ease}, box-shadow .35s, background-color .25s, color .25s, border-color .25s }`); if (cards.length) out.push(`${all(cards, ':hover')} { translate: 0 ${calm ? '-3px' : '-7px'} }`);
+  if (buttons.length) out.push(`${all(buttons, ':hover')} { ${calm ? 'translate: 0 -1px' : 'scale: 1.04'} }`, `${all(buttons, ':active')} { ${calm ? 'translate: 0 1px' : 'scale: .94'}; transition-duration: .08s }`);
+  if (kind === 'lively' && cards.length) out.push('@keyframes look-rise { from { opacity: 0; translate: 0 26px } }', `${all(cards)} { animation: look-rise .7s cubic-bezier(.2, .8, .3, 1) backwards }`, ...[2, 3, 4, 5, 6].map(n => `${all(cards, `:nth-child(${n})`)} { animation-delay: ${((n - 1) * .08).toFixed(2)}s }`));
+  return `@media (prefers-reduced-motion: no-preference) {\n${out.map(l => '  ' + l).join('\n')}\n}`;
+}

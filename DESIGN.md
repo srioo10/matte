@@ -136,3 +136,7 @@ Distance to the picture, on requests that were used to build it:
 `photo.mjs` looks at the photo on 120 by 120 dots. It finds up to nine colours, starting far apart so that a small bright thing isn't lost, and measures how light and how busy the photo is. A calm photo gives round corners and soft shadows, a busy one sharp corners and lines. That makes six looks, about 0.3 s after dropping it, and Closer goes on from there. Text gets at least 7:1 against the page and the cards. That was checked on 300 made-up photos and looked at on four real ones.
 
 The test for it found a bug that had been there all along: a background longer than 150 characters was cut off in the finished CSS, and everything after it was lost. Every look with a glow had that. Fixed.
+
+## Movement and texture, 2026-12-25
+
+`movement()` in `looks.mjs` writes plain CSS for the buttons and cards matte found on the page. It uses `translate` and `scale` on their own, so transforms the page already has keep working, and all of it sits inside `prefers-reduced-motion: no-preference`. What you try on the page is the same CSS you get at the end. Both choices stay when you press Closer or tap another look. From 1180 px wide the controls sit in two columns, so the panel covers less of the page.
