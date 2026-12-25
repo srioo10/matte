@@ -273,3 +273,9 @@ This is practice, on requests I worked with. It isn't a fourth test.
 ### Colours you set yourself
 
 Four colour pickers in the panel. What you set is held as you picked it, not measured again: with a gradient on top the visible colour is a little lighter, and measuring it each round made the page drift. Closer puts your colours into every idea it still has, so all six cards have them. In the simulation above, setting page and cards by hand cost two of the six taps and ended at 0.579 against 0.556 with six taps, so it's there for when you know the colour, not as a faster way.
+
+## The fourth test of Closer, written 2026-12-26 before it exists
+
+Everything as in the third test, with 30 new requests and 3 new pages (a museum exhibition, a bicycle repair shop, a weekend trip). The code is the one with the repaint bugs fixed. The same four things have to hold: at least 14% closer after six taps, at least 22 of 30 end closer, at least 0.015 better than random cards, and at least 0.015 better than whole cards only.
+
+`node tests/closer.mjs prepare closer4`, then `run closer4`, once, with the code of the commit that adds this text. A request that crashes is run again once, and counts as not closer if it crashes again. The result goes here, whatever it is.
