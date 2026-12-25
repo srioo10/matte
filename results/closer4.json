@@ -1,0 +1,641 @@
+[
+ {
+  "words": "Can the colors feel like an overcast winter sky?",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Flat cloud cover",
+    "see": "Soft pale greys with a faint blue cast, slate text and a muted steel-blue button, like an even blanket of cloud.",
+    "css": "body{background:#cfd5da;color:#323a43}.container{background:#e9ecee;border-color:#bcc4cb}h1,h2,.time{color:#27303a}h3{color:#47535f}.intro{color:#525d68}.tag{background:#d5dce2;color:#3f5265}.schedule{border-left-color:#b4bfc8}.pack-box{background:#dde2e6;border-color:#bcc4cb}th,td{border-bottom-color:#c9d0d6}.total-row td{border-top-color:#7d8a96}.share-btn{background:#506679}.share-btn:hover{background:#3e5162}"
+   },
+   {
+    "name": "Snow on the way",
+    "see": "A heavy, darker grey sky fading to a pale horizon behind a near-white card, with deep pewter accents.",
+    "css": "body{background:linear-gradient(180deg,#7f8a96 0%,#aab3bc 45%,#d9dcdf 100%) fixed;color:#2b3038}.container{background:#f1f2f3;border-color:#f1f2f3;border-radius:6px;box-shadow:0 18px 48px rgba(40,48,60,.22)}h1,h2,.time{color:#222a35}h1{font-family:Georgia,serif;font-weight:400}h2{font-family:Georgia,serif;font-weight:400}.tag{background:transparent;color:#47515d;border:1px solid #98a2ad;border-radius:3px}.schedule{border-left-color:#98a2ad}.pack-box{background:#e2e5e8;border-color:#cbd0d6;border-radius:4px}.share-btn{background:#3f4a58;border-radius:4px}.share-btn:hover{background:#2c3540}"
+   },
+   {
+    "name": "Winter dusk over the harbor",
+    "see": "A dim blue-grey page with soft silver text and a pale icy button, like late afternoon under thick cloud.",
+    "css": "body{background:#2c343e;color:#d5dbe1}.container{background:#38414d;border-color:#4b5664}h1,h2,.time{color:#eef1f4}h3{color:#b9c4cf}.intro{color:#b4bec8}.tag{background:#465261;color:#cddbe8}.schedule{border-left-color:#596678}.pack-box{background:#424c59;border-color:#566272}th,td{border-bottom-color:#525e6d}.total-row td{border-top-color:#8e9bab}.share-btn{background:#b7c9d9;color:#1f2833}.share-btn:hover{background:#d0deea}"
+   }
+  ]
+ },
+ {
+  "words": "Give it the crisp look of an airline boarding pass",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Classic Boarding Pass",
+    "see": "White ticket panels on pale grey-blue, a navy header band, monospaced details, perforated dashed tear lines and a barcode strip.",
+    "css": "body{background:#e6ebf1;color:#0f1b2d} .site-header{background:#0b2a5b;border:0;padding:18px 24px;margin-top:20px;border-radius:12px 12px 0 0} .brand,.nav a,.nav a:hover{color:#fff} .hero{background:#fff;padding:32px 24px;border-bottom:2px dashed #9aa8bb} .hero::after{content:'';display:block;height:44px;margin-top:24px;background:repeating-linear-gradient(90deg,#0f1b2d 0 2px,transparent 2px 5px,#0f1b2d 5px 9px,transparent 9px 11px)} h1,h2,h3{font-family:system-ui,sans-serif} h1,h2{font-weight:700;letter-spacing:-.01em} h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;color:#0b2a5b} .dates,td,.card p{font-family:ui-monospace,Menlo,Consolas,monospace;color:#0f1b2d} section:not(.hero){background:#fff;padding:28px 24px;border-bottom:2px dashed #9aa8bb} .card{border:1px solid #0b2a5b;border-top:6px solid #0b2a5b} table,th,td{border-color:#c5cfdc} th{background:#fff;color:#5a6a82;font-size:.7rem} .btn{background:#c8102e;text-transform:uppercase;letter-spacing:.1em;font-weight:700} .btn:hover{background:#9f0c24} .quote-box{background:#eef2f7;border-color:#0b2a5b}"
+   },
+   {
+    "name": "Jet-Age Ticket",
+    "see": "A 1960s airline ticket on cream card stock, with teal and orange stripes, wide geometric capitals and rounded stubs.",
+    "css": "body{background:#d9e4e1;color:#173f46} .container{background:#fbf4e4;padding:0 28px 12px;margin-top:24px;border-radius:22px;border-top:14px solid #0f6e78} .site-header{border-bottom:4px double #e0662b} h1,h2,h3,.brand,th,.dates{font-family:Futura,'Century Gothic',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em} h1{font-weight:700;font-size:2rem;color:#0f6e78} h2{color:#c4521d} .dates{color:#c4521d} .hero,.site-header+main .hero{border-bottom:3px dashed #0f6e78} .card{background:#fffaf0;border:2px solid #0f6e78;border-radius:16px} .card p,td{font-family:'Courier New',monospace;color:#173f46} table{background:#fffaf0;border:2px solid #0f6e78} th{background:#0f6e78;color:#fff} th,td{border-color:#b9cfc9} .btn{background:#e0662b;color:#1f1206;border-radius:30px;font-weight:700} .btn:hover{background:#ee7d45} .quote-box{background:#f3e6c8;border-color:#e0662b;border-radius:0 16px 16px 0}"
+   },
+   {
+    "name": "Departure Gate",
+    "see": "A dark airport display look, near-black with amber monospaced lettering, square boxes and ruled rows like a flight board.",
+    "css": "body{background:#0e1013;color:#eceae3;font-family:system-ui,sans-serif} .site-header{border-bottom:3px solid #ffc41f} .brand{color:#ffc41f} .nav a,.nav a:hover{color:#eceae3} h1,h2,h3,.dates,td,th,.card p{font-family:ui-monospace,Menlo,Consolas,monospace} h1,h2{text-transform:uppercase;font-weight:700} h1{font-size:1.9rem} h2,.dates{color:#ffc41f;letter-spacing:.1em} .hero,.site-header{border-color:#ffc41f} .intro{color:#d5d3cc} .card,table{background:#181b20;border:1px solid #343a43;border-radius:0} .card{border-left:4px solid #ffc41f} .card p{color:#ffc41f} th{background:#000;color:#9ea6b2} th,td{border-color:#343a43} .btn{background:#ffc41f;color:#0e1013;border-radius:0;text-transform:uppercase;font-weight:700} .btn:hover{background:#ffd55c} .quote-box{background:#181b20;border-color:#ffc41f} .quote-box cite{color:#9ea6b2}"
+   }
+  ]
+ },
+ {
+  "words": "Make it feel like a foggy harbor at dawn",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Peach Mist",
+    "see": "Pale blue-grey fog with a soft peach sunrise behind the title, frosted see-through cards and gentle rounded corners.",
+    "css": "body{background:linear-gradient(180deg,#aebbc6 0,#d9d6d8 260px,#efdcd0 480px,#dde3e6 900px,#c5d0d6 100%);color:#2b3944} .site-header,.hero{border-color:rgba(60,80,95,.18)} .nav a,.quote-box cite{color:#394b59} .dates{color:#6e4a45} h1,h2{font-weight:400;color:#2e4050} .hero{padding:80px 0 56px;text-align:center} h1{max-width:22ch;margin-left:auto;margin-right:auto} .btn{background:#3f5a6c;border-radius:30px;box-shadow:0 8px 24px rgba(63,90,108,.25)} .btn:hover{background:#2e4555} .intro{color:#344552} .card,table,.quote-box{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);border-radius:14px;backdrop-filter:blur(10px)} table{border-collapse:separate;border-spacing:0;overflow:hidden} th{background:rgba(255,255,255,.4)} th,td{border-color:rgba(60,80,95,.14)} .card p{color:#475966}"
+   },
+   {
+    "name": "Tonal Nocturne",
+    "see": "A hushed sage-grey painting with layered bands of mist, thin italic headings, a faint amber lamp on the button and no boxes.",
+    "css": "body{background:linear-gradient(180deg,#8f9f9d 0,#b4bfba 280px,#c9cec6 330px,#a9b6b2 520px,#c3cac4 900px,#97a6a3 100%);color:#1d2a2a;font-family:'Cormorant Garamond',Garamond,'EB Garamond',Georgia,serif} .site-header,.hero{border-color:rgba(29,42,42,.25)} .brand{font-weight:400;letter-spacing:.3em} .nav a,.dates,.quote-box cite{color:#233332} h1,h2{font-style:italic;font-weight:300;color:#172423} h1{font-size:2.9rem} .hero{padding:96px 0 64px} .btn{background:#e8bd7a;color:#1d2a2a;border-radius:0;box-shadow:0 0 36px 6px rgba(240,190,110,.55)} .btn:hover{background:#f2cd92} .intro{color:#1d2a2a;font-size:1.2rem} .card{background:transparent;border:0;border-top:1px solid #304240;border-radius:0;padding:14px 0} .card p{color:#233332} table{background:transparent;border:0} th{background:transparent} th,td{border-color:rgba(29,42,42,.3)} .quote-box{background:linear-gradient(90deg,rgba(255,255,255,.3),transparent);border-left:1px solid #304240}"
+   },
+   {
+    "name": "Working Quay",
+    "see": "Cold slate water under a pale fog sky, with a buoy-orange button, condensed signpost lettering and square, ruled boxes like harbor notices.",
+    "css": "body{background:#d5dbdc;color:#17262f} .site-header{border-bottom:4px solid #17262f} .brand,h1,h2,.card h3{font-family:'Oswald','Roboto Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em} .nav a{color:#17262f} .hero{background:linear-gradient(180deg,#d5dbdc,#eef0ee 55%,#e9c9b4 72%,#5d7380 72.5%,#354b58);padding:56px 28px 130px;border:0} h1{font-size:2.8rem;font-weight:700;max-width:20ch} .dates{color:#17262f} .btn{background:#c2481f;border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-weight:700} .btn:hover{background:#9f3a18} h2{border-bottom:2px solid #17262f;padding-bottom:6px} .card{background:#eef0ee;border:2px solid #17262f;border-top:10px solid #c2481f;border-radius:0} .card p{color:#40545f} table{background:#eef0ee;border:2px solid #17262f} th{background:#17262f;color:#eef0ee} th,td{border-color:#8b9ba3} .quote-box{background:#2c414e;color:#eef0ee;border-left:10px solid #c2481f} .quote-box cite{color:#d5dbdc}"
+   }
+  ]
+ },
+ {
+  "words": "I want a warm, candlelit wine cellar vibe",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Candlelit Cellar",
+    "see": "A dim stone-and-oak cellar with deep wine-dark surfaces, amber candle glow, cream serif headings and softly lit cards.",
+    "css": "body{background:radial-gradient(ellipse at 15% 0%,rgba(255,160,60,.18),transparent 55%),radial-gradient(ellipse at 90% 60%,rgba(255,140,40,.10),transparent 50%),#1a0f0d;background-attachment:fixed;color:#ead9c0;font-family:Georgia,'Times New Roman',serif}\nheader{background:#120807;border-bottom:1px solid #5a3424}\n.hero{background:radial-gradient(circle at 75% 40%,rgba(255,170,70,.28),transparent 45%),#2a1210;border-bottom:1px solid #5a3424;padding:72px 0}\n.hero h1,h2,h3{color:#f7e6c4;font-weight:400}\n.hero p,.quote{color:#dcc6a8}\n.brand{color:#f2c879}\nnav a{color:#cdb294}\nnav a:hover{color:#ffd08a}\n.box,form,table{background:#2b1916;border-color:#553226;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,190,110,.12)}\nth{background:#3d1a1d;color:#f2c879}\nth,td{border-color:#4a2c22}\ninput,textarea{background:#180d0b;border-color:#684030;color:#f3e3c8}\n.btn{background:#d99a45;color:#210f08;box-shadow:0 0 24px rgba(255,165,60,.4)}\n.btn:hover{background:#efb45e}\n.step-num,.author{color:#e0a458}\nfooter{border-color:#4a2c22;color:#a98e74}"
+   },
+   {
+    "name": "Vintage Wine Label",
+    "see": "Warm parchment paper with burgundy ink, thin double-ruled frames, centred serif headings and square corners, like an old château label.",
+    "css": "body{background:#f1e6cf;color:#3b241c;font-family:'Palatino Linotype',Palatino,'Book Antiqua',serif}\nheader{background:#5b1423;border-bottom:4px double #d8b46a}\n.brand{color:#f5e6c4;font-variant:small-caps;letter-spacing:.08em}\nnav a{color:#e8cfa4}\n.hero{background:radial-gradient(circle at 50% 30%,#fff3d6,#f1e6cf 70%);text-align:center;border-bottom:4px double #7a2432}\n.hero h1,h2,h3{color:#5b1423;font-weight:400}\n.hero p{margin-left:auto;margin-right:auto;color:#5a4034;font-style:italic}\nh2{text-align:center;font-variant:small-caps;letter-spacing:.1em}\n.box,form,table{background:#fbf4e3;border:4px double #9a6b45;border-radius:0}\nform{margin:0 auto}\nth{background:#ead9b8;color:#5b1423;font-variant:small-caps;letter-spacing:.06em}\nth,td{border-color:#cdb08a}\ninput,textarea{background:#fffaee;border-color:#9a6b45;border-radius:0}\n.btn{background:#7a1f30;border-radius:0;letter-spacing:.05em}\n.btn:hover{background:#56121f}\n.step-num,.author{color:#8a4b22}"
+   },
+   {
+    "name": "Brick Vault & Oak",
+    "see": "A rustic tasting room with terracotta brick, dark oak barrel bands, arched cards and chunky warm headings.",
+    "css": "body{background:#3a1f17;color:#f6e7d3;font-family:'Trebuchet MS',system-ui,sans-serif}\nheader,footer{background:repeating-linear-gradient(90deg,#2a180d 0 60px,#341f11 60px 62px,#2f1c0f 62px 120px);color:#d8bd98}\nheader{border-bottom:8px solid #17110d}\n.hero{background:linear-gradient(rgba(40,14,8,.55),rgba(40,14,8,.8)),repeating-linear-gradient(0deg,transparent 0 30px,#c9a48a 30px 33px),repeating-linear-gradient(90deg,#8e3f2a 0 78px,#a44c31 78px 81px)}\n.hero h1,h2,h3{color:#ffdca8;font-family:Rockwell,'Roboto Slab',Georgia,serif}\n.hero p{color:#fbe9d2}\n.box{background:#5a2f1f;border:2px solid #a8623f;border-radius:90px 90px 8px 8px;padding:40px 24px 24px;text-align:center}\nform,table{background:#4a2a19;border:3px solid #8a5a34}\nth{background:#24150b;color:#ffcf85}\nth,td{border-color:#7a4a30}\n.quote{color:#fbe9d2}\n.author,.step-num{color:#ffb864}\ninput,textarea{background:#f7ead2;color:#2a180d;border-color:#8a5a34}\n.btn{background:#8c1f2f;border:2px solid #ffcf85;border-radius:999px}\n.btn:hover{background:#a82a3b}\nfooter{border-top:8px solid #17110d}"
+   }
+  ]
+ },
+ {
+  "words": "Make it feel lush like a misty jungle waterfall",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Waterfall Mist",
+    "see": "Deep wet greens fading into pale white-aqua spray, with frosted see-through cards, soft rounded corners and flowing serif headings.",
+    "css": "body{background:linear-gradient(180deg,#cfe8e0 0%,#eef7f4 30%,#b7d9cc 65%,#dcefe8 100%);color:#12302a}header{background:linear-gradient(90deg,#06291f,#0f4a38)}.hero{background:radial-gradient(ellipse at 80% 0,#ffffff 0,transparent 55%),linear-gradient(165deg,#0b3d2e,#2f7d68 55%,#cfeae2);border:0;padding:80px 0}.hero h1{color:#fff;font-size:2.6rem;text-shadow:0 2px 16px #06291f}.hero p{color:#fff;text-shadow:0 1px 8px #06291f}h1,h2,h3,.brand{font-family:Georgia,'Palatino Linotype',serif;letter-spacing:.01em}h2{color:#0b3d2e}table,.box,form{background:rgba(255,255,255,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 12px 32px rgba(11,61,46,.18)}table{overflow:hidden}th{background:rgba(15,74,56,.12)}th,td{border-color:rgba(15,74,56,.15)}.btn{background:#0f766e;border-radius:999px}.btn:hover{background:#115e59}.step-num{color:#0f766e}input,textarea{border-radius:12px;background:rgba(255,255,255,.85)}footer{background:#06291f;color:#cfe8e0;border:0}"
+   },
+   {
+    "name": "Night Rainforest",
+    "see": "A dark, dense canopy of near-black green with glowing turquoise water and orchid-pink buttons, big leaf-shaped corners and elegant italic headings.",
+    "css": "body{background:radial-gradient(circle at 10% 20%,#14532d 0,transparent 35%),radial-gradient(circle at 90% 60%,#115e59 0,transparent 40%),#04140e;color:#e3f5ea}header{background:#020c08}.hero{background:linear-gradient(100deg,transparent 55%,rgba(94,234,212,.35) 70%,transparent 85%),linear-gradient(180deg,#052e1c,#0a3b2c);border-bottom:2px solid #2dd4bf;padding:80px 0}.hero h1,h2,h3{color:#f0fdf4;font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-style:italic}.hero h1{font-size:2.8rem}h2{font-size:2rem;color:#5eead4}.hero p,.quote{color:#c7e8d6}.author,footer{color:#86b8a0}table,.box,form{background:#0b2a1e;border:1px solid #1f5c43;border-radius:36px 6px 36px 6px}table{overflow:hidden;border-collapse:separate;border-spacing:0}th{background:#12402d}th,td{border-color:#1f5c43}label{color:#e3f5ea}input,textarea{background:#04140e;color:#e3f5ea;border-color:#2f7d5b}.btn{background:#f472b6;color:#2a0618;border-radius:20px 4px 20px 4px}.btn:hover{background:#f9a8d4}.step-num{color:#f472b6}footer{border-color:#1f5c43}"
+   },
+   {
+    "name": "Botanical Field Journal",
+    "see": "An explorer's notebook: warm cream paper, moss and fern inks, thin double-lined frames, square corners and old-book type.",
+    "css": "body{background:#f1ead6;color:#26361f;font-family:'Iowan Old Style','Palatino Linotype',Palatino,serif}header{background:#2f4a2a;border-bottom:6px double #c9d3a5}.hero{background:#e8e2c6;border-bottom:3px double #4d6b3c;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero h1{color:#234021;font-weight:400;font-size:2.5rem}h2{color:#2f4a2a;font-weight:400;font-variant:small-caps;letter-spacing:.08em;border-bottom:1px solid #4d6b3c}h3{color:#3f6212}table,.box,form{background:#faf6e8;border:4px double #6b8553;border-radius:0}th{background:#dde3bf}th,td{border-color:#b9c296}.btn{background:#3f6212;border-radius:0;font-family:inherit;letter-spacing:.06em}.btn:hover{background:#2f4a0e}.step-num{color:#9a3412;font-style:italic}input,textarea{border-radius:0;border-color:#6b8553;background:#fffdf4}footer{border-top:3px double #4d6b3c;color:#4d5d3c}"
+   }
+  ]
+ },
+ {
+  "words": "Give it the cool glow of an ice rink",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Fresh Ice",
+    "see": "A bright, frosty white-blue page with glossy ice-like cards, a soft cyan glow around them, rink-board navy bars and a red centre line under the header.",
+    "css": "body{background:radial-gradient(ellipse at 50% 0,#ffffff 0,#e3f4fc 45%,#cbe6f5 100%) fixed;color:#10324a} header{background:#0b3a66;border-bottom:5px solid #d7263d} .hero{background:linear-gradient(180deg,#ffffff,#dff3fd);border-bottom:3px solid #2f7fd1} h1,h2,.hero h1{color:#0b3a66} .hero p{color:#355c75} .box,form,table{background:rgba(255,255,255,.8);border:1px solid #b5e3f7;box-shadow:0 0 24px rgba(80,190,240,.35),inset 0 1px 0 #fff} .box,form{border-radius:18px} th{background:#d6effb} th,td{border-color:#cde9f7} .btn{background:#0a6fc2;border-radius:999px;box-shadow:0 0 18px rgba(46,170,240,.6)} .btn:hover{background:#085a9e} .step-num{color:#0a6fc2} input,textarea{background:#f6fcff;border-color:#a9d8ef}"
+   },
+   {
+    "name": "Night Skate",
+    "see": "A dark midnight rink where headings, card edges and buttons glow icy cyan, with rounded friendly type.",
+    "css": "body{background:radial-gradient(ellipse at 50% 0,#12395c 0,#081a2e 50%,#040c17 100%) fixed;color:#dcf3ff;font-family:ui-rounded,'Nunito',system-ui,sans-serif} header{background:#040c17;border-bottom:1px solid #5fe0ff;box-shadow:0 0 22px rgba(95,224,255,.55)} .hero{background:transparent;border-color:#1d4d6e} .hero h1,h2{color:#e8fbff;text-shadow:0 0 14px rgba(95,224,255,.8)} .hero p,.quote{color:#b4d8ec} .author,footer{color:#8fb6cf} .box,form,table{background:rgba(20,60,92,.45);border:1px solid #4cc6ea;box-shadow:0 0 20px rgba(76,198,234,.3)} .box,form{border-radius:20px} th{background:#10324f} th,td,footer{border-color:#1d4d6e} .btn{background:#5fe0ff;color:#04182a;border-radius:999px;box-shadow:0 0 24px rgba(95,224,255,.7)} .btn:hover{background:#a5efff} .step-num{color:#5fe0ff} input,textarea{background:#06182b;color:#e8fbff;border-color:#2f7ea3}"
+   },
+   {
+    "name": "Retro Rink Poster",
+    "see": "A vintage winter-club poster with pale powder blue, deep teal ink, serif headings, double-lined frames and no blur, only a faint pale halo.",
+    "css": "body{background:#d9edf2;color:#123c46} header{background:#14505c;border-bottom:6px double #d9edf2} .brand,h1,h2,h3{font-family:Georgia,'Times New Roman',serif} .brand{font-style:italic;font-size:1.6rem} .hero{background:#eef9fb;border-bottom:6px double #14505c;text-align:center} .hero p{margin-left:auto;margin-right:auto;color:#2d5a64} .hero h1{font-size:2.5rem;color:#14505c} h2{color:#14505c;text-align:center;font-style:italic} .box,form,table{background:#f6fdfe;border:4px double #14505c;border-radius:2px;box-shadow:0 0 0 6px rgba(255,255,255,.6),0 0 30px #fff} form{margin:0 auto} th{background:#bfe0e8} th,td{border-color:#a9cfd8} .btn{background:#b23a48;border-radius:2px;text-transform:uppercase;letter-spacing:.12em} .btn:hover{background:#8f2c39} .step-num{color:#b23a48}"
+   }
+  ]
+ },
+ {
+  "words": "Can it look like pale, powdery limestone?",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Chalky Limestone",
+    "see": "A soft, off-white stone page with a fine powdery grain, matte flat cards, gently worn corners and warm grey-brown serif headings.",
+    "css": "body{background-color:#e4dfd3;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E\");color:#4a463d}.container{background:rgba(242,239,230,.88);border:1px solid #d6d0c1;border-radius:6px;box-shadow:none}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:#3f3b32}h3,.time{color:#5c564a}.intro{color:#625d51}.tag{background:#e3ded0;color:#575146;border-radius:3px}.schedule{border-left-color:#c9c2b0}.pack-box{background:#e9e5da;border-color:#d3ccbb;border-radius:4px}th,td{border-bottom-color:#d6d0c1}.total-row td{border-top-color:#a59d8a}.share-btn{background:#6b6456;color:#f7f5ee;border-radius:4px}.share-btn:hover{background:#544e43}"
+   },
+   {
+    "name": "Carved Quarry Block",
+    "see": "Pale greige stone slabs with square edges, chiselled bevels and widely spaced engraved capitals, like lettering cut into a museum wall.",
+    "css": "body{background:#cfc8b8;color:#423e35}.container{background:#ded8c9;border:0;border-radius:0;box-shadow:inset 2px 2px 0 #f1ede2,inset -2px -2px 0 #b5ad9b,0 10px 24px rgba(75,66,48,.18)}h1,h2{font-family:'Trajan Pro',Cinzel,'Palatino Linotype',Palatino,serif;text-transform:uppercase;letter-spacing:.12em;font-weight:400;color:#39352c;text-shadow:0 1px 0 #f7f4ea}h1{font-size:1.55rem}h2{font-size:1rem}h3{font-family:Palatino,'Palatino Linotype',serif;color:#4c473c}.intro{color:#524d42}.tag{background:#d3ccbb;color:#3f3b31;border-radius:0;box-shadow:inset 1px 1px 2px #a9a18e,inset -1px -1px 1px #f3f0e6}.schedule{border-left:1px solid #a9a18e}.time{color:#39352c}.pack-box{background:#d5cebd;border:0;border-radius:0;box-shadow:inset 2px 2px 4px #b0a894,inset -2px -2px 3px #eeeade}th,td{border-bottom-color:#b9b19e}.total-row td{border-top-color:#6f6859}.share-btn{background:#57503f;color:#f4f1e7;border-radius:0;text-transform:uppercase;letter-spacing:.12em}.share-btn:hover{background:#403a2d}"
+   },
+   {
+    "name": "Sun-Bleached Coast",
+    "see": "A nearly white chalk-cliff look with airy spacing, thin lines, rounded pebble shapes, clean light sans headings and a faint sea-grey accent.",
+    "css": "body{background:linear-gradient(#f7f6f1,#e9e6dc);color:#4d5050}.container{background:#fcfbf7;border:0;border-radius:28px;padding:2.75rem;box-shadow:0 18px 50px rgba(120,112,90,.12)}h1,h2{font-family:Avenir,'Avenir Next',Montserrat,system-ui,sans-serif;font-weight:300;letter-spacing:.01em;color:#3f4a4d}h1{font-size:2.1rem}h3{font-weight:500;color:#5d6c70}.intro{color:#666a68}.tag{background:transparent;color:#53666b;border:1px solid #cdd3d0}.schedule{border-left:6px dotted #d9d5c8}.time{color:#526a71;font-weight:500}.pack-box{background:#f1efe7;border:0;border-radius:22px}th,td{border-bottom-color:#e8e5db}.total-row td{border-top:1px solid #9aa7a8}.share-btn{background:#5f777d;border-radius:999px;font-weight:500}.share-btn:hover{background:#4b6066}"
+   }
+  ]
+ },
+ {
+  "words": "Make everything feel light like spun sugar",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Candy Floss",
+    "see": "Pale pink and baby blue clouds of colour, soft rounded type, pill buttons and puffy floating cards.",
+    "css": "body{background:radial-gradient(circle at 10% 5%,#ffd9ea 0,transparent 45%),radial-gradient(circle at 90% 30%,#d9ecff 0,transparent 45%),radial-gradient(circle at 30% 90%,#ffe4f1 0,transparent 50%),#fffafc;color:#4a3346;font-family:ui-rounded,'Nunito','Quicksand',system-ui,sans-serif}h1,h2,.card h3{font-family:ui-rounded,'Nunito','Quicksand',system-ui,sans-serif;font-weight:300}.site-header,.hero{border-color:#f6d3e4}.nav a,.card p,.dates,.quote-box cite{color:#85546f}.btn{background:#a83e72;border-radius:999px;box-shadow:0 10px 24px rgba(214,92,148,.3)}.btn:hover{background:#8f3260}.card{background:rgba(255,255,255,.75);border:0;border-radius:28px;box-shadow:0 14px 34px rgba(214,120,170,.18)}table{border:0;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(120,150,220,.16)}th{background:#fde8f2}th,td{border-color:#f8e1ec}.quote-box{background:rgba(255,255,255,.7);border:0;border-radius:32px;box-shadow:0 14px 34px rgba(214,120,170,.16)}"
+   },
+   {
+    "name": "Golden Threads",
+    "see": "Ivory and pale caramel with hair-thin golden lines, fine italic serif headings and lots of air.",
+    "css": "body{background:#fffdf7;color:#4d3d25;font-family:'Cormorant Garamond','EB Garamond',Garamond,Georgia,serif}h1,h2{font-weight:300;font-style:italic;letter-spacing:.01em}h1{font-size:2.7rem}section{padding:56px 0}.hero{padding:72px 0 56px;text-align:center}.site-header,.hero{border-color:#e9cf94}.dates,.card p,.nav a,.quote-box cite{color:#80602a}.btn{background:transparent;color:#73531c;border:1px solid #c99a45;border-radius:999px;padding:11px 32px}.btn:hover{background:#fbf0d6}.card{background:transparent;border:1px solid #e9cf94;border-radius:100px 100px 6px 6px;text-align:center;padding:40px 16px 24px}.card h3{font-weight:400}table{background:transparent;border:0}th{background:transparent;color:#80602a}th,td{border-bottom:1px solid #efdcb0}.quote-box{background:transparent;border:0;border-top:1px solid #e9cf94;border-bottom:1px solid #e9cf94;text-align:center}"
+   },
+   {
+    "name": "Sugar Glass",
+    "see": "Cool white with faint lilac and mint shimmer, see-through frosted panels and thin, widely spaced sans headings.",
+    "css": "body{background:linear-gradient(135deg,#eef3ff 0%,#f8efff 35%,#ffffff 60%,#e9fbf6 100%);color:#2f3450;font-family:system-ui,-apple-system,sans-serif}h1,h2{font-family:'Helvetica Neue',system-ui,sans-serif;font-weight:200;letter-spacing:.03em}.site-header,.hero{border-color:rgba(130,140,200,.25)}.nav a,.card p,.dates,.quote-box cite{color:#565c85}.btn{background:#4f55a8;border-radius:10px;box-shadow:0 8px 22px rgba(95,100,190,.25)}.btn:hover{background:#41468f}.card,table,.quote-box{background:rgba(255,255,255,.45);border:1px solid #fff;border-radius:16px;box-shadow:0 8px 30px rgba(110,120,190,.14),inset 0 1px 0 #fff;backdrop-filter:blur(12px)}table{border-collapse:separate;border-spacing:0;overflow:hidden}th{background:rgba(255,255,255,.6)}th,td{border-color:rgba(130,140,200,.18)}"
+   }
+  ]
+ },
+ {
+  "words": "Make it pop like fresh street graffiti",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Spray Wall",
+    "see": "A dark concrete wall with your plan on it, neon pink, lime and cyan paint, soft overspray and fat tilted headings.",
+    "css": "body{background:radial-gradient(circle at 10% 15%,rgba(255,45,149,.55),transparent 28rem),radial-gradient(circle at 90% 50%,rgba(0,229,255,.4),transparent 30rem),radial-gradient(circle at 20% 90%,rgba(182,255,0,.35),transparent 26rem),#23232a;color:#f4f4f5}.container{background:#18181d;border:3px solid #f4f4f5;border-radius:6px;box-shadow:10px 10px 0 #ff2d95}h1{font-family:Impact,'Arial Black',sans-serif;font-size:2.8rem;line-height:1.1;text-transform:uppercase;color:#b6ff00;text-shadow:4px 4px 0 #ff2d95;transform:rotate(-2deg)}h2{font-family:Impact,'Arial Black',sans-serif;font-size:1.6rem;text-transform:uppercase;color:#00e5ff;text-shadow:3px 3px 0 #000}h3{color:#ff6ab5}.intro{color:#d4d4d8}.time{color:#b6ff00}.tag{background:#b6ff00;color:#111;border-radius:3px;font-weight:800}.tag:nth-child(even){background:#00e5ff}.schedule{border-left:4px solid #ff2d95}.pack-box{background:#23232a;border:3px dashed #00e5ff}th,td{border-color:#3f3f46}.total-row td{color:#b6ff00;border-top:3px solid #b6ff00}.share-btn{background:#ff2d95;color:#111;border:3px solid #fff;box-shadow:5px 5px 0 #b6ff00;text-transform:uppercase;font-weight:900}.share-btn:hover{background:#b6ff00}"
+   },
+   {
+    "name": "Sticker Bomb",
+    "see": "A bright yellow page with white cards, thick black outlines, hard shadows and headings and tags slapped on like vinyl stickers.",
+    "css": "body{background:#ffd60a;color:#111}.container{border:4px solid #111;border-radius:22px;box-shadow:10px 10px 0 #111}h1{font-family:'Arial Black',system-ui,sans-serif;font-weight:900;line-height:1.15;color:#111}h2{display:inline-block;background:#ff3d8b;color:#111;border:3px solid #111;border-radius:10px;padding:.1rem .8rem;box-shadow:4px 4px 0 #111;transform:rotate(-1.5deg)}.intro{color:#222}.tag{background:#3ddcff;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font-weight:800;transform:rotate(-3deg)}.tag:nth-child(even){background:#a3ff3c;transform:rotate(3deg)}.schedule{border-left:5px solid #111}.pack-box{background:#a3ff3c;border:3px solid #111;box-shadow:6px 6px 0 #111}.pack-box h2{background:#fff;margin-top:0}th,td{border-bottom:2px solid #111}.total-row td{background:#3ddcff;border-top:3px solid #111}.share-btn{background:#ff5a1f;color:#111;border:3px solid #111;border-radius:999px;box-shadow:5px 5px 0 #111;font-weight:900}.share-btn:hover{background:#ff3d8b}"
+   },
+   {
+    "name": "Paste-Up Stencil",
+    "see": "Off-white poster paper with black stencil lettering, one loud red-orange spray colour, square edges and taped-on boxes.",
+    "css": "body{background:#8d8a84;color:#141414}.container{background:#f1ede2;border:none;border-radius:0;box-shadow:0 14px 30px rgba(0,0,0,.35)}h1{font-family:'Stencil','Saira Stencil One',Impact,sans-serif;font-size:2.7rem;line-height:1.05;text-transform:uppercase;color:#141414;border-bottom:8px solid #ff3b14;padding-bottom:.5rem}h2{font-family:'Stencil',Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#141414;color:#f1ede2;display:inline-block;padding:.1rem .7rem}h3{font-family:'Courier New',monospace;text-transform:uppercase;color:#c42605}.intro,td,.schedule li{font-family:'Courier New',monospace}.tag{background:transparent;color:#141414;border:2px solid #141414;border-radius:0;text-transform:uppercase;font-weight:800}.schedule{border-left:6px solid #ff3b14}.pack-box{background:#ff3b14;border:none;border-radius:0;transform:rotate(-1deg);box-shadow:4px 6px 0 rgba(0,0,0,.25)}.total-row td{border-top:4px solid #141414;color:#c42605}.share-btn{background:#141414;color:#f1ede2;border-radius:0;text-transform:uppercase;letter-spacing:.08em;box-shadow:6px 6px 0 #ff3b14}.share-btn:hover{background:#c42605}"
+   }
+  ]
+ },
+ {
+  "words": "Make it feel like a warm bakery before sunrise",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Oven Glow",
+    "see": "A dark, pre-dawn blue-brown room lit by amber oven light from below, with cream serif text and glowing crust-orange buttons.",
+    "css": "body{background:radial-gradient(ellipse 90% 60% at 50% 100%,rgba(232,137,58,.38),transparent 70%) fixed,#1d1a22;color:#f3e6d0}.site-header,.hero{border-color:#4a3a34}.nav a,.quote-box cite{color:#d9c4a5}.nav a:hover{color:#ffd59a}.dates{color:#f0a55a}.intro{color:#eadbc2}.btn{background:#e8933f;color:#24150b;border-radius:999px;box-shadow:0 0 28px rgba(240,150,60,.55)}.btn:hover{background:#f4a955}.card,table{background:#2b232a;border-color:#4a3a34}.card{border-radius:14px;box-shadow:0 10px 30px rgba(232,137,58,.14)}.card p{color:#e0b080}th{background:#3a2c2c;color:#ffd59a}th,td{border-color:#4a3a34}.quote-box{background:#33272a;border-left-color:#e8933f}"
+   },
+   {
+    "name": "Flour & Crust",
+    "see": "A soft, floury cream page with toasted-brown type, rounded loaf-like cards and a faint peach sunrise at the top.",
+    "css": "body{background:linear-gradient(#f6d9bd,#fbf1df 420px) no-repeat,#fbf1df;color:#43291a}h1,h2,.card h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,serif}h1{font-weight:700;color:#5a2f16}.site-header,.hero{border-color:#e3c6a3}.nav a,.intro,.quote-box cite{color:#6a4630}.dates,.card p{color:#95582c}.btn{background:#a9561f;border-radius:999px;box-shadow:0 4px 0 #6e3511}.btn:hover{background:#8f4717}.card{background:#fffaf0;border:0;border-radius:28px 28px 12px 12px;box-shadow:inset 0 6px 0 #d99a52,0 8px 20px rgba(120,70,30,.12)}table{background:#fffaf0;border-color:#ecd5b4}th{background:#f1dcb9}th,td{border-color:#ecd5b4}.quote-box{background:#f5e2c4;border-left-color:#a9561f;border-radius:18px}"
+   },
+   {
+    "name": "Shopfront Lettering",
+    "see": "An old bakery storefront at dawn: deep ink-blue header and hero, gold painted lettering, and buttery paper panels with crisp double borders.",
+    "css": "body{background:#f4e6c8;color:#2b2118}.site-header{background:#1f2a44;border:0;padding:20px 24px;color:#f2c56b}.nav a,.nav a:hover{color:#f7e7c4}.hero{background:#1f2a44;color:#f7e7c4;text-align:center;padding:40px 24px;border-bottom:6px double #f2c56b}h1,h2{font-family:Didot,'Bodoni 72','Playfair Display',Georgia,serif}h1{color:#f2c56b}h2{text-align:center;color:#7a3b1d}.dates{color:#f7b98a}.btn{background:#f2c56b;color:#1f2a44;border-radius:0;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.btn:hover{background:#ffd98a}.card,table{background:#fcf3dc;border:3px double #7a3b1d;border-radius:0}.card{text-align:center}.card p{color:#7a3b1d}th{background:#7a3b1d;color:#fcf3dc}th,td{border-color:#d9bd8c}.quote-box{background:#fcf3dc;border:3px double #7a3b1d;text-align:center}"
+   }
+  ]
+ },
+ {
+  "words": "Make it look neat like a museum display case",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Glass Vitrine",
+    "see": "A dim gallery wall with your trip lit inside a crisp glass case on a dark wood base, with small brass-coloured labels.",
+    "css": "body{background:radial-gradient(ellipse at 50% 0,#4a4a48,#1c1c1b 70%) fixed;color:#232321;padding:3rem 1rem}.container{background:linear-gradient(135deg,#fff 0,#f4f6f5 45%,#fff 55%,#eef1f0);border:6px solid #cfd8d8;border-bottom:22px solid #3b2a1e;border-radius:2px;box-shadow:inset 0 0 0 1px #8fa0a0,0 30px 60px rgba(0,0,0,.65);padding:2.5rem}h1,h2,h3{font-family:Georgia,serif;font-weight:400;color:#1c1c1b}h1{text-align:center}.intro{text-align:center}.tags{justify-content:center}.tag{background:#b89a5e;color:#1f1708;border-radius:1px;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem}h2{border-bottom:1px solid #b89a5e;padding-bottom:.3rem}.schedule{border-left:1px solid #b89a5e}.pack-box{background:#fff;border:1px solid #c5cfcf;border-radius:1px;box-shadow:0 6px 14px rgba(0,0,0,.12)}.share-btn{background:#3b2a1e;border-radius:1px}.share-btn:hover{background:#59402e}.actions{text-align:center}"
+   },
+   {
+    "name": "Natural History Cabinet",
+    "see": "An old oak specimen cabinet with green felt around cream index cards, typewritten times and brass trim.",
+    "css": "body{background:#2f4a3a;color:#33261a;font-family:'Palatino Linotype',Palatino,serif}.container{background:#efe4c8;border:16px solid #6b4423;border-radius:4px;box-shadow:0 0 0 3px #b08d4c,inset 0 0 0 2px #b08d4c,inset 0 0 40px rgba(90,60,20,.25),0 20px 40px rgba(0,0,0,.5)}h1,h2,h3{color:#3f2a14;font-variant:small-caps;letter-spacing:.04em}h1{text-align:center;border-bottom:3px double #6b4423;padding-bottom:.5rem}.intro{color:#54422c;font-style:italic;text-align:center}.tags{justify-content:center}.tag{background:#fbf5e3;color:#3f2a14;border:1px solid #8a6a3c;border-radius:0}.time{font-family:'Courier New',monospace;color:#7a2e1d}.schedule{border-left:2px dotted #8a6a3c}.pack-box{background:#fbf5e3;border:1px solid #8a6a3c;border-radius:0;box-shadow:3px 3px 0 rgba(90,60,20,.3)}th,td{border-color:#c4ad7e}.share-btn{background:#6b4423;border:2px solid #b08d4c;border-radius:2px}.share-btn:hover{background:#4e3019}"
+   },
+   {
+    "name": "Modern Gallery",
+    "see": "A white, airy contemporary museum where each section sits in its own thin-edged case with a black wall-label heading.",
+    "css": "body{background:#e9e9e6;color:#111;font-family:'Helvetica Neue',Arial,sans-serif;padding:3rem 1rem}.container{background:transparent;border:0;padding:0;max-width:760px}h1{font-size:2.4rem;font-weight:300;letter-spacing:-.02em;color:#111}section,.pack-box{background:#fff;border:1px solid #b9bfc0;border-radius:0;padding:1.75rem;margin-top:1.75rem;box-shadow:0 18px 28px -18px rgba(0,0,0,.35)}h2,.pack-box h2{margin:0 0 1rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;background:#111;color:#fff;display:inline-block;padding:.25rem .7rem}h3{font-weight:500;color:#111}.tag{background:transparent;color:#111;border:1px solid #111;border-radius:0}.schedule{border:0;padding:0}.schedule li{border-bottom:1px solid #e3e3e0;padding:.35rem 0}.time{font-weight:400;color:#666}.share-btn{background:#111;border-radius:0;text-transform:uppercase;letter-spacing:.15em;font-size:.8rem}.share-btn:hover{background:#444}"
+   }
+  ]
+ },
+ {
+  "words": "Give it the smooth finish of polished jade",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Polished green jade",
+    "see": "Rich jade-green header and buttons with a glassy highlight, pale green surfaces, rounded corners and elegant serif headings.",
+    "css": "body{background:#e8f3ec;color:#153328} header{background:radial-gradient(ellipse at 20% -40%,#7fc8a4 0,transparent 55%),linear-gradient(160deg,#1f7a57,#0d4a35 60%,#166347);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(13,74,53,.25)} nav a{color:#e3f4ea} .hero{background:radial-gradient(ellipse at 80% 0,#fff 0,transparent 50%),linear-gradient(135deg,#d5ede0,#b4dcc6 55%,#d9efe3);border-color:#a5cfba} h1,h2,h3,.brand{font-family:Georgia,'Times New Roman',serif} .hero h1,h2{color:#0d4a35} .hero p{color:#234a3a} .btn{background:linear-gradient(180deg,#2c8a64,#176044 50%,#0f4e37);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 12px rgba(15,78,55,.3)} .btn:hover{background:#0d4a35} .box,form,table{background:linear-gradient(155deg,#fff,#f0f9f4 60%,#dff0e7);border:1px solid #bcdccb;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(20,90,62,.12)} .box,form{border-radius:18px} table{border-collapse:separate;border-spacing:0;border-radius:18px;overflow:hidden} th{background:#cde7d9} th,td{border-color:#cfe5da} .step-num{color:#176044} .quote{color:#1f4233} .author,footer{color:#47655a} input,textarea{border-color:#a5cfba;border-radius:10px;background:#fff} footer{border-color:#bcdccb}"
+   },
+   {
+    "name": "Imperial carved jade",
+    "see": "A dark, deep-green page like a museum display, with glossy jade panels, thin gold edges and classic serif type.",
+    "css": "body{background:#07221a;color:#e6f2ea} header{background:#041711;border-bottom:1px solid #c9a75c} .brand{color:#e4c983} nav a{color:#cfe3d8} .hero{background:radial-gradient(ellipse at 75% 10%,#3f9a74 0,transparent 55%),linear-gradient(140deg,#14573f,#0a3527);border-bottom:1px solid #c9a75c} h1,h2,h3,.brand{font-family:Palatino,'Palatino Linotype','Book Antiqua',serif;letter-spacing:.02em} .hero h1,h2{color:#f0dca6} .hero p,.quote{color:#e0eee6} .btn{background:linear-gradient(180deg,#ecd593,#c29c4c);color:#10281e;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)} .btn:hover{background:#f0dca6} .box,form,table{background:linear-gradient(150deg,#1a614a,#0f4432 45%,#0b3628);border:1px solid #a88b4a;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 26px rgba(0,0,0,.4)} .box,form{border-radius:4px} th{background:#08291e;color:#f0dca6} th,td{border-color:#2f6b55} .step-num{color:#e4c983} .author,footer{color:#a9c7b8} input,textarea{background:#062018;color:#eef7f1;border-color:#4c8a70;border-radius:3px} input::placeholder,textarea::placeholder{color:#8fb3a1} footer{border-color:#a88b4a}"
+   },
+   {
+    "name": "White celadon jade",
+    "see": "A calm, milky pale-jade page with pebble-smooth shapes, soft shadows, muted sage accents and light rounded type.",
+    "css": "body{background:#f1f5ee;color:#34443b;font-family:'Avenir Next',Nunito,system-ui,sans-serif} header{background:linear-gradient(180deg,#fbfdf9,#e3ede2);box-shadow:0 2px 16px rgba(90,125,100,.14)} .brand{color:#3d604e} nav a{color:#4d6457} nav a:hover{color:#1f3a2c} .hero{background:radial-gradient(ellipse at 15% 0,#fff 0,transparent 60%),linear-gradient(120deg,#e6efe3,#cfe0d1 60%,#e9f1e6);border:0} h1,h2,h3{font-weight:500;letter-spacing:.01em} .hero h1,h2{color:#2f4f3f} .hero p{color:#46594e} .btn{background:#4f7660;border-radius:999px;padding:12px 28px;box-shadow:inset 0 2px 3px rgba(255,255,255,.3),0 6px 16px rgba(79,118,96,.25)} .btn:hover{background:#3d604e} .box,form,table{background:linear-gradient(145deg,#fff,#f4f8f1);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 30px rgba(90,125,100,.14)} .box,form{border-radius:30px;padding:26px} table{border-collapse:separate;border-spacing:0;border-radius:26px;overflow:hidden} th{background:#e2ecdf} th,td{border-color:#e2eadf} .step-num{color:#4f7660} .quote{color:#3d5046} .author,footer{color:#5b6e62} input,textarea{border-color:#c5d5c6;border-radius:16px;background:#fbfdfa} footer{border-color:#d8e3d6}"
+   }
+  ]
+ },
+ {
+  "words": "Give it the deep stillness of outer space",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Deep Field",
+    "see": "A near-black sky scattered with faint, motionless stars, pale serif headings and lots of quiet room.",
+    "css": "body{background-color:#05070d;color:#d9dde8;background-image:radial-gradient(1px 1px at 20px 30px,#fff9,transparent),radial-gradient(1px 1px at 140px 90px,#fff5,transparent),radial-gradient(1.5px 1.5px at 90px 170px,#cdd8ff66,transparent);background-size:230px 210px,310px 270px,410px 370px} .site-header,.hero{border-color:#1b2133} .nav a,.nav a:hover{color:#aab2c8} .dates,.card p,.quote-box cite{color:#8d96b0} h1,h2{font-weight:400;letter-spacing:.03em;color:#eef0f7} section{padding:56px 0} .intro{color:#bcc3d6} .card,table{background:#0b0f1a;border-color:#1b2133} th{background:#111728} th,td{border-color:#1b2133} .quote-box{background:#0b0f1a;border-left:1px solid #8d96b0} .btn{background:transparent;border:1px solid #8d96b0;color:#eef0f7;border-radius:999px} .btn:hover{background:#161d30}"
+   },
+   {
+    "name": "Lunar Silence",
+    "see": "Airless grey moon surfaces under a black sky, with hard square edges and widely spaced capital headings.",
+    "css": "body{background:#000;color:#d6d6d4;font-family:system-ui,sans-serif} .site-header,.hero{border-color:#333} .nav a,.nav a:hover{color:#bbb} .dates,.card p,.quote-box cite{color:#999} h1,h2{font-family:system-ui,sans-serif;font-weight:200;text-transform:uppercase;letter-spacing:.16em} h1{font-size:2rem} .intro{color:#bdbdbb} .card,table,.quote-box{background:#161616;border:1px solid #2e2e2e;border-radius:0} th{background:#222} th,td{border-color:#2e2e2e} .btn{background:#e4e4e1;color:#000;border-radius:0;text-transform:uppercase;letter-spacing:.14em} .btn:hover{background:#fff}"
+   },
+   {
+    "name": "Nebula Drift",
+    "see": "Deep indigo with soft violet and teal clouds of light, rounded translucent panels and a gentle glow.",
+    "css": "body{background:#0c0a1f radial-gradient(ellipse at 12% 8%,#3b216655,transparent 55%),radial-gradient(ellipse at 90% 60%,#0f4f6655,transparent 55%);background-color:#0c0a1f;color:#e4e0f5} .site-header,.hero{border-color:#ffffff1f} .nav a,.nav a:hover{color:#c4bde3} .dates,.card p,.quote-box cite{color:#a79fd0} h1,h2{font-family:\"Avenir Next\",Futura,system-ui,sans-serif;font-weight:300} .intro{color:#cbc6e6} .card,table,.quote-box{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px} table{border-collapse:separate;border-spacing:0;overflow:hidden} th{background:#ffffff12} th,td{border-color:#ffffff1a} .btn{background:#6a55c2;border-radius:999px;box-shadow:0 0 28px #6a55c280} .btn:hover{background:#5a47ab}"
+   }
+  ]
+ },
+ {
+  "words": "Make the colors bleed gently like tie-dye fabric",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Summer Camp Spiral",
+    "see": "Soft pink, turquoise, yellow and violet dye blooms bleed into each other behind a cream card, with rounded headings and pill-shaped tags.",
+    "css": "body{font-family:ui-rounded,'Nunito',system-ui,sans-serif;background:radial-gradient(circle at 10% 8%,#f9a8d4 0,transparent 32rem),radial-gradient(circle at 92% 18%,#67e8f9 0,transparent 34rem),radial-gradient(circle at 15% 55%,#fde68a 0,transparent 30rem),radial-gradient(circle at 88% 70%,#c4b5fd 0,transparent 34rem),radial-gradient(circle at 35% 95%,#86efac 0,transparent 30rem),#fff7ed;color:#3b2352}.container{background:rgba(255,253,248,.86);border:0;border-radius:32px;box-shadow:0 0 60px 18px rgba(255,253,248,.7)}h1,h2{color:#7e22ce}h3{color:#be185d}.intro{color:#5b4670}.time{color:#3b2352}.tag{background:radial-gradient(circle,#fbcfe8,#ddd6fe);color:#581c87}.schedule{border-left:4px solid transparent;border-image:linear-gradient(#f472b6,#a78bfa,#22d3ee) 1}.pack-box{border:0;border-radius:24px;background:radial-gradient(circle at 0 0,#fbcfe8,transparent 65%),radial-gradient(circle at 100% 100%,#a5f3fc,transparent 65%),#fef9c3}.total-row td{border-top-color:#a855f7}.share-btn{background:linear-gradient(100deg,#be185d,#7e22ce,#0e7490);border-radius:999px}.share-btn:hover{background:#7e22ce}"
+   },
+   {
+    "name": "Indigo Shibori",
+    "see": "Hand-dyed indigo cloth with pale, feathered rings bleeding through, an off-white cotton card, serif headings and stitched dashed lines.",
+    "css": "body{background:radial-gradient(circle at 12% 15%,transparent 3rem,rgba(219,234,254,.55) 5rem,transparent 9rem),radial-gradient(circle at 90% 40%,transparent 5rem,rgba(191,219,254,.5) 8rem,transparent 14rem),radial-gradient(circle at 8% 80%,transparent 4rem,rgba(219,234,254,.45) 7rem,transparent 12rem),radial-gradient(circle at 70% 5%,#3b5fa8,transparent 30rem),#1e2f5c;color:#1e2a4a}.container{background:#f7f4ec;border:0;border-radius:4px;box-shadow:0 0 30px 14px rgba(247,244,236,.45)}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;color:#1e3a8a}.intro{color:#475a80}.tag{background:#1e3a8a;color:#f7f4ec;border-radius:2px}.schedule{border-left:2px dashed #3b5fa8}.time{color:#1e3a8a}.pack-box{background:radial-gradient(ellipse at 100% 0,#bfd0ee,transparent 70%),#e8ecf4;border:2px dashed #3b5fa8;border-radius:4px}th,td{border-bottom:1px dashed #9fb0d3}.total-row td{border-top:2px solid #1e3a8a;border-bottom:none}.share-btn{background:#1e3a8a;border-radius:3px}.share-btn:hover{background:#172554}"
+   },
+   {
+    "name": "Sea-Glass Ice Dye",
+    "see": "Pale watery washes of seafoam, fog blue and sunset coral seep across the whole card like ice-dyed linen, with airy serif headings and no hard edges.",
+    "css": "body{background:linear-gradient(160deg,#cfe8e2,#dbe4f3 50%,#f6d5cb);color:#24404a}.container{border:0;border-radius:18px;background:radial-gradient(ellipse at 0 0,rgba(153,214,200,.55),transparent 40%),radial-gradient(ellipse at 100% 22%,rgba(165,190,235,.5),transparent 38%),radial-gradient(ellipse at 0 58%,rgba(247,184,165,.4),transparent 36%),radial-gradient(ellipse at 100% 85%,rgba(153,214,200,.45),transparent 38%),#fdfcf9}h1,h2,h3{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-weight:500;color:#1f5560}.intro{color:#47636b}.tag{background:rgba(255,255,255,.65);color:#1f5560}.schedule{border-left:3px solid #9fd0c6}.time{color:#1f5560}.pack-box{border:0;border-radius:60px 18px 60px 18px;background:radial-gradient(circle at 15% 20%,rgba(247,184,165,.5),transparent 60%),radial-gradient(circle at 85% 80%,rgba(165,190,235,.55),transparent 60%),rgba(255,255,255,.6)}th,td{border-bottom-color:rgba(31,85,96,.18)}.total-row td{border-top-color:#1f5560}.share-btn{background:#1f6f78;border-radius:999px}.share-btn:hover{background:#1f5560}"
+   }
+  ]
+ },
+ {
+  "words": "Can it have the gleam of polished chrome?",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Showroom Chrome",
+    "see": "Mirror-bright silver bands with a sharp horizon line, like a new handlebar under shop lights, on buttons, header and headings.",
+    "css": "body{background:linear-gradient(180deg,#eef1f4,#cfd5dc);color:#1b222c} header{background:linear-gradient(180deg,#fdfdfe 0%,#c3cad3 45%,#6f7986 50%,#aeb7c2 75%,#e9edf1 100%);border-bottom:1px solid #5b6470} .brand,nav a,nav a:hover{color:#0f141b;text-shadow:0 1px 0 #fff} .hero{background:linear-gradient(115deg,#d9dee4 0%,#fff 30%,#b9c1cb 48%,#f7f9fb 62%,#cdd3da 100%)} h1,h2{font-family:'Avenir Next',Montserrat,system-ui,sans-serif;font-weight:800;color:#232b36} .btn{background:linear-gradient(180deg,#fff 0%,#cbd2da 48%,#7d8794 52%,#c9d0d8 85%,#f4f6f8 100%);color:#0f141b;border:1px solid #5b6470;border-radius:999px;text-shadow:0 1px 0 #fff;box-shadow:inset 0 1px 0 #fff,0 3px 8px #0003} .btn:hover{background:linear-gradient(180deg,#fff,#dde2e8 48%,#929ba7 52%,#e3e7ec)} .box,table,form{background:linear-gradient(160deg,#fff,#e8ecf0 60%,#fff);border:1px solid #aab3be;box-shadow:inset 0 1px 0 #fff,0 4px 14px #1b222c1f} th{background:linear-gradient(180deg,#f8f9fb,#c5ccd5)} .step-num{color:#4a5563} footer{border-top:1px solid #aab3be;color:#3f4854}"
+   },
+   {
+    "name": "Chopper Night",
+    "see": "A black garage where chrome lettering and pipe-like trim flash against the dark, with a warm orange reflection.",
+    "css": "body{background:#08090b;color:#d7dbe0} header{background:#000;border-bottom:4px solid;border-image:linear-gradient(90deg,#555,#fff,#777,#fff,#555) 1} .hero{background:radial-gradient(ellipse at 75% 0,#4a2a12,#0d0f12 65%);border-color:#333} h1,.hero h1,h2{font-family:Impact,'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em;background:linear-gradient(180deg,#fff 0%,#b8c4d0 45%,#3d4650 52%,#c98a52 70%,#fff1de 100%);-webkit-background-clip:text;background-clip:text;color:transparent} .hero p{color:#b9bfc7} .box,table,form{background:#121418;border:2px solid;border-image:linear-gradient(135deg,#fff,#4b525b 35%,#e8ecf0 60%,#3a4048) 1} th{background:#1d2127} th,td{border-color:#2c3138} .quote{color:#d7dbe0} .author,footer{color:#8b929c} footer{border-color:#2c3138} input,textarea{background:#08090b;color:#fff;border-color:#59616c} .btn{background:linear-gradient(180deg,#fff,#aeb6c0 48%,#4c545f 52%,#d5dae0);color:#0a0b0d;border-radius:2px;text-transform:uppercase;text-shadow:0 1px 0 #fff8} .btn:hover{background:linear-gradient(180deg,#fff,#ffd2a1 48%,#a85a14 52%,#ffc27a)} .step-num{color:#f59e42}"
+   },
+   {
+    "name": "1950s Cruiser",
+    "see": "Cream paint and cherry red with rounded chrome trim, like a restored vintage bicycle or a diner.",
+    "css": "body{background:#f7efdc;color:#33231f} header{background:#a61b29;border-bottom:8px solid #cfd5dc;box-shadow:inset 0 -3px 0 #fff,0 3px 0 #6b7280} nav a{color:#fdeed3} .hero{background:#f7efdc;border-bottom:6px double #9aa3ae} h1,.hero h1,h2,.brand{font-family:'Cooper Black','Bookman Old Style',Georgia,serif} h1,.hero h1,h2{color:#8f1422} .hero p{color:#52403a} .box,table,form{background:#fffaf0;border:4px solid #c3cad3;border-radius:22px;box-shadow:0 0 0 1px #6b7280,inset 0 0 0 2px #fff,0 6px 14px #5a2a1a26} table{border-collapse:separate;border-spacing:0;overflow:hidden} th{background:#bfe0da} .btn{background:linear-gradient(180deg,#e2495a,#a61b29 55%,#86101d);border:3px solid #d5dbe2;border-radius:999px;box-shadow:0 0 0 1px #6b7280,inset 0 2px 0 #ffffff80,0 4px 8px #0003} .btn:hover{background:#86101d} .step-num{color:#1f7a70}"
+   }
+  ]
+ },
+ {
+  "words": "I want it to feel bright like a yoga studio",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Morning Studio",
+    "see": "Airy white and pale oak with sage green buttons, soft rounded cards, light thin headings and lots of breathing room.",
+    "css": "body{background:#fdfcf8;color:#34403a;font-family:system-ui,-apple-system,sans-serif}.site-header,.hero{border-color:#ece6da}h1,h2{font-family:system-ui,-apple-system,sans-serif;font-weight:200;letter-spacing:.01em;color:#2f3d35}.hero{text-align:center;padding:72px 0 56px}.dates{color:#66785f}section{padding:52px 0}.btn{background:#5f7d62;border-radius:999px;padding:14px 32px}.btn:hover{background:#4d6a51}.card{background:#fff;border:0;border-radius:20px;box-shadow:0 8px 28px rgba(140,120,80,.10)}.card p{color:#6f7a70}table{border:0;border-radius:20px;overflow:hidden}th{background:#eef2e8}th,td{border-color:#eee9de}.quote-box{background:#f4efe4;border-left:0;border-radius:24px;text-align:center}"
+   },
+   {
+    "name": "Sunrise Flow",
+    "see": "A warm peach-to-cream sunrise glow with coral buttons, arched cards and rounded friendly type.",
+    "css": "body{background:linear-gradient(180deg,#ffe3d1 0,#fff6e6 420px,#fffdf8 100%);color:#4a2f2a;font-family:ui-rounded,'Nunito','Quicksand',system-ui,sans-serif}h1,h2,.card h3{font-family:ui-rounded,'Nunito','Quicksand',system-ui,sans-serif;font-weight:700}h1{font-size:2.6rem}.site-header,.hero{border-color:#f6cdb8}.dates{color:#a84a2c}.btn{background:#b94a30;border-radius:999px;font-weight:700}.btn:hover{background:#9c3c25}.card{background:#fff;border:0;border-radius:120px 120px 18px 18px;padding:48px 18px 24px;text-align:center;border-bottom:6px solid #ffb38a}.card p{color:#8a5a4c}table{border-color:#f8d9c6;border-radius:18px;overflow:hidden}th{background:#ffe0cc}th,td{border-color:#fbe6da}.quote-box{background:#ffe9b8;border-left:0;border-radius:28px}"
+   },
+   {
+    "name": "Modern Pilates Loft",
+    "see": "Crisp pure white with a fresh aqua hero block, bold clean sans headings, black pill buttons and sharp open lines.",
+    "css": "body{background:#fff;color:#10201f;font-family:'Helvetica Neue',Arial,sans-serif}h1,h2,.card h3{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800;letter-spacing:-.02em}h1{font-size:3rem;line-height:1.05}h2{font-size:1.7rem}.site-header{border-bottom:0}.hero{background:#bff1e8;border:0;border-radius:12px;padding:56px 36px}.dates{color:#10201f;font-weight:700}.btn{background:#10201f;border-radius:999px;font-weight:700}.btn:hover{background:#0b6b61}.card{background:#fff;border:0;border-top:4px solid #16b8a2;border-radius:0;padding:18px 0}.card p{color:#4b605e}table{border:0}th{background:#fff;border-bottom:2px solid #10201f}th,td{padding-left:0;border-color:#d5ece8}.quote-box{background:#f0ff9c;border-left:0;border-radius:12px}"
+   }
+  ]
+ },
+ {
+  "words": "Give it the gritty texture of dark asphalt",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Fresh Blacktop",
+    "see": "A near-black, coarse speckled road surface with a yellow centre-line dash, road-paint yellow buttons and heavy condensed headings.",
+    "css": "body{background-color:#1c1d1f;color:#e7e5e0;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .7 0 0 0 0 .7 2.4 0 0 0 -1.15'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\")} header{background:#0e0f10;border-bottom:5px dashed #facc15} .hero{background:transparent;border-color:#3a3c40} h1,h2,h3{font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em} .hero h1,h2,h3{color:#fff} .hero p,.quote,.author,footer{color:#c4c2bc} table,.box,form{background:#27292c;border-color:#45474c;border-radius:3px} th{background:#141516;color:#facc15} th,td{border-color:#45474c} .step-num{color:#facc15} .btn{background:#facc15;color:#141516;border-radius:2px} .btn:hover{background:#eab308} input,textarea{background:#17181a;color:#fff;border-color:#55575c;border-radius:2px} footer{border-color:#45474c}"
+   },
+   {
+    "name": "Worn City Street",
+    "see": "A sun-faded charcoal grey road with chunky pale gravel, chalk-white stencil-style headings, dashed chalk outlines and traffic-orange buttons.",
+    "css": "body{background-color:#43454a;color:#f1efea;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.32' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .08 0 0 0 0 .09 2.2 0 0 0 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E\")} header{background:#2b2d30;border-bottom:3px solid #f1efea} .hero{background:transparent;border-bottom:2px dashed #b9b7b1} h1,h2{font-family:'Stencil','Saira Stencil One',Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em} .hero h1,h2,h3{color:#fff} .hero p,.quote,.author,footer{color:#dedbd4} table,.box,form{background:rgba(30,31,34,.82);border:2px dashed #a8a6a0;border-radius:0} th{background:#232427;color:#fff} th,td{border-color:#5c5e63} .step-num{color:#fb923c} .btn{background:#f97316;color:#17181a;border-radius:0;text-transform:uppercase} .btn:hover{background:#fb923c} input,textarea{background:#2b2d30;color:#fff;border-color:#8b8983;border-radius:0} footer{border-color:#8b8983}"
+   },
+   {
+    "name": "Wet Night Road",
+    "see": "A blue-black rain-slicked road with fine glinting grain, amber streetlight glow, rounded panels and clean wide headings.",
+    "css": "body{background-color:#0b1017;color:#d7e0ea;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .65 0 0 0 0 .78 0 0 0 0 .95 3 0 0 0 -1.65'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E\"),radial-gradient(ellipse at 85% 0,rgba(251,146,60,.28),transparent 55%),radial-gradient(ellipse at 0 60%,rgba(56,120,200,.2),transparent 55%)} header{background:#05080c;border-bottom:1px solid #fb923c} .hero{background:transparent;border-color:#243244} h1,h2,h3{font-family:'Segoe UI',system-ui,sans-serif;font-weight:300;letter-spacing:.04em} .hero h1,h2,h3{color:#fff} .hero p,.quote,.author,footer{color:#9fb0c3} table,.box,form{background:rgba(20,30,43,.85);border-color:#2a3b50;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)} table{overflow:hidden} th{background:#101a27;color:#fdba74} th,td{border-color:#2a3b50} .step-num{color:#fdba74} .btn{background:#fb923c;color:#10151d;border-radius:999px;box-shadow:0 0 22px rgba(251,146,60,.45)} .btn:hover{background:#fdba74} input,textarea{background:#0b121c;color:#fff;border-color:#33475f} footer{border-color:#243244}"
+   }
+  ]
+ },
+ {
+  "words": "Give it the rich warmth of dark roasted espresso",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Dark Roast",
+    "see": "A deep coffee-brown page with cream text, crema-gold buttons and dates, and softly rounded dark cards.",
+    "css": "body{background:radial-gradient(ellipse at top,#3a251a 0%,#1e120c 65%) #1e120c;color:#f1e4d3}.site-header,.hero{border-color:#4a3224}.nav a,.intro,.quote-box cite{color:#d9c5ae}.nav a:hover{color:#fff4e4}.dates,.card p{color:#c99b6a}.btn{background:#c58a4e;color:#1e120c;border-radius:8px}.btn:hover{background:#dba368}.card,table{background:#2d1c13;border-color:#4a3224}.card{border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.35)}th{background:#3c271b;color:#e8c9a0}th,td{border-color:#4a3224}.quote-box{background:#2d1c13;border-left-color:#c58a4e}"
+   },
+   {
+    "name": "Café Crema",
+    "see": "A warm milk-foam page with espresso-brown text, a solid dark coffee header band and caramel accents.",
+    "css": "body{background:#f3e6d3;color:#2f1b10}.site-header{background:#3b2216;border:0;border-radius:0 0 18px 18px;padding:20px 24px}.brand{color:#f6e7d0}.nav a,.nav a:hover{color:#e9cfa9}.hero,.site-header{border-color:#d6bd9c}h1,h2{color:#3b2216}.dates,.card p{color:#8a5427}.intro,.quote-box cite{color:#4d3324}.btn{background:#6f3f1f;border-radius:999px;padding:12px 28px}.btn:hover{background:#3b2216}.card,table{background:#fbf4e8;border-color:#dcc4a3}.card{border-radius:18px;border-top:5px solid #a86a36}th{background:#3b2216;color:#f6e7d0}th,td{border-color:#dcc4a3}.quote-box{background:#e8d3b5;border-left-color:#6f3f1f;border-radius:0 18px 18px 0}"
+   },
+   {
+    "name": "Roastery Label",
+    "see": "A kraft-paper page printed in dark roast ink, with square corners, heavy rules, typewriter details and a burnt-orange button.",
+    "css": "body{background:#cdb08a;color:#24130a}.site-header{border-bottom:4px double #24130a}.hero{border-bottom:2px solid #24130a}.nav a,.nav a:hover,.intro,.quote-box cite{color:#24130a}.brand,.nav a,.dates,.card p,th,.btn,.quote-box cite{font-family:'Courier New',Courier,monospace}.dates,.card p{color:#5a2e14;font-weight:700}h1{text-transform:uppercase;font-weight:700;letter-spacing:.02em}h2{text-transform:uppercase;font-weight:700;font-size:1.15rem;letter-spacing:.1em}.btn{background:#8f3b12;border-radius:0;font-weight:700;text-transform:uppercase;box-shadow:4px 4px 0 #24130a}.btn:hover{background:#24130a}.card,table{background:#e2cbaa;border:2px solid #24130a;border-radius:0}th{background:#24130a;color:#eed9b8}th,td{border-color:#24130a}.quote-box{background:#3a2012;color:#f0ddbf;border-left:0}.quote-box cite{color:#e0bd8d}"
+   }
+  ]
+ },
+ {
+  "words": "Make it feel like a breezy rooftop terrace",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Sunlit Terrace",
+    "see": "A bright, airy daytime rooftop with pale sky fading into warm linen, white awning stripes, terracotta buttons and sage accents.",
+    "css": "body{background:linear-gradient(180deg,#bfe3f5 0,#e9f5f8 320px,#f6efe2 100%);color:#3b3a33}.container{background:#fffdf8;border:none;border-radius:20px;box-shadow:0 24px 50px -24px rgba(70,100,110,.35);padding:2.75rem}.container::before{content:'';display:block;height:14px;margin:-2.75rem -2.75rem 2rem;border-radius:20px 20px 0 0;background:repeating-linear-gradient(90deg,#c8694a 0 28px,#fbf3e6 28px 56px)}h1,h2{font-family:Georgia,'Iowan Old Style',serif;font-weight:500;color:#2f4a44}h1{font-size:2.2rem}h3{color:#a9533a}.intro{color:#66665c}.tag{background:#e4ede0;color:#47634a}.schedule{border-left:2px dashed #a9bfa0}.time{color:#2f4a44}.pack-box{background:#eef3e8;border:none;border-radius:16px}th,td{border-color:#ece3d2}.total-row td{border-top-color:#c8694a}.share-btn{background:#b4573b;border-radius:999px}.share-btn:hover{background:#96452e}"
+   },
+   {
+    "name": "Golden Hour Rooftop",
+    "see": "An evening terrace under a sunset sky, with a deep dusk-blue card, warm string-light dots and amber buttons.",
+    "css": "body{background:linear-gradient(180deg,#3b3566 0,#c96f6a 340px,#f2a96b 640px,#2b2846 100%);color:#f6eadc}.container{background:#2b2846;border:1px solid #514a73;border-radius:24px;box-shadow:0 30px 60px -20px rgba(20,12,40,.6)}.container::before{content:'';display:block;height:18px;margin-bottom:1rem;background:radial-gradient(circle,#ffd98a 0 3px,rgba(255,200,100,.35) 4px,transparent 9px) 0 0/44px 18px repeat-x}h1,h2{color:#ffe3b3;font-family:'Avenir Next',Avenir,Futura,system-ui,sans-serif;font-weight:500;letter-spacing:.02em}h3{color:#f6a98a}.intro{color:#d5c8dd}.tag{background:#453d69;color:#ffd98a}.schedule{border-color:#6a5f91}.time{color:#ffd98a}.pack-box{background:#35315a;border-color:#514a73}th,td{border-color:#4a4470}.total-row td{border-top-color:#ffd98a}.share-btn{background:#f2b25c;color:#2b2038;border-radius:999px}.share-btn:hover{background:#ffd08a}"
+   },
+   {
+    "name": "Whitewash & Cobalt",
+    "see": "A Mediterranean roof terrace with chalk-white plaster, crisp cobalt blue, arched tops and a flash of bougainvillea pink.",
+    "css": "body{background:#1f56b5;color:#1d2d52}.container{background:#fbfaf5;border:none;border-radius:180px 180px 6px 6px;padding:4.5rem 2.5rem 2.5rem;box-shadow:14px 14px 0 #163f88}h1{text-align:center;color:#1f56b5}h1,h2{font-family:Futura,'Century Gothic','Trebuchet MS',sans-serif;font-weight:500}h2{color:#1f56b5;border-bottom:3px solid #1f56b5;padding-bottom:.3rem}h3{color:#b8286e}.intro{text-align:center;color:#4a5878}.tags{justify-content:center}.tag{background:transparent;border:1.5px solid #1f56b5;color:#1f56b5;border-radius:2px}.schedule{border-left:4px solid #d6367f}.pack-box{background:#e6eefb;border:none;border-radius:40px 40px 4px 4px;padding-top:1.75rem}th,td{border-color:#cdd9ef}.total-row td{border-top:3px solid #1f56b5}.share-btn{background:#c22d72;border-radius:2px}.share-btn:hover{background:#9e205a}"
+   }
+  ]
+ },
+ {
+  "words": "Make it look bright like painted wooden toys",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Toy Blocks",
+    "see": "Glossy primary red, blue, yellow and green blocks with chunky rounded corners, solid painted edges and a friendly round typeface.",
+    "css": "body{background:#fff4d6;color:#2b2118;font-family:ui-rounded,'Nunito','Quicksand',system-ui,sans-serif} header{background:#1d5fd1;border-bottom:8px solid #123f91} nav a{color:#fff;font-weight:700} .hero{background:#ffcb1f;border-bottom:8px solid #d99a00} .hero h1{font-size:2.3rem;color:#2b2118} .hero p{color:#2b2118} .btn{background:#d92d20;border-radius:14px;box-shadow:0 6px 0 #8f1a12} .btn:hover{background:#c0261a} h2{color:#1d5fd1;font-size:1.8rem} .box,form{border:0;border-radius:18px;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 8px 0 rgba(0,0,0,.2)} .grid .box:nth-child(1){background:#ff8a7a} .grid .box:nth-child(2){background:#8fc2ff} .grid .box:nth-child(3){background:#96dc8c} .step-num,.author,.quote{color:#2b2118} table{border:4px solid #1d5fd1;box-shadow:0 8px 0 #123f91} th{background:#2f9e44;color:#fff} input,textarea{border:3px solid #1d5fd1;border-radius:12px} footer{background:#d92d20;color:#fff;border:0}"
+   },
+   {
+    "name": "Nordic Nursery",
+    "see": "Soft milk-paint colours such as tomato, teal and mustard on pale birch wood, with pill-shaped buttons and calm geometric type.",
+    "css": "body{background:#ecd9b8 repeating-linear-gradient(92deg,transparent 0 22px,rgba(140,95,45,.08) 22px 24px,transparent 24px 57px);color:#3a2e24;font-family:'Futura','Century Gothic','Jost',system-ui,sans-serif} header{background:#2f7f86} nav a{color:#fff} .hero{background:transparent;border:0} .hero h1{color:#b8432f;font-weight:600} .hero p{color:#3a2e24} .btn{background:#b8432f;border-radius:999px;box-shadow:0 3px 0 #7f2b1d} .btn:hover{background:#9d3725} h2{color:#24666c;font-weight:600} .box,form{background:#fbf4e6;border:0;border-radius:32px;box-shadow:0 4px 0 #c9a976} .grid .box:nth-child(1){border-top:14px solid #b8432f} .grid .box:nth-child(2){border-top:14px solid #e0a526} .grid .box:nth-child(3){border-top:14px solid #2f7f86} table{background:#fbf4e6;border:0;box-shadow:0 4px 0 #c9a976} th{background:#e0a526;color:#3a2e24} input,textarea{border:2px solid #c9a976;border-radius:16px;background:#fff} footer{color:#3a2e24;border-top:3px solid #c9a976}"
+   },
+   {
+    "name": "Folk-Art Workshop",
+    "see": "A hand-painted sign look with barn red, deep green and marigold, cream panels, double painted borders and old-style serif lettering.",
+    "css": "body{background:#f6e7c1;color:#2a1d14;font-family:Georgia,'Times New Roman',serif} header{background:#9e2a1f;border-bottom:6px double #f2b21b} .brand{font-size:1.5rem} nav a{color:#fff3d1} .hero{background:#1f5c45;border-bottom:6px double #f2b21b;text-align:center} .hero h1{color:#ffd45a;font-size:2.4rem} .hero p{color:#fff3d1;margin-left:auto;margin-right:auto} .btn{background:#f2b21b;color:#2a1d14;border:3px solid #2a1d14;border-radius:4px;box-shadow:4px 4px 0 #2a1d14} .btn:hover{background:#ffc843} h2{color:#9e2a1f;text-align:center} .box,form{background:#fff8e6;border:6px double #1f5c45;border-radius:4px} form{margin:0 auto} .step-num,.author{color:#9e2a1f} table{background:#fff8e6;border:6px double #9e2a1f} th{background:#1d4e89;color:#fff} th,td{border-bottom:2px solid #d9bd7a} input,textarea{border:2px solid #2a1d14;border-radius:3px} footer{background:#9e2a1f;color:#fff3d1;border-top:6px double #f2b21b}"
+   }
+  ]
+ },
+ {
+  "words": "Make it feel like a quiet desert twilight",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Dusk Over Dunes",
+    "see": "A deep indigo evening sky fading to a warm apricot horizon, with plum cards, sand-coloured text and soft serif headings.",
+    "css": "body{background:linear-gradient(180deg,#1e1b3a 0%,#4a3560 45%,#a85d6a 75%,#e0976b 100%) fixed;color:#f1e4d6}.container{background:#2a2344;border-color:#4d3f66;border-radius:18px;box-shadow:0 24px 60px rgba(15,10,35,.45)}h1,h2,.time{font-family:Georgia,'Times New Roman',serif;color:#ffd9b0}h1,h2{font-weight:400}h3{color:#d8b4d0}.intro{color:#cdbfd6}.tag{background:#43355f;color:#ffcfa8}.schedule{border-color:#8a5f7a}.pack-box{background:#342a52;border-color:#54446f}th,td{border-color:#4d3f66}.total-row td{border-top-color:#e0976b}.share-btn{background:#e8a070;color:#231a38;border-radius:999px}.share-btn:hover{background:#f4b88c}"
+   },
+   {
+    "name": "Pale Sand, First Star",
+    "see": "A hushed, light page in sand and faded lavender, with no card box, thin rules, wide spacing and airy serif headings.",
+    "css": "body{background:linear-gradient(180deg,#cfc6dc 0%,#ead9cf 40%,#e8d5bd 100%) fixed;color:#4a3f4f;line-height:1.75}.container{background:transparent;border:0;border-radius:0;padding:2rem .5rem}h1,h2,h3{font-family:'Iowan Old Style',Palatino,Georgia,serif;font-weight:400;color:#4b3a5e}h1{font-size:2.3rem}h2{margin-top:2.75rem;padding-bottom:.4rem;border-bottom:1px solid #b9a3a8}h3{font-style:italic}.intro{color:#685a6d}.tag{background:transparent;border:1px solid #a58e9e;color:#5f4a66;border-radius:2px}.schedule{border-left:1px solid #b9a3a8}.time{color:#8a4b3c}.pack-box{background:transparent;border:0;border-radius:0;padding:0}th,td{border-color:#c6b0ac}.total-row td{border-top:1px solid #4b3a5e}.share-btn{background:#5b4670;color:#f6ece2;border-radius:2px;font-weight:500}.share-btn:hover{background:#463458}"
+   },
+   {
+    "name": "Night Camp Poster",
+    "see": "A vintage national-park poster: a dark mesa-brown page, terracotta and teal blocks, square corners and spaced capital headings.",
+    "css": "body{background:#2b1d2a;color:#3a2420}.container{background:#f0d9b5;border:3px solid #b5533c;border-radius:0;box-shadow:0 0 0 8px #2b1d2a,0 0 0 10px #d98a4e}h1,h2,h3{font-family:'Futura','Century Gothic','Trebuchet MS',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#7a2f2a}h1{border-bottom:6px double #b5533c;padding-bottom:.6rem}h3{color:#1f5c63}.intro{color:#5a3d34}.tag{background:#1f5c63;color:#f6e6c8;border-radius:0;text-transform:uppercase;letter-spacing:.08em}.schedule{border-left:4px solid #d98a4e}.time{color:#9c3f2c}.pack-box{background:#b5533c;border:0;border-radius:0;color:#fff3dd}.pack-box h2{color:#fff3dd}th,td{border-color:#c99a72}.total-row td{border-top:3px solid #7a2f2a}.share-btn{background:#1f5c63;color:#f6e6c8;border-radius:0;text-transform:uppercase;letter-spacing:.12em}.share-btn:hover{background:#163f45}"
+   }
+  ]
+ },
+ {
+  "words": "Give it the crisp look of an old typewriter",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Typed Page",
+    "see": "Black typewriter letters on clean white-ivory paper, with a red ribbon accent, thin ruled lines and square corners.",
+    "css": "body{font-family:'Courier Prime','Courier New',Courier,monospace;background:#fbf9f3;color:#161514}header{background:#fbf9f3;border-bottom:3px double #161514}.brand,nav a,nav a:hover{color:#161514}.hero{background:#fbf9f3;border-bottom:1px dashed #161514}.hero h1,h2{color:#161514;text-transform:uppercase;letter-spacing:.04em}h2{text-decoration:underline;text-underline-offset:6px}.hero p,.quote,.author,footer{color:#33312e}.btn{background:#a8201a;border-radius:0;font-family:inherit;text-transform:uppercase}.btn:hover{background:#161514}table,.box,form{background:transparent;border:1px solid #161514;border-radius:0}th{background:transparent;border-bottom:2px solid #161514}th,td{border-bottom:1px dashed #6b6760}.step-num{color:#a8201a}.quote{font-style:normal}input,textarea{border:0;border-bottom:1px solid #161514;border-radius:0;background:transparent}footer{border-top:3px double #161514}"
+   },
+   {
+    "name": "Black Enamel Machine",
+    "see": "A glossy black typewriter body with cream paper sheets, chrome rules and round key-like buttons.",
+    "css": "body{font-family:'Courier Prime','Courier New',Courier,monospace;background:#1b1b1d;color:#1a1918}header{background:#0c0c0d;border-bottom:4px solid #b9bcc0}.hero{background:#f6f1e3;border-bottom:6px solid #b9bcc0}section h2{color:#f6f1e3;letter-spacing:.08em;text-transform:uppercase}table,.box,form{background:#f6f1e3;border:0;border-radius:2px;box-shadow:0 6px 0 #000}th{background:#e8e1cc}th,td{border-bottom:1px solid #bdb5a0}.btn{background:#111;color:#f6f1e3;border:3px solid #b9bcc0;border-radius:999px;box-shadow:0 4px 0 #6d7074;font-family:inherit}.btn:hover{background:#8f1d18}.step-num{color:#8f1d18}input,textarea{background:#fffdf6;border-color:#8a857a;border-radius:2px}footer{color:#c9cbce;border-top:1px solid #6d7074}"
+   },
+   {
+    "name": "Carbon-Copy Work Order",
+    "see": "A repair shop's typed job ticket: pale yellow paper, blue carbon ink, boxed form fields and a red stamped button.",
+    "css": "body{font-family:'Courier Prime','Courier New',Courier,monospace;background:#f3e9b8;color:#1f2a6b}header{background:#f3e9b8;border-bottom:2px solid #1f2a6b}.brand,nav a,nav a:hover,.hero h1,h2,.hero p,.quote,.author,footer{color:#1f2a6b}.hero{background:#f8f0c8;border-bottom:2px dashed #1f2a6b}.hero h1,h2{text-transform:uppercase}table,.box,form{background:#f8f0c8;border:2px solid #1f2a6b;border-radius:0}th{background:#1f2a6b;color:#f8f0c8}th,td{border:1px solid #1f2a6b}.btn{background:transparent;color:#b3261e;border:3px double #b3261e;border-radius:3px;font-family:inherit;text-transform:uppercase}.btn:hover{background:#b3261e;color:#f8f0c8}.step-num{color:#b3261e}input,textarea{background:transparent;border:1px solid #1f2a6b;border-radius:0}footer{border-top:2px dashed #1f2a6b}"
+   }
+  ]
+ },
+ {
+  "words": "I want it to feel like a wildflower meadow",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Summer Meadow",
+    "see": "A sunny, airy page with a soft sky fading into grass green, cards dotted with poppy, cornflower and buttercup colours, and rounded shapes.",
+    "css": "body{background:radial-gradient(circle at 12px 12px,#e8543f55 3px,transparent 4px) 0 0/97px 113px,radial-gradient(circle at 40px 60px,#f2b90c66 3px,transparent 4px) 0 0/71px 89px,linear-gradient(#dcefff,#f6f8e4 40%,#dcebb8);color:#24361f;font-family:'Trebuchet MS',system-ui,sans-serif}\nh1,h2,.brand{color:#2f5a24;font-family:ui-rounded,'Nunito','Trebuchet MS',sans-serif;font-weight:700}\n.site-header,.hero{border-color:#8fb45a}\n.btn{background:#c2331f;border-radius:999px}\n.btn:hover{background:#9e2817}\n.card{border:0;border-top:8px solid #d9422c;border-radius:22px;box-shadow:0 6px 18px #4b6b2a26}\n.card:nth-child(2){border-top-color:#4a6fd4}\n.card:nth-child(3){border-top-color:#f2b90c}\n.card:nth-child(4){border-top-color:#9a5bb8}\n.card p,.dates{color:#4d6330}\ntable{border:0;border-radius:18px;overflow:hidden}\nth{background:#cfe29c}\n.quote-box{background:#fff8d6;border-left:0;border-radius:28px}"
+   },
+   {
+    "name": "Pressed Botanical",
+    "see": "An old field journal: cream paper, faded petal colours, fine ink lines, italic serif headings and specimen-label cards.",
+    "css": "body{background:#f3ead6;color:#3b3326;font-family:'Palatino Linotype',Palatino,'Book Antiqua',serif}\nh1,h2{font-style:italic;color:#5a3f55}\n.brand,.nav a,.dates,th,.card p,.quote-box cite{font-family:'Palatino Linotype',Palatino,serif;color:#66563c}\n.site-header,.hero{border-bottom:3px double #8a7a58}\n.btn{background:#7a4b6b;border-radius:0;font-family:inherit;font-style:italic;outline:1px solid #7a4b6b;outline-offset:3px}\n.btn:hover{background:#5f3a53}\n.card{background:#fbf6e9;border:1px solid #8a7a58;border-radius:0;outline:1px solid #8a7a58;outline-offset:-6px;text-align:center;padding:28px 18px}\n.card::before{content:'❀';display:block;font-size:2rem;color:#a8606c}\n.card:nth-child(2)::before{content:'✿';color:#5f6f9e}\n.card:nth-child(3)::before{content:'✾';color:#a67c1e}\n.card:nth-child(4)::before{content:'❁';color:#6d7f4f}\ntable{background:#fbf6e9;border-color:#8a7a58}\nth{background:#e8dcbc}\nth,td{border-color:#bcae8c}\n.quote-box{background:transparent;border:0;border-block:1px solid #8a7a58;text-align:center}"
+   },
+   {
+    "name": "Wild Bloom",
+    "see": "A bold meadow at dusk: deep green background, vivid poppy, marigold and violet blocks, big modern headings and petal-shaped corners.",
+    "css": "body{background:#142a1c;color:#f6f1df;font-family:system-ui,sans-serif}\nh1,h2,.brand{font-family:'Arial Narrow','Helvetica Neue',Arial,sans-serif;font-weight:800;letter-spacing:-.01em}\nh1{font-size:3rem;color:#ffd23f}\nh2{color:#ff8fb8}\n.intro{color:#e8e4cf}\n.nav a,.nav a:hover{color:#f6f1df}\n.dates{color:#b9d96b}\n.site-header,.hero{border-color:#3d5c45}\n.btn{background:#ff5a36;color:#1c0c06;font-weight:700;border-radius:24px 2px}\n.btn:hover{background:#ff7a5c}\n.card{background:#ff6b4a;color:#1c130c;border:0;border-radius:40px 4px}\n.card:nth-child(2){background:#8fa8ff}\n.card:nth-child(3){background:#ffd23f}\n.card:nth-child(4){background:#d59bf0}\n.card p{color:#1c130c}\ntable{background:#1d3826;border-color:#3d5c45}\nth{background:#b9d96b;color:#142a1c}\nth,td{border-color:#3d5c45}\n.quote-box{background:#1d3826;border-color:#ff8fb8;border-radius:4px 48px}\n.quote-box cite{color:#d8d4bf}"
+   }
+  ]
+ },
+ {
+  "words": "Can it feel soft like tan suede?",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Brushed Suede",
+    "see": "A warm camel page with a fine napped texture, a padded tan card, rounded corners, soft shadows and a rounded typeface.",
+    "css": "body{background:#b98f66;color:#3f2a1a;font-family:ui-rounded,'Nunito',system-ui,sans-serif} .container{background:#e6cdb0;border:0;border-radius:28px;box-shadow:0 18px 40px rgba(78,48,24,.28),inset 0 0 40px rgba(150,105,65,.22)} h1,h2{color:#4a2e1b} h3{color:#6b452a} .intro{color:#5c4030} .tag{background:#d4b08c;color:#452a17} .schedule{border-left-color:#b98f66} .time{color:#5a3519} .pack-box{background:#dcbd9b;border:0;border-radius:20px;box-shadow:inset 0 2px 10px rgba(100,65,35,.2)} th,td{border-bottom-color:#c9a57f} .total-row td{border-top-color:#8a5f3c} .share-btn{background:#7a4c2a;color:#fff6ec;border-radius:999px;box-shadow:0 6px 14px rgba(78,48,24,.3)} .share-btn:hover{background:#623b1f}",
+    "knobs": {
+     "grain": 0.7
+    }
+   },
+   {
+    "name": "Stitched Desert Boot",
+    "see": "Deeper tobacco tan with cream stitching around the boxes, classic serif headings and squarer corners, like a well-made leather boot.",
+    "css": "body{background:#6f4a2f;color:#2f1e11} .container{background:#c89f74;border:2px dashed #f6e6cf;border-radius:10px;box-shadow:0 0 0 10px #c89f74,0 16px 36px 10px rgba(35,20,8,.4)} h1,h2,h3{font-family:Georgia,'Iowan Old Style',serif;color:#2f1a0b} h2{border-bottom:2px dashed #7d5433;padding-bottom:.3rem} .intro{color:#3f2918} .tag{background:transparent;color:#2f1a0b;border:1px dashed #5c3a20;border-radius:4px} .schedule{border-left:2px dashed #7d5433} .time{color:#2f1a0b} .pack-box{background:#d6b38c;border:2px dashed #7d5433;border-radius:6px} th,td{border-bottom:1px dashed #8d633f} .total-row td{border-top:2px solid #4a2d17;border-bottom:none} .share-btn{background:#4a2d17;color:#f9ecd9;border:2px dashed #d6b38c;border-radius:6px} .share-btn:hover{background:#35200f}",
+    "knobs": {
+     "grain": 0.5
+    }
+   },
+   {
+    "name": "Pale Fawn",
+    "see": "A light, airy oat and fawn page with no borders, thin wide-spaced headings and pill shapes, like a quiet boutique.",
+    "css": "body{background:#eee3d6;color:#54443a;font-family:'Avenir Next','Segoe UI',system-ui,sans-serif} .container{background:#f8f1e8;border:0;border-radius:36px;padding:3rem 2.5rem;box-shadow:0 24px 60px rgba(150,115,85,.18)} h1,h2{font-weight:300;letter-spacing:.04em;color:#7a5a43} h3{font-weight:600;color:#8a6a52} .intro{color:#6e5b4e} .tag{background:#e8d5c0;color:#654833} .schedule{border-left:6px solid #dcc3a8;border-radius:4px} .time{color:#85603f} .pack-box{background:#eaddcd;border:0;border-radius:26px} th,td{border-bottom-color:#e5d6c5} .total-row td{border-top-color:#c4a283} .share-btn{background:#8f6a4c;color:#fffaf4;border-radius:999px;padding:.85rem 2rem} .share-btn:hover{background:#76553b}",
+    "knobs": {
+     "grain": 0.3
+    }
+   }
+  ]
+ },
+ {
+  "words": "Give it the lively vibe of a boardwalk pier",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Candy-stripe midway",
+    "see": "Red-and-white awning stripes, a sunny sea-blue sky, chunky rounded lettering and ticket-booth buttons.",
+    "css": "body{background:#bfeaf5;color:#14284b;padding-top:22px}body::before{content:'';position:fixed;top:0;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#d7263d 0 32px,#fff 32px 64px);z-index:2}.site-header{border-bottom:4px dashed #14284b}.brand,h1,h2,.card h3{font-family:ui-rounded,'Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-weight:800}.brand,.nav a,.nav a:hover{color:#14284b}.hero{border-bottom:0}h1{font-size:2.6rem;color:#b5152b}.dates{display:inline-block;background:#ffd23f;color:#14284b;padding:4px 14px;border-radius:99px;font-weight:700}.btn{background:#d7263d;border:3px solid #14284b;border-radius:99px;box-shadow:0 5px 0 #14284b;font-weight:800}.btn:hover{background:#b5152b}.intro{color:#14284b}.card{background:#fff;border:3px solid #14284b;border-top:14px solid #d7263d;border-radius:18px;box-shadow:5px 5px 0 #14284b}.card:nth-child(even){border-top-color:#087e8b}.card p,.quote-box cite{color:#14284b}table{border:3px solid #14284b}th{background:#ffd23f}td{border-bottom:2px dashed #9bb8c9}.quote-box{background:#fff4c2;border:3px solid #14284b;border-radius:18px}"
+   },
+   {
+    "name": "Neon pier at night",
+    "see": "A dusk-to-navy sky with a string of bulbs, glowing pink and aqua signs and tall condensed headings.",
+    "css": "body{background:#12103a linear-gradient(#3b1c5a,#12103a 600px) no-repeat;color:#fdf6ff}.site-header{border-bottom:10px dotted #ffd766}.brand{color:#ffd766}.nav a,.nav a:hover{color:#7ef3ee}.hero{border-bottom:10px dotted #ffd766}h1,h2{font-family:Impact,'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em}h1{font-size:2.7rem;color:#fff;text-shadow:0 0 6px #ff4fa3,0 0 22px #ff4fa3}h2{color:#7ef3ee;text-shadow:0 0 12px #19c9c3}.dates{color:#ffd766}.btn{background:#ff4fa3;color:#1a0b2e;font-weight:800;border-radius:99px;box-shadow:0 0 20px #ff4fa3}.btn:hover{background:#ff7dbc}.intro{color:#eadfff}.card{background:#1d1a52;border:2px solid #7ef3ee;border-radius:12px;box-shadow:0 0 14px rgba(126,243,238,.45)}.card:nth-child(even){border-color:#ff4fa3;box-shadow:0 0 14px rgba(255,79,163,.45)}.card p{color:#ffd766}table{background:#1d1a52;border:2px solid #ff4fa3}th{background:#2d2470;color:#ffd766}th,td{border-bottom-color:#453c86}.quote-box{background:#1d1a52;border-left-color:#ffd766}.quote-box cite{color:#7ef3ee}"
+   },
+   {
+    "name": "Painted plank promenade",
+    "see": "Weathered wooden boards, sun-faded teal and coral paint and stencilled signboard lettering.",
+    "css": "body{background:#d9b98c repeating-linear-gradient(0deg,transparent 0 46px,rgba(80,48,20,.28) 46px 49px);color:#33261a}.container{background:#fbf1dc;padding:0 28px 12px;border:6px solid #1f6f73;border-top:0}.site-header{border-bottom:4px solid #1f6f73}.brand,h1,h2{font-family:'Rockwell','Copperplate','Courier New',serif;font-weight:700}.brand,h2{color:#1f6f73}.nav a,.nav a:hover{color:#33261a}.hero{border-bottom:4px solid #1f6f73}h1{text-transform:uppercase;font-size:2.2rem}.dates{color:#a63d25;font-weight:700}.btn{background:#b9452b;border-radius:0;outline:2px dashed #fbf1dc;outline-offset:-6px;text-transform:uppercase;font-weight:700}.btn:hover{background:#96361f}.card{background:#1f6f73;color:#fff8e8;border:0;border-radius:0;box-shadow:4px 4px 0 #8a6238}.card:nth-child(even){background:#a63d25}.card p{color:#fff8e8}table{background:#fffaf0;border:3px solid #1f6f73}th{background:#1f6f73;color:#fff8e8}.quote-box{background:#f3dfb8;border-left:10px solid #b9452b}"
+   }
+  ]
+ },
+ {
+  "words": "Make it glow like golden hour through trees",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Sun Through Leaves",
+    "see": "Warm cream paper with soft patches of amber sunlight and leaf shade behind a glowing card, serif headings and a burnt-orange button.",
+    "css": "body{color:#3b2a14;background:radial-gradient(circle at 85% 8%,#ffd36b 0,rgba(255,211,107,0) 38%),radial-gradient(ellipse at 10% 30%,rgba(92,112,40,.35) 0,transparent 30%),radial-gradient(ellipse at 92% 70%,rgba(92,112,40,.3) 0,transparent 28%),radial-gradient(circle at 20% 85%,rgba(255,170,60,.45) 0,transparent 35%),#f7e6bd;background-attachment:fixed}\n.container{background:rgba(255,249,232,.9);border-color:#f0cf85;box-shadow:0 0 60px rgba(255,180,50,.55)}\nh1,h2,h3{font-family:Georgia,'Palatino Linotype',serif;color:#6b3f0c}\n.intro{color:#6d5530}\n.time{color:#8a4b08}\n.tag{background:#ffe3a3;color:#714006}\n.schedule{border-left-color:#e9a93a}\n.pack-box{background:#fcefc9;border-color:#ebca7c}\nth,td{border-bottom-color:#ecd59c}\n.total-row td{border-top-color:#c98a1e}\n.share-btn{background:#a9540a;box-shadow:0 0 22px rgba(255,160,40,.7)}\n.share-btn:hover{background:#8a4305}"
+   },
+   {
+    "name": "Deep Forest Dusk",
+    "see": "A dark evergreen forest with shafts of gold light slanting down, pale gold text and headings that softly glow.",
+    "css": "body{color:#f3e6c4;background:linear-gradient(115deg,transparent 30%,rgba(255,190,70,.22) 38%,transparent 45%,rgba(255,190,70,.16) 55%,transparent 63%),radial-gradient(circle at 80% 0,rgba(255,176,46,.6),transparent 45%),#0f1c12;background-attachment:fixed}\n.container{background:rgba(22,38,25,.88);border-color:#5d5a2c;box-shadow:0 0 70px rgba(255,170,40,.28)}\nh1,h2,h3{font-family:Georgia,serif;color:#ffd479;text-shadow:0 0 16px rgba(255,180,50,.55)}\n.intro{color:#d5c9a4}\n.time{color:#ffc95c}\n.tag{background:#34461f;color:#ffdc8a}\n.schedule{border-left-color:#c8922f}\n.pack-box{background:#21351f;border-color:#53602f}\nth,td{border-bottom-color:#465331}\n.total-row td{border-top-color:#d9a03a}\n.share-btn{background:#ffbd45;color:#1d2410;border-radius:999px;box-shadow:0 0 26px rgba(255,189,69,.65)}\n.share-btn:hover{background:#ffd174}"
+   },
+   {
+    "name": "70s Film Haze",
+    "see": "A hazy vintage photo feel, with an orange light leak fading into olive, rounded type, pill shapes and no hard lines.",
+    "css": "body{color:#4a2c17;background:linear-gradient(160deg,#ff9a4a 0,#ffc66e 35%,#d9b56a 65%,#7d7a3f 100%);background-attachment:fixed}\n.container{background:#fff1d6;border:0;border-radius:32px;box-shadow:0 0 0 8px rgba(255,241,214,.35),0 0 80px 10px rgba(255,214,120,.75)}\nh1,h2,h3{font-family:ui-rounded,'Nunito','Quicksand',system-ui,sans-serif;color:#b4471a;font-weight:800}\n.intro{color:#73502f}\n.time{color:#6b6524}\n.tag{background:#6f6c2e;color:#fff3d4}\n.schedule{border-left:4px dotted #e0892f}\n.pack-box{background:#f8dca6;border:0;border-radius:24px}\nth,td{border-bottom-color:#e8c994}\n.total-row td{border-top-color:#b4471a}\n.share-btn{background:#b4471a;border-radius:999px}\n.share-btn:hover{background:#8f3612}"
+   }
+  ]
+ },
+ {
+  "words": "Make it feel brisk like an October wind",
+  "page": "museum",
+  "looks": [
+   {
+    "name": "Clear October Sky",
+    "see": "A cool, bright page with slate-blue ink, crisp sans headings, sharp corners and airy spacing, like a cold clear morning.",
+    "css": "body{background:#eef3f6;color:#17232e} h1,h2{font-family:system-ui,-apple-system,sans-serif;letter-spacing:-0.02em;font-weight:600} .site-header,.hero{border-color:#b9c9d4} .nav a,.intro,.quote-box cite{color:#33495a} .dates,.card p{color:#4a6a80} .btn{background:#1f5673;border-radius:1px} .btn:hover{background:#163f55} section{padding:44px 0} .card{border:0;border-top:3px solid #1f5673;border-radius:0} table,th,td{border-color:#cddae3} th{background:#dde8ee} .quote-box{background:#dde8ee;border-color:#1f5673}"
+   },
+   {
+    "name": "Windblown Leaves",
+    "see": "Warm paper with rust and ochre colours, italic serif headings that lean as if pushed by a gust, and leaf-shaped corners.",
+    "css": "body{background:#f6eddc;color:#2e1f14} h1,h2{font-style:italic;letter-spacing:-0.01em} .site-header,.hero{border-color:#d3b98f} .dates,.card p{color:#8a4b1c} .btn{background:#a4431c;border-radius:18px 2px 18px 2px} .btn:hover{background:#833416} .card{background:#fffaf0;border-color:#dcc399;border-radius:22px 2px 22px 2px} .card:nth-child(odd){border-top:4px solid #c07a1e} .card:nth-child(even){border-top:4px solid #a4431c} table{background:#fffaf0} th{background:#ecd9b4} .quote-box{background:#ecd9b4;border-color:#a4431c;border-radius:2px 28px 2px 28px}"
+   },
+   {
+    "name": "Storm Front Poster",
+    "see": "A dark storm-grey page with large condensed uppercase headings, pale text, an amber button and slanted edges, urgent and gusty.",
+    "css": "body{background:#1d252b;color:#e8edef} h1,h2{font-family:'Arial Narrow','Roboto Condensed',system-ui,sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:0.02em} h1{font-size:2.9rem;line-height:1.05} .site-header,.hero{border-color:#46555f} .nav a,.intro,.quote-box cite{color:#c3ced4} .nav a:hover{color:#fff} .dates{color:#f0a63a} .btn{background:#f0a63a;color:#1d252b;border-radius:0;font-weight:700;transform:skewX(-8deg)} .btn:hover{background:#ffbc5c} .card{background:#2a353d;border:0;border-left:4px solid #f0a63a;border-radius:0} .card p{color:#aab9c2} table{background:#2a353d;border-color:#46555f} th,td{border-color:#46555f} th{background:#35434d} .quote-box{background:#2a353d;border-color:#f0a63a}"
+   }
+  ]
+ },
+ {
+  "words": "I want it to feel like a red-carpet premiere",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Velvet and Gold",
+    "see": "A dark theatre with deep red velvet, gold serif headings, gold buttons and a red carpet running down the middle of the top banner.",
+    "css": "body{background:#14080a;color:#f3e9dc} header{background:#0a0405;border-bottom:2px solid #c9a24b} .brand,h1,h2,h3{font-family:Didot,'Bodoni Moda','Playfair Display',Georgia,serif;letter-spacing:.02em} .brand{color:#e6c36a} nav a{color:#e8d9c4} nav a:hover{color:#e6c36a} .hero{background:linear-gradient(90deg,transparent 18%,#c9a24b 18% 18.5%,#9f1028 18.5% 81.5%,#c9a24b 81.5% 82%,transparent 82%),repeating-linear-gradient(90deg,#3a0610 0 28px,#5c0a18 28px 48px,#3a0610 48px 70px);border-bottom:2px solid #c9a24b;text-align:center;padding:72px 0} .hero h1{color:#f6dc95;font-size:2.5rem} .hero p{color:#fff4e6;margin-left:auto;margin-right:auto} h2{color:#e6c36a;text-align:center} .btn{background:linear-gradient(#f3d98b,#c9982f);color:#2a0a0e;border-radius:2px;text-transform:uppercase;letter-spacing:.1em} .btn:hover{background:#f6dc95} table,.box,form{background:#240c11;border:1px solid #8a6d2f;border-radius:2px} th{background:#5c0a18;color:#f6dc95} th,td{border-bottom:1px solid #5a4322} .step-num{color:#e6c36a} .quote{color:#f3e9dc} .author{color:#cdb688} input,textarea{background:#14080a;color:#f3e9dc;border-color:#8a6d2f;border-radius:2px} form{margin:0 auto} footer{border-top:2px solid #c9a24b;color:#cdb688;text-align:center}"
+   },
+   {
+    "name": "Camera Flash",
+    "see": "A black-and-white press night with bright camera flashes, huge capital headlines, square edges and one bold red carpet stripe.",
+    "css": "body{background:#050505;color:#f5f5f5;font-family:'Helvetica Neue',Arial,sans-serif} header{background:#000;border-bottom:8px solid #e10621} .brand,h1,h2,h3{font-family:'Oswald','Archivo Narrow','Arial Narrow',Impact,sans-serif;text-transform:uppercase} .brand{letter-spacing:.2em} .hero{background:radial-gradient(circle at 12% 25%,#fff 0 2px,rgba(255,255,255,.35) 8px,transparent 70px),radial-gradient(circle at 88% 18%,#fff 0 3px,rgba(255,255,255,.4) 12px,transparent 110px),radial-gradient(circle at 72% 82%,#fff 0 1px,rgba(255,255,255,.25) 6px,transparent 55px),#0b0b0c;padding:80px 0;border-bottom:8px solid #e10621} .hero h1{color:#fff;font-size:3.2rem;line-height:1.05;max-width:700px} .hero p{color:#d4d4d4} h2{color:#fff;font-size:2.2rem;border-left:10px solid #e10621;padding-left:14px} .btn{background:#e10621;border-radius:0;text-transform:uppercase;letter-spacing:.14em} .btn:hover{background:#fff;color:#000} table,.box,form{background:#111113;border:1px solid #6b6b70;border-radius:0} th{background:#f5f5f5;color:#000;text-transform:uppercase} th,td{border-bottom:1px solid #333} .step-num{color:#ff4d5e;text-transform:uppercase} .quote{color:#fff} .author{color:#b8b8bd} input,textarea{background:#000;color:#fff;border-color:#6b6b70;border-radius:0} footer{border-top:8px solid #e10621;color:#b8b8bd}"
+   },
+   {
+    "name": "Old Hollywood Marquee",
+    "see": "An ivory 1930s premiere ticket with a red theatre marquee ringed in light bulbs, double gold frames and rounded buttons.",
+    "css": "body{background:#fbf3e2;color:#2b1a14} header{background:#8e1220;border-bottom:4px double #e2b857} .brand,h1,h2,h3{font-family:'Limelight','Poiret One',Futura,'Century Gothic',sans-serif;letter-spacing:.08em} .brand{color:#ffe7a8} nav a{color:#fbe9d0} .hero{background:radial-gradient(circle,#fff6c9 0 4px,#f0b83c 5px,transparent 7px) 0 6px/28px 16px repeat-x,radial-gradient(circle,#fff6c9 0 4px,#f0b83c 5px,transparent 7px) 0 calc(100% - 6px)/28px 16px repeat-x,#a81728;text-align:center;padding:64px 0;border-bottom:6px double #b8892e} .hero h1{color:#ffe7a8;text-transform:uppercase} .hero p{color:#fff5e4;margin-left:auto;margin-right:auto} h2{color:#8e1220;text-align:center;text-transform:uppercase} .btn{background:#8e1220;color:#ffe7a8;border:2px solid #e2b857;border-radius:999px;letter-spacing:.06em} .btn:hover{background:#6d0c18} table,.box,form{background:#fffaf0;border:4px double #b8892e;border-radius:14px} table{border-collapse:separate;border-spacing:0;overflow:hidden} th{background:#f3e2b8;color:#6d0c18} th,td{border-bottom:1px solid #dcc58c} .box{text-align:center} .step-num{color:#8e1220} form{margin:0 auto} footer{background:#8e1220;color:#fbe9d0;border-top:4px double #e2b857;text-align:center}"
+   }
+  ]
+ },
+ {
+  "words": "Can it feel grounded like dark garden soil?",
+  "page": "trip",
+  "looks": [
+   {
+    "name": "Turned Earth",
+    "see": "A deep, crumbly brown-black page with warm cream text, sprout-green accents, soft corners and a fine grain like freshly dug soil.",
+    "css": "body{background-color:#1c130d;background-image:radial-gradient(#3a281b 1px,transparent 1.5px),radial-gradient(#0e0906 1px,transparent 1.5px);background-size:9px 9px,13px 13px;color:#eadfce}.container{background:#2a1d14;border-color:#46321f;border-radius:14px}h1,h2{color:#f5ead8;font-family:Georgia,serif}h3{color:#a9c47f}.intro{color:#c9b8a2}.tag{background:#3d2c1d;color:#cfe0a8}.schedule{border-left-color:#6f8a47}.time{color:#e0b37a}.pack-box{background:#1f150e;border-color:#46321f}th,td{border-bottom-color:#46321f}.total-row td{border-top-color:#8a6a48}.share-btn{background:#8fae5d;color:#1c130d}.share-btn:hover{background:#a9c47f}"
+   },
+   {
+    "name": "Seed Packet",
+    "see": "A kraft-paper card on a dark soil surround, with a serif heading, ruled double borders, square corners and beetroot-red accents, like a vintage seed packet.",
+    "css": "body{background:#2b1c12;color:#34231a;font-family:Georgia,'Times New Roman',serif}.container{background:#e6d5b4;border:6px double #5a3d28;border-radius:2px}h1{color:#3a2417;text-align:center;text-transform:uppercase;letter-spacing:.08em;font-size:1.6rem}h2{color:#3a2417;border-bottom:2px solid #5a3d28;text-transform:uppercase;letter-spacing:.12em;font-size:1rem}h3{color:#8c2f39;font-style:italic}.intro{color:#54402f;text-align:center}.tags{justify-content:center}.tag{background:transparent;color:#3a2417;border:1px solid #5a3d28;border-radius:0}.schedule{border-left:2px dotted #8a6a48}.time{color:#3a2417}.pack-box{background:#dac59d;border:1px dashed #5a3d28;border-radius:0}th,td{border-bottom-color:#b39a73}.total-row td{border-top-color:#3a2417}.share-btn{background:#8c2f39;color:#f6ead2;border-radius:0;text-transform:uppercase;letter-spacing:.1em}.share-btn:hover{background:#6e222c}"
+   },
+   {
+    "name": "Soil Layers",
+    "see": "Bold flat bands of brown stacked like a cut through the ground, from mossy topsoil down to dark loam, with chunky headings and clay-orange accents.",
+    "css": "body{background:#140e0a;color:#f0e6da}.container{background:#3b2a1e;border:0;border-top:14px solid #6b7f3a;border-radius:0}h1,h2,h3{font-family:'Arial Black',system-ui,sans-serif;color:#fff4e6}h3{color:#e59a62}.intro{color:#d8c6b2}.tag{background:#1f150e;color:#f0c9a0;border-radius:3px}section{background:#2e2017;margin:1.25rem -2rem 0;padding:.25rem 2rem 1.5rem}.schedule{border-left:6px solid #b5653a}.time{color:#f0c9a0}.pack-box{background:#22170f;border:0;border-radius:0}section:last-of-type{background:#1a110b}th,td{border-bottom-color:#4a3526}.total-row td{border-top:4px solid #b5653a}.share-btn{background:#c8703f;color:#140e0a;border-radius:4px}.share-btn:hover{background:#e59a62}"
+   }
+  ]
+ },
+ {
+  "words": "Give it the look of a classic train ticket",
+  "page": "repair",
+  "looks": [
+   {
+    "name": "Pasteboard ticket",
+    "see": "Small stiff buff cards like old station-window tickets, with black letterpress capitals, double-ruled frames and red serial numbers.",
+    "css": "body{background:#4a3b2c;color:#1d1a14;font-family:'Courier Prime','Courier New',monospace} header{background:#d9b877;border-bottom:4px double #1d1a14} .brand,nav a,nav a:hover{color:#1d1a14} .brand,h1,h2,h3,th,.btn,nav a{font-family:'Oswald','Roboto Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.08em} .hero{background:#e8cd93;border:0;text-align:center} .hero h1,h2{color:#1d1a14} .hero p{color:#1d1a14;margin-left:auto;margin-right:auto} section .container{background:#e8cd93;border-radius:4px;padding:24px;outline:3px double #1d1a14;outline-offset:-10px;box-shadow:0 4px 10px #0006;max-width:860px} .box,table,form{background:#f1ddae;border:1px solid #1d1a14;border-radius:0} th{background:#d9b877} th,td{border-bottom:1px solid #1d1a14} .step-num{color:#a8231b;letter-spacing:.2em} .step-num::before{content:'№ '} .author{color:#5c4a2e} .btn{background:#1d1a14;color:#f1ddae;border-radius:0} .btn:hover{background:#a8231b} input,textarea{background:#fbf0d2;border:1px solid #1d1a14;border-radius:0} footer{background:#d9b877;color:#1d1a14;border-top:4px double #1d1a14}"
+   },
+   {
+    "name": "Tear-off stub",
+    "see": "Cream paper tickets with punched side notches, dashed tear lines, deep railway green and vintage serif lettering.",
+    "css": "body{background:#1f4d3f;color:#22312c;font-family:Georgia,'Times New Roman',serif} header{background:#163a2f;border-bottom:3px dashed #f4ead2} .brand{color:#f4ead2;font-variant:small-caps;letter-spacing:.06em} nav a{color:#f4ead2} .hero{background:#1f4d3f;border:0} .hero .container{background:radial-gradient(circle at 0 50%,#1f4d3f 22px,#0000 23px),radial-gradient(circle at 100% 50%,#1f4d3f 22px,#0000 23px),#f4ead2;padding:36px 48px;border-radius:10px} .hero h1,h2{color:#8c2f22;font-variant:small-caps} section .container{background:radial-gradient(circle at 0 50%,#1f4d3f 18px,#0000 19px),radial-gradient(circle at 100% 50%,#1f4d3f 18px,#0000 19px),#f4ead2;padding:28px 40px;border-radius:10px} section{padding:14px 0} h2{border-bottom:2px dashed #8c2f22;padding-bottom:10px} table,.box,form{background:#fbf5e4;border:2px solid #1f4d3f;border-radius:4px} th{background:#1f4d3f;color:#f4ead2} th,td{border-bottom:1px dashed #9a8f72} .box{border-left:6px dashed #1f4d3f} .step-num{color:#8c2f22} .btn{background:#8c2f22;border-radius:4px;outline:1px dashed #f4ead2;outline-offset:-5px} .btn:hover{background:#6f2218} footer{color:#f4ead2;border-top:3px dashed #f4ead2}"
+   },
+   {
+    "name": "Orange-band rail card",
+    "see": "Pale printed card tickets with bright orange bands top and bottom, a brown magnetic stripe and dot-matrix style type, like 1980s rail tickets.",
+    "css": "body{background:#d8d6cf;color:#111;font-family:'IBM Plex Mono',Consolas,Menlo,monospace} header{background:#f28c28;border-bottom:14px solid #3b2a22} .brand,nav a,nav a:hover{color:#111;text-transform:uppercase} .hero{background:#f3ead3;border-bottom:18px solid #f28c28} .hero h1,h2,h3{color:#111;text-transform:uppercase;letter-spacing:.04em} .hero p{color:#222} section .container{background:#f3ead3;border-top:18px solid #f28c28;border-bottom:18px solid #f28c28;border-radius:14px;padding:20px 24px;max-width:860px} section{padding:14px 0} table,.box,form{background:transparent;border:1px solid #b9a98a;border-radius:8px} th{background:#f7c58c;text-transform:uppercase} th,td{border-bottom:1px dotted #6b6256} .step-num{color:#a14f00;text-transform:uppercase} .quote{font-style:normal} .btn{background:#111;border-radius:4px;text-transform:uppercase} .btn:hover{background:#3b2a22} input,textarea{background:#fffaf0;border-color:#8c806a} footer{background:#f28c28;color:#111;border-top:14px solid #3b2a22}"
+   }
+  ]
+ }
+]

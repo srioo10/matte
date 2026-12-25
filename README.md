@@ -97,7 +97,7 @@ I wrote the test and its goals down before I ran it, then ran it once. A second 
 
 - **On average it's a tie.** matte ended 0.83 away from the picture, four rounds of prompting 0.84. Two rounds were just as good (0.78) and cost about the same as matte. So it's a nicer way to say what you mean, but I can't say it gets you closer.
 - **The false alarms are fixed.** matte mixed up tabs and links that look alike. After the fix it stayed quiet on 79 of 80 pages it had never seen, and still caught all 80 wrong values.
-- **Closer helps, but less than I hoped.** I've tested it three times, each time on new pages and requests. Six taps got 5%, then 12%, then 8% closer to the picture. The third test failed: I had asked for 14%, and the cards Closer picked were no better than random ones. Being able to say what you like about a card did help, it beat tapping whole cards.
+- **Closer helps, but not because it's clever.** I've tested it four times, each time on new pages and requests. Six taps got 5%, 12%, 8% and in the last test 16% closer to the picture, in 27 of 30 cases. That last test still failed one of its four goals: the cards Closer picks did hardly better than random ones. What helps is the tapping, and being able to say what you like about a card.
 - **No real person has done these tests yet**, and the iPad part has only seen a simulated Pencil.
 
 The details are in [DESIGN.md](DESIGN.md).
