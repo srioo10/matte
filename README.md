@@ -11,17 +11,31 @@ you      click the second one, colours of the third, corners a bit rounder
 agent    puts that CSS in your project, then checks the page against it
 ```
 
-It works with any agent that speaks MCP. Node 20 or newer, nothing to install besides that.
+It works with any agent that speaks MCP. You need Node 20 or newer, nothing else.
 
-```
-claude mcp add --scope user matte -- node /path/to/matte/server.mjs
+```bash
+git clone https://github.com/srioo10/matte
+cd matte
 ```
 
-For opencode, in `opencode.jsonc`:
+Then, in that folder, run the line for your agent:
 
-```jsonc
-{ "mcp": { "servers": { "matte": { "type": "local", "command": ["node", "/path/to/matte/server.mjs"] } } } }
+| Agent | Command |
+|---|---|
+| Claude Code | `claude mcp add --scope user matte -- node "$PWD/server.mjs"` |
+| Codex | `codex mcp add matte -- node "$PWD/server.mjs"` |
+| Gemini CLI | `gemini mcp add --scope user matte node "$PWD/server.mjs"` |
+| Antigravity | `agy mcp add matte node "$PWD/server.mjs"` |
+| opencode | `opencode mcp add --global matte -- node "$PWD/server.mjs"` |
+| VS Code | `code --add-mcp "{\"name\":\"matte\",\"type\":\"stdio\",\"command\":\"node\",\"args\":[\"$PWD/server.mjs\"]}"` |
+
+Cursor has no command for it. Put this in `~/.cursor/mcp.json`, with your own path. Most other agents take the same block in their own settings file:
+
+```json
+{ "mcpServers": { "matte": { "type": "stdio", "command": "node", "args": ["/path/to/matte/server.mjs"] } } }
 ```
+
+I've run the ones for Claude Code, Antigravity and opencode. The others come from their docs.
 
 Then talk like you always do: "make the pricing page less corporate".
 
