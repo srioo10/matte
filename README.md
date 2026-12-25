@@ -67,7 +67,21 @@ If "matte" means warm paper to you, warm paper comes first next time, as strong 
 
 ## How well it works
 
-The test is in [DESIGN.md](DESIGN.md), written before the results. The part that compares it with plain prompting hasn't been run yet.
+I wrote the test and its goals down before I ran it, then ran it once. A second AI played the person: it had a picture in its head, asked for it in vague words, and we measured how close the page got.
+
+| | goal | result |
+|---|---|---|
+| At least as close as four rounds of telling the AI | 21 of 30 requests | **12 of 30, missed** |
+| Tokens, next to those four rounds | half or less | **48%** |
+| Your look comes first the next time you use that word | 80% | **100%** |
+| Notices a wrong value on the finished page | 95% | **97%** |
+| Stays quiet when the page is right | 95% | **37%, missed** |
+
+- **On average it's a tie.** matte ended 0.83 away from the picture, four rounds of prompting 0.84. Two rounds were just as good (0.78) and cost about the same as matte. So it's a nicer way to say what you mean, but I can't say it gets you closer.
+- **The false alarms are fixed.** matte mixed up tabs and links that look alike. After the fix it stayed quiet on 79 of 80 pages it had never seen, and still caught all 80 wrong values.
+- **No real person has done this test yet**, and the iPad part has only seen a simulated Pencil.
+
+The details are in [DESIGN.md](DESIGN.md).
 
 ```
 node --test tests/test.mjs  the tests, about 10 seconds

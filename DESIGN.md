@@ -79,3 +79,34 @@ Still none of the exam's pages, requests or pictures exist, and the limits stay.
 
 - **The last step shows no CSS any more.** The AI got the first rules of the finished file and thought about the rest for 2,000 to 3,800 tokens, to write an answer of about 100. On 8 saved practice prompts, leaving them out took the step from 5,132 to 3,468 tokens, and all 8 still put the file in.
 - **Practice after that, 9 requests:** at least as close as four rounds in 7, for 45% of the tokens. The same three requests were run with the old wording too: 0.602 from the picture before, 0.627 after, for 53% and 46% of the tokens. The AI now corrects what the person says a little less well, and I took that for the tokens.
+
+## The exam's result, 2026-12-25
+
+It ran once. All 30 requests got an answer on both sides, so none had to be run again. The runs are in `results/exam.json`, `exam_person.txt` and `exam_keeps.txt`.
+
+| Rule | Needed | Got |
+|---|---|---|
+| 1. At least as close as after four rounds | 21 of 30 | 12 of 30 (40%, 95% range 25% to 58%), missed |
+| 2. Tokens | at most 50% | 48% (276,026 against 576,649), passed |
+| 3. The same look comes first for the same word | 80% | 60 of 60, passed |
+| 4. Finds a wrong value | 95% | 58 of 60, passed |
+| 4. Quiet on a right page | 95% | 22 of 60, missed |
+
+Average distance from the picture, and average tokens for one request:
+
+| | distance | tokens |
+|---|---|---|
+| 1 round | 1.112 | 3,900 |
+| 2 rounds | 0.784 | 8,719 |
+| 3 rounds | 0.805 | 13,863 |
+| 4 rounds | 0.843 | 19,222 |
+| matte | 0.827 | 9,201 |
+
+- matte minus four rounds is -0.016, 95% range -0.157 to 0.108, so there is no measurable difference in either direction.
+- Two rounds of plain prompting cost about the same as matte and ended about as close. Practice didn't show that, because I only compared with round four there.
+- The last step, where the AI puts in what the person typed, takes 4,118 of the 9,201 tokens and didn't help: 0.813 before it, 0.827 after. That is the first thing to change.
+- The closest look matte could have offered was 0.721 away on average. The person mostly found it, so better looks matter more than better sliders.
+
+### Fixed after the exam
+
+Rule 4 failed because the check mixed up elements that look alike, such as tabs and links in a list, and because one kind of selector matched nothing. After the fix, on 4 new pages neither the exam nor practice had used (80 cases), it was quiet on 79 of 80 right pages (25 before the fix) and found 80 of 80 wrong values (76 before). On the exam's own pages it now gets 60 of 60 for both, but those pages were known by then, so that doesn't count as passing.
