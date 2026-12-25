@@ -221,3 +221,16 @@ Measured in the browser on the 90 requests of the earlier tests, two runs each, 
 | and bold cards first | 17.5% | 17.0% | 20.3% | 18.3% |
 
 These are practice numbers: I chose the settings while looking at these requests. The result that counts is still the second test's 12.0%, until there is a third test with new requests.
+
+## The third test of Closer, written 2026-12-25 before it exists
+
+This one is about saying what you like. Everything is made as before: 30 new requests, 3 new pages (a community garden, an online course, a bookshop order), hidden pictures by Gemini, first looks by Claude Sonnet, two made-up people with eyes that are 10% off, six taps. A tap is now one card and what you like about it.
+
+It passes if all four hold:
+
+1. After six taps the mean distance is at least 14% lower than at the start.
+2. At least 22 of the 30 requests end closer.
+3. It is at least 0.015 better than random cards, where you can also say what you like. That's a harder control than before: on practice requests such random cards are already 14% to 17% better than the start, and Closer's lead was 0.029.
+4. It is at least 0.015 better than Closer as it was, with whole cards only.
+
+`node tests/closer.mjs prepare closer3`, then `run closer3`, once, with the code of the commit that adds this text. A request that crashes is run again once, and counts as not closer if it crashes again. The result goes here, whatever it is.
