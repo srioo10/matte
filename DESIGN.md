@@ -235,7 +235,7 @@ It passes if all four hold:
 
 `node tests/closer.mjs prepare closer3`, then `run closer3`, once, with the code of the commit that adds this text. A request that crashes is run again once, and counts as not closer if it crashes again. The result goes here, whatever it is.
 
-### The result, 2026-12-26: failed
+### The result, 2026-12-25: failed
 
 It ran once and nothing crashed. The runs are in `results/closer3_result.json`.
 
