@@ -170,3 +170,26 @@ It ran once and nothing crashed. The runs are in `results/closer_result.json`.
 So Closer helps a little, and much less than practice said (17%). Nearly all of it comes from the first two taps (0.733, 0.720, 0.697), after that it stands still.
 
 Part of the reason is that there was little to win: with every knob set exactly right the distance would have been 0.644 here, and 0.50 in practice. Closer got 0.037 of those 0.089. What the knobs can't follow is mostly spacing (0.141 of the 0.644) and the background colours (0.105). These 30 requests are practice from now on.
+
+## After the failed test, 2026-12-25
+
+Looking at where the distance was left, on the 30 requests that are practice now, turned up four faults and one wrong guess of mine:
+
+- **Plain sections were invisible to matte.** Something without a background, a border or text of its own was skipped, so its padding never moved, and margins were never touched anywhere. Most of the spacing sat there, and not in boxes that have none, as I had guessed. Now "more room" reaches sections and margins. Side gutters, list indents, automatic margins and table columns stay as they are.
+- **Closer redrew what a card didn't change.** The AI's own shadow, corners and lines were replaced by matte's at every tap. Now they stay until a card really differs in them.
+- **Shadows were read too deep**, so a small one came back three times as big.
+- **On one of matte's own looks, space, title size and weight started from the page again** instead of from the look.
+- **The parts of the page were sorted while the last look was already on it.** Now that happens before any look touches it.
+
+| on practice requests | before | after |
+|---|---|---|
+| start | 0.733 | 0.724 |
+| after six taps | 0.696 | 0.639 |
+| the same with random cards | 0.720 | 0.714 |
+| with every knob set exactly right | 0.644 | 0.545 |
+
+I also fitted how much each difference counts on 1,080 cards. On pages it hadn't seen that ranked cards no better than the weights I had set by hand (0.935 against 0.936), so those stay.
+
+## The second test of Closer, written 2026-12-25 before it exists
+
+Everything is as in the first one, the three limits too: at least 10% closer after six taps, at least 20 of 30 requests closer, at least 0.03 better than random cards. New are the 30 requests, the 3 pages (a recipe, a conference, a library account) and the pictures. `node tests/closer.mjs prepare closer2`, then `run closer2`, once, with the code of the commit that adds this text. The result goes here, whatever it is.

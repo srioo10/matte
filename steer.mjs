@@ -11,11 +11,17 @@ const INK = ['page', 'card', 'ink', 'main'], MORE = ['band', 'block', 'soft', 'l
 /** From what stands on the page (colours as LCH) to a point, and back to the knobs that make it. `base`: the look the knobs go on top of. */
 export const point = n => ({ ...Object.fromEntries(MORE.filter(c => n[c]).map(c => [c, Array.isArray(n[c]) ? n[c] : lab(n[c])])), ...Object.fromEntries(INK.map(c => [c, Array.isArray(n[c]) ? n[c] : lab(n[c])])), ...Object.fromEntries(Object.keys(SHAPE).map(s => [s, n[s]])), hard: n.shadow === 'hard' || n.hard === true, font: n.font, text: n.text, wash: n.wash || 'none' });
 export function toKnobs(p, base) {
-  const k = Object.fromEntries([...INK, ...MORE].filter(c => p[c]).map(c => [c, hex(p[c])])); k.round = Math.round(p.round); k.border = Math.round(p.border * 2) / 2; k.shadow = p.depth < .06 ? 'none' : p.hard ? 'hard' : 'soft'; k.depth = +p.depth.toFixed(2);
-  k.space = +clamp(p.space / base.space, .5, 2).toFixed(2); k.size = +clamp(p.size / base.size, .6, 1.8).toFixed(2); k.weight = Math.round((p.weight - base.weight) / 100) * 100; if (p.font !== base.font) k.font = p.font; if (p.text !== base.text) k.text = p.text; if (p.wash !== base.wash) k.wash = p.wash; return k;
+  const k = Object.fromEntries([...INK, ...MORE].filter(c => p[c]).map(c => [c, hex(p[c])])); const off = (n, by) => Math.abs(p[n] - base[n]) >= by;                      // what stayed the same stays the look's own
+  if (off('round', 1)) k.round = Math.round(p.round); if (off('border', .5)) k.border = Math.round(p.border * 2) / 2; if (off('depth', .04) || p.hard !== base.hard && p.depth >= .06) { k.shadow = p.depth < .06 ? 'none' : p.hard ? 'hard' : 'soft'; k.depth = +p.depth.toFixed(2); }
+  const on = base.worn || { space: 1, size: 1, weight: 0 };                  // the look may already have turned these: go on from there
+  k.space = +clamp(on.space * p.space / base.space, .4, 2.4).toFixed(2); k.size = +clamp(on.size * p.size / base.size, .6, 1.8).toFixed(2); k.weight = Math.round((on.weight + p.weight - base.weight) / 100) * 100; if (p.font !== base.font) k.font = p.font; if (p.text !== base.text) k.text = p.text; if (p.wash !== base.wash) k.wash = p.wash; return k;
 }
 /** What stands on the page now, next to the same page with nothing on it: spacing and titles only mean something compared to that. */
-export const against = (n, n0) => point({ ...n, space: n0.pad && n.pad ? n.pad / n0.pad : 1, size: n0.head ? n.head / n0.head : 1, weight: n.bold - n0.bold });
+export const against = (n, n0) => ({ ...point({ ...n, space: roomier(n.rooms, n0.rooms), size: n0.head ? n.head / n0.head : 1, weight: n.bold - n0.bold }), worn: n.worn });
+/** How much roomier most of the page is: the middle one of all boxes and sections, where the big ones and the roomy ones count more. */
+function roomier(now, was) {
+  const l = (was || []).map(([w, size], i) => [now[i][0] / w, w * size, w]).filter(x => x[2] >= 4).sort((a, b) => a[0] - b[0]); let half = l.reduce((t, x) => t + x[1], 0) / 2; for (const [r, w] of l) if ((half -= w) <= 0) return r || 1; return 1;
+}
 /** How far apart two looks are, in about the order an eye would put them. */
 export const WEIGH = { page: 2.6, card: 1.6, ink: 1.8, main: .7, round: .8, border: .5, depth: .8, space: .6, size: .35, weight: .45, font: .35, text: 1, wash: 1.5 };
 const MOST = { round: 16, border: 3, depth: .6, space: .6, size: .4, weight: 300 };

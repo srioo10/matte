@@ -4,26 +4,31 @@ const $ = (s, r = document) => r.querySelector(s), all = (s, r = document) => [.
 const canvas = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
 const rgb = c => { if (!c || /^rgba?\([\d., ]+\)$/.test(c)) return c; canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = c; canvas.fillRect(0, 0, 1, 1); const [r, g, b, a] = canvas.getImageData(0, 0, 1, 1).data; return `rgba(${r}, ${g}, ${b}, ${a / 255})`; };
 const colours = v => v && v.replace(/(?:oklch|oklab|lch|lab|color|hsla?)\([^()]*\)/g, rgb);
-const PROPS = ['backgroundColor', 'backgroundImage', 'color', 'boxShadow', 'borderTopLeftRadius', 'borderTopWidth', 'borderTopStyle', 'borderTopColor', 'padding', 'gap', 'fontSize', 'fontWeight', 'letterSpacing', 'fontFamily', 'lineHeight', 'backdropFilter'];
+const PROPS = ['backgroundColor', 'backgroundImage', 'color', 'boxShadow', 'borderTopLeftRadius', 'borderTopWidth', 'borderTopStyle', 'borderTopColor', 'padding', 'gap', 'marginTop', 'marginBottom', 'fontSize', 'fontWeight', 'letterSpacing', 'fontFamily', 'lineHeight', 'backdropFilter'];
+/** A margin that the page leaves to the browser. It measures like any other number, but it isn't one. */
+const auto = (e, p) => { try { return String(e.computedStyleMap().get(dash(p))) === 'auto'; } catch { return !!e.parentElement && /flex|grid/.test(getComputedStyle(e.parentElement).display); } };
 const style = e => { const c = getComputedStyle(e), s = {}; for (const p of PROPS) s[p] = /olor|Image|Shadow/.test(p) ? colours(c[p]) : c[p]; if (s.gap === 'normal' || !/flex|grid/.test(c.display)) s.gap = '';
+  for (const p of ['marginTop', 'marginBottom']) if (c.display === 'inline' || auto(e, p)) s[p] = '';
   const sides = ['Top', 'Right', 'Bottom', 'Left'].map(d => [c[`border${d}Style`] === 'none' ? 0 : parseFloat(c[`border${d}Width`]) || 0, colours(c[`border${d}Color`])]).filter(([w]) => w > 0); s.lines = sides.length; s.line = sides[0]?.[1] || ''; return s; };
 const HEAD = 'h1,h2,h3,h4', BUTTON = 'button,[role=button],input[type=submit],input[type=button]', INPUT = 'input:not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select';
 
+/** Something that only makes room: a plain section, a wrapper, a list. */
+const roomy = s => [s.marginTop, s.marginBottom, ...s.padding.split(' ')].some(v => parseFloat(v) >= 4);
 /** Everything on the page that a look can touch, in groups that look the same and have the same selector. */
 function read(scope) {
   const root = scope || document.body, groups = new Map(), page = (() => { for (const e of [document.body, document.documentElement]) { const s = getComputedStyle(e), c = parse(rgb(s.backgroundColor)); if (c?.a) return c; const n = [...colours(s.backgroundImage).matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(c => c.a > .5); if (n.length) return { ...Object.fromEntries(['r', 'g', 'b'].map(v => [v, Math.round(n.reduce((t, c) => t + c[v], 0) / n.length)])), a: 1 }; } return { r: 255, g: 255, b: 255, a: 1 }; })();
   for (const e of [...(scope ? [] : [document.body]), ...(scope ? [root] : []), ...all('*', root)]) {
     if (e.closest('#matte-ui,script,style,svg,noscript,template,head') || e.offsetParent === null && e !== document.body && getComputedStyle(e).position !== 'fixed') continue;
     const s = style(e), box = e.getBoundingClientRect(), bg = parse(s.backgroundColor), filled = bg?.a > .02 || /gradient/.test(s.backgroundImage), lined = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none', shade = s.boxShadow !== 'none', own = [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim());
-    const role = e === document.body ? 'page' : e.matches(BUTTON) || e.localName === 'a' && filled && box.height < 80 ? 'button' : e.matches(INPUT) ? 'input' : e.matches(HEAD) ? 'heading' : filled || shade || lined && box.width > 60 && box.height > 30 ? 'surface' : own ? 'text' : s.gap || s.lines ? 'layout' : null;
-    if (!role) continue; s.height = box.height; s.card = role === 'surface' && box.left > 1 && box.right < innerWidth - 1 && (shade || lined && parseFloat(s.borderTopLeftRadius) >= 0 && getComputedStyle(e).borderBottomWidth !== '0px' || parseFloat(s.borderTopLeftRadius) > 0) && box.width < innerWidth * .98;
+    const role = e === document.body ? 'page' : e.matches(BUTTON) || e.localName === 'a' && filled && box.height < 80 ? 'button' : e.matches(INPUT) ? 'input' : e.matches(HEAD) ? 'heading' : filled || shade || lined && box.width > 60 && box.height > 30 ? 'surface' : own ? 'text' : s.gap || s.lines ? 'layout' : roomy(s) ? 'layout' : null;
+    if (!role) continue; s.only = role === 'layout' && !s.gap && !s.lines; s.row = e.matches('td,th,li > a,nav a,[role=tab]'); s.height = box.height; s.card = role === 'surface' && box.left > 1 && box.right < innerWidth - 1 && (shade || lined && parseFloat(s.borderTopLeftRadius) >= 0 && getComputedStyle(e).borderBottomWidth !== '0px' || parseFloat(s.borderTopLeftRadius) > 0) && box.width < innerWidth * .98;
     s.band = role === 'surface' && box.width > innerWidth * .96 && box.height < Math.max(620, innerHeight * .8) && (/^(header|footer|nav)$/.test(e.localName) || box.height < innerHeight * .8); if (!bg?.a && filled) { const n = [...s.backgroundImage.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(c => c.a > .3); if (n.length) s.fill = { ...Object.fromEntries(['r', 'g', 'b'].map(v => [v, n.reduce((t, c) => t + c[v], 0) / n.length])), a: 1 }; }
     if (role === 'heading' && own === false && !e.textContent.trim()) continue; const sel = selector(e), key = [role, sel, ...PROPS.map(p => s[p]), s.card].join('|');
     if (!groups.has(key)) groups.set(key, { role, sel, s, els: [], area: 0 }); const g = groups.get(key); g.els.push(e); g.area += Math.max(1, box.width * box.height);
   }
   return { groups: [...groups.values()], page };
 }
-let seen, sheet, tagged = [];
+let seen, sheet, worn, tagged = [];
 // A look can also be CSS the AI wrote for this very page. Then there are three layers: that CSS, the colours borrowed from another look, and what the sliders do on top.
 const layer = id => $('#' + id) || document.head.appendChild(Object.assign(document.createElement('style'), { id })), onlyIn = (css, scope) => scope ? `@scope (${selector(scope)}) {\n${css.replace(/(^|[,}\s])(:root|html|body)(?=[\s,{])/g, '$1:scope')}\n}` : css;
 const INKS = ['backgroundColor', 'backgroundImage', 'color', 'borderTopColor'], every = () => [document.body, ...all('*', document.body)].filter(e => !e.closest('#matte-ui,script,style,svg,noscript,template')), taken = new Map(); let plain;
@@ -37,7 +42,7 @@ function inks(i, scope) {
 let base = '';
 function dress(i, c, scope) {
   sort();
-  const key = [i, c, scope && selector(scope)].join('|'); if (key === base) return; plain ||= new Map(every().map(e => [e, style(e)])); const mixed = i !== c && (CFG.looks[i].css || CFG.looks[c].css), from = mixed && inks(c, scope).of; bare(); layer('matte-own').textContent = onlyIn(CFG.looks[i].css || '', scope); settle(); base = key;
+  const key = [i, c, scope && selector(scope)].join('|'); if (key === base) return; const mixed = i !== c && (CFG.looks[i].css || CFG.looks[c].css), from = mixed && inks(c, scope).of; bare(); layer('matte-own').textContent = onlyIn(CFG.looks[i].css || '', scope); settle(); base = key;
   every().forEach(e => e.removeAttribute('data-paint')); const own = new Map(every().map(e => [e, style(e)])), paint = new Map();
   if (mixed) { const sets = new Map(); for (const e of scope ? [scope, ...all('*', scope)] : every()) { const want = from.get(e), had = own.get(e); if (!want) continue; const out = Object.fromEntries(INKS.filter(p => want[p] !== had[p] && (p !== 'backgroundImage' || /gradient|none/.test(want[p])) && (p !== 'borderTopColor' || had.lines)).map(p => [p === 'borderTopColor' ? 'borderColor' : p, want[p]])); if (!Object.keys(out).length) continue; const k = JSON.stringify(out); if (!sets.has(k)) sets.set(k, sets.size); e.setAttribute('data-paint', sets.get(k)); paint.set(e, out); }
     layer('matte-paint').textContent = [...sets].map(([k, n]) => `[data-paint="${n}"]{${Object.entries(JSON.parse(k)).map(([p, v]) => `${dash(p)}:${v} !important`).join(';')}}`).join('\n'); settle(); }
@@ -66,7 +71,7 @@ const layers = CFG.looks?.some(l => l.css), putOn = (i, c, strength, tuned) => {
 const dash = p => p.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
 /** Puts a look on the page and gives back what it changed, group by group. */
 function wear(k) {
-  sheet ||= layer('matte-sheet'); if (!k) { sheet.textContent = ''; return []; }
+  sheet ||= layer('matte-sheet'); worn = k && { space: k.space, size: k.size, weight: k.weight }; if (!k) { sheet.textContent = ''; return []; }
   const { groups, page } = seen, mode = whatItIs(), now = new Map(), before = new Map(), rows = [], base = turn({ ...seen.groups.find(g => g.role === 'page')?.s, backgroundColor: css(page).startsWith('#') ? `rgb(${page.r}, ${page.g}, ${page.b})` : css(page) }, 'page', k, page, mode);
   const ground = base.behind;
   for (const g of groups) {                                                                          // parents come first, so the colour behind each group is known
@@ -135,7 +140,7 @@ function tokens(rows) {
   const same = (a, b) => a && b && a.a === b.a && Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 2, out = [], see = [['backgroundColor', 'backgroundColor'], ['color', 'color'], ['line', 'borderColor']];
   for (const [name, on] of names) {
     const v = getComputedStyle(on.startsWith('body') ? document.body : document.documentElement).getPropertyValue(name).trim(), was = v && CSS.supports('color', v) && parse(rgb(v)); if (!was) continue; const to = new Set();
-    seen.groups.forEach((g, i) => { const r = rows.find(r => r.i === i); for (const [from, p] of see) if (g.s[from] && same(parse(g.s[from]), was)) to.add(r?.out[p] || 'stays'); }); const one = [...to]; if (one.length === 1 && one[0] !== 'stays') out.push({ name, on, from: v, to: one[0] });
+    seen.groups.forEach((g, i) => { if (g.s.only) return; const r = rows.find(r => r.i === i); for (const [from, p] of see) if (g.s[from] && same(parse(g.s[from]), was)) to.add(r?.out[p] || 'stays'); }); const one = [...to]; if (one.length === 1 && one[0] !== 'stays') out.push({ name, on, from: v, to: one[0] });
   }
   return out;
 }
@@ -217,7 +222,8 @@ async function listen() { for (;;) { try { const r = await fetch('/__matte/next'
 /** A tab in the background never gets a frame, so it can't be the only thing to wait for: the check runs while the person is back in their editor. */
 async function start() {
   await document.fonts?.ready; await new Promise(r => { requestAnimationFrame(() => setTimeout(r, 60)); setTimeout(r, 1000); }); settle(); if (CFG.check && THUMB == null) { await send('measured', measure(CFG.check)); listen(); return; }
-  if (CFG.picked) { listen(); return; } tag(); if (THUMB != null) { const l = CFG.looks[+THUMB]; if (l) { if (l.css) { layer('matte-own').textContent = l.css; settle(); tag(); } if (Object.keys({ ...l.k, ...l.tuned }).length) wear(lit(l.k, l.strength || 1, l.tuned || {})); } window.__matteWear = (...look) => { if (!sorted) { bare(); base = ''; settle(); sort(); if (!layers) tag(); } putOn(...look); }; return; } if (CFG.looks.some(l => l.css)) plain = new Map(every().map(e => [e, style(e)])); ui(); listen();
+  if (CFG.picked) { listen(); return; } tag(); if (THUMB == null) sort();      // before any look touches the page
+  if (THUMB != null) { const l = CFG.looks[+THUMB]; if (l) { if (l.css) { layer('matte-own').textContent = l.css; settle(); tag(); } if (Object.keys({ ...l.k, ...l.tuned }).length) wear(lit(l.k, l.strength || 1, l.tuned || {})); } window.__matteWear = (...look) => { if (!sorted) { bare(); base = ''; settle(); sort(); if (!layers) tag(); } putOn(...look); }; return; } if (CFG.looks.some(l => l.css)) plain = new Map(every().map(e => [e, style(e)])); ui(); listen();
 }
 /** A picked look in a few knobs, so the same words can bring it back on another page. */
 function essence() {
@@ -225,13 +231,14 @@ function essence() {
   const bg = card && parse(card.backgroundColor); return { page: hex(is.bg), ink: hex(is.ink), ...(is.main ? { main: hex(is.main) } : {}), ...(bg?.a > .5 ? { card: css({ ...bg, a: 1 }) } : {}), ...(r != null ? { round: r } : {}), ...(card ? { shadow: card.boxShadow === 'none' ? 'none' : 'soft' } : {}), font: face(head), text: face(text) };
 }
 /** Which part everything is on the page as it was, once: a look is measured by what became of each part. */
-let sorted; const sort = () => sorted ||= (() => { const s = read(), had = seen; seen = s; const mode = whatItIs(); seen = had; const at = new Map(); for (const g of s.groups) { let p = g.els[0].parentElement; while (p && !at.has(p)) p = p.parentElement; const was = p ? at.get(p) : s.page, bg = parse(g.s.backgroundColor) , now = bg?.a ? over(bg, was) : g.s.fill || was; g.els.forEach(e => at.set(e, now)); Object.assign(g, partOf({ ...g.s, was }, g.role, mode)); } return s.groups; })();
+let sorted; const sort = () => sorted ||= (() => { const s = read(), had = seen; seen = s; const mode = whatItIs(); seen = had; const at = new Map(); for (const g of s.groups) { let p = g.els[0].parentElement; while (p && !at.has(p)) p = p.parentElement; const was = p ? at.get(p) : s.page, bg = parse(g.s.backgroundColor) , now = bg?.a ? over(bg, was) : g.s.fill || was; g.els.forEach(e => at.set(e, now)); if (!g.s.only) Object.assign(g, partOf({ ...g.s, was }, g.role, mode)); } return s.groups; })();
 /** Where the page stands right now, look and sliders included: what the steering goes on from. */
 function stands() {
   const by = sort(); settle(); const had = seen; seen = read(); const e = essence(), is = whatItIs(); seen = had; const mean = (key, name, f) => { const all_ = by.filter(g => g[key] === name).map(g => [f(g.els[0]), g.area]).filter(([v]) => v != null).sort((a, b) => b[1] - a[1]); return all_[0]?.[0]; };
   const fill = e => eye(e).back, ink = e => eye(e).ink, cards = by.filter(g => g.part === 'card' && g.role === 'surface' && g.s.card), size = f => { const v = cards.flatMap(g => g.els.map(f)).sort((a, b) => a - b); return v[v.length >> 1] ?? 0; }, st = (e, p) => parseFloat(getComputedStyle(e)[p]) || 0, shade = cards[0] ? num(getComputedStyle(cards[0].els[0]).boxShadow.replace(/rgba?\([^)]*\)/g, '')) : [], ground = getComputedStyle(document.body).backgroundImage, head = by.find(g => g.role === 'heading');
-  const page = fill(document.body), out = { page, card: mean('part', 'card', fill), band: mean('part', 'band', fill), block: mean('part', 'block', fill), main: mean('part', 'main', fill), ink: mean('tone', 'ink', ink) || is.ink, soft: mean('tone', 'soft', ink), link: mean('tone', 'link', ink), line: mean('part', 'card', e => { const s = style(e); return s.lines ? toLch(over(parse(s.line), toRgb(fill(e)))) : null; }) };
-  return { ...out, card: out.card || page, main: out.main || out.link || is.main || out.ink, round: size(e => st(e, 'borderTopLeftRadius')), border: size(e => Math.min(...['Top', 'Right', 'Bottom', 'Left'].map(d => st(e, `border${d}Width`)))), depth: Math.min(.9, Math.max(0, ...shade.map(Math.abs)) / 40), hard: shade.length > 2 && !shade[2] && !!shade[0], pad: size(e => st(e, 'paddingTop')), head: head ? st(head.els[0], 'fontSize') : 0, bold: head ? st(head.els[0], 'fontWeight') : 0, font: e.font, text: e.text, wash: /repeating/.test(ground) ? 'lines' : /radial/.test(ground) ? 'glow' : /gradient/.test(ground) ? 'fade' : 'none' };
+  const rooms = by.filter(g => /surface|layout/.test(g.role)).map(g => [st(g.els[0], 'paddingTop'), g.els.reduce((t, e) => t + Math.sqrt(e.offsetWidth * e.offsetHeight || 1), 0)]);
+  const hard = shade.length > 2 && !shade[2] && !!shade[0], page = fill(document.body), out = { page, card: mean('part', 'card', fill), band: mean('part', 'band', fill), block: mean('part', 'block', fill), main: mean('part', 'main', fill), ink: mean('tone', 'ink', ink) || is.ink, soft: mean('tone', 'soft', ink), link: mean('tone', 'link', ink), line: mean('part', 'card', e => { const s = style(e); return s.lines ? toLch(over(parse(s.line), toRgb(fill(e)))) : null; }) };
+  return { ...out, card: out.card || page, main: out.main || out.link || is.main || out.ink, round: size(e => st(e, 'borderTopLeftRadius')), border: size(e => Math.min(...['Top', 'Right', 'Bottom', 'Left'].map(d => st(e, `border${d}Width`)))), depth: depthOf(Math.max(0, ...shade.map(Math.abs)), !!hard), hard, rooms, worn, head: head ? st(head.els[0], 'fontSize') : 0, bold: head ? st(head.els[0], 'fontWeight') : 0, font: e.font, text: e.text, wash: /repeating/.test(ground) ? 'lines' : /radial/.test(ground) ? 'glow' : /gradient/.test(ground) ? 'fade' : 'none' };
 }
 /** What an eye sees of one element, for the tests: its background with everything behind it, its text, shadow, corners, lines and room. */
 function eye(e) {
@@ -239,5 +246,5 @@ function eye(e) {
   const back = stack.reverse().reduce((u, c) => c && c.a ? over(c, u) : u, { r: 255, g: 255, b: 255, a: 1 }), text = [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()), box = e.getBoundingClientRect(), lined = s.borderTopStyle !== 'none' ? parseFloat(s.borderTopWidth) : 0, n = s.boxShadow === 'none' ? [0] : num(s.boxShadow.replace(/rgba?\([^)]*\)/g, '')), a = Math.max(0, ...[...s.boxShadow.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0]).a)), f = s.fontFamily.toLowerCase();
   return { back: toLch(back), ink: text && toLch(over(parse(s.color), back)), shadow: Math.max(...n.map(Math.abs)) * Math.min(1, a * 4), round: Math.min(parseFloat(s.borderTopLeftRadius) || 0, box.height / 2), line: lined, room: parseFloat(s.padding) || 0, size: parseFloat(s.fontSize), weight: +s.fontWeight, font: /mono|consol|courier/.test(f) ? 'mono' : /georgia|times|palatino|charter|garamond|playfair|(^|[^-])serif/.test(f.replace(/sans-serif/g, '')) ? 'serif' : /rounded|nunito|quicksand|comic|fredoka/.test(f) ? 'round' : 'sans', shine: /gradient/.test(s.backgroundImage), heavy: Math.sqrt(Math.max(1, box.width * box.height)) };
 }
-window.__matteDebug = { stands, read, eye, settle, off: () => { bare(); base = ''; settle(); }, tag, wear, spec, measure, knobs: (id, s, t) => knobs(typeof id === 'string' ? LOOKS[id].k : id, s, t) };
+window.__matteDebug = { sorted: () => sort().map(g => ({ part: g.part, color: g.s.color, sel: g.sel })), stands, read, eye, settle, off: () => { bare(); base = ''; settle(); }, tag, wear, spec, measure, knobs: (id, s, t) => knobs(typeof id === 'string' ? LOOKS[id].k : id, s, t) };
 if (!window.__matteOn) { window.__matteOn = true; document.readyState === 'complete' ? start() : addEventListener('load', start); }

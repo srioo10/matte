@@ -109,9 +109,11 @@ export function knobs(look, strength = 1, tuned = {}) {
   const k = { ...NOTHING, ...look }, out = { ...k }; for (const n of ['flat', 'light', 'warm', 'depth', 'grain', 'glass', 'weight', 'tracking']) out[n] = k[n] * strength; for (const n of ['chroma', 'contrast', 'space', 'size']) out[n] = Math.max(0, mix(1, k[n], strength));
   out.flat = Math.min(1, out.flat); out.glass = Math.min(.95, out.glass); out.grain = Math.min(1, out.grain); out.dark = k.dark; out.mix = Math.min(1, strength); return { ...out, ...Object.fromEntries(Object.entries(tuned).filter(e => e[1] != null)) };
 }
-const SHADOW = {
-  soft: (d, dark) => `0 ${px(1 + 2 * d)} ${px(3 + 5 * d)} rgba(20, 20, 30, ${+(.05 + .06 * d + dark * .2).toFixed(3)}), 0 ${px(6 + 18 * d)} ${px(16 + 40 * d)} rgba(20, 20, 30, ${+(.04 + .12 * d + dark * .2).toFixed(3)})`, hard: d => `${px(2 + 5 * d)} ${px(2 + 5 * d)} 0 rgb(20, 20, 20)`,
+export const SHADOW = {
+  soft: (d, dark) => `0 ${px(1 + 2 * d)} ${px(3 + 5 * d)} rgba(20, 20, 30, ${+(.05 + .06 * d + dark * .2).toFixed(3)}), 0 ${px((6 + 18 * d) * Math.min(1, d / .3))} ${px((16 + 40 * d) * Math.min(1, d / .3))} rgba(20, 20, 30, ${+(.04 + .12 * d + dark * .2).toFixed(3)})`, hard: d => `${px(2 + 5 * d)} ${px(2 + 5 * d)} 0 rgb(20, 20, 20)`,
   clay: d => `inset 0 ${px(-4 * d - 2)} ${px(8 + 6 * d)} rgba(20, 20, 40, .08), inset 0 ${px(3 * d + 1)} ${px(6 * d + 2)} rgba(255, 255, 255, .7), 0 ${px(6 + 10 * d)} ${px(18 + 18 * d)} rgba(20, 20, 40, .12)`, glow: (d, _, c) => `0 0 ${px(8 + 26 * d)} ${css({ ...c, a: .25 + .3 * d })}` };
+/** Which depth a shadow on the page has: the way back from SHADOW. `reach`: its largest offset or blur in px. */
+export const depthOf = (reach, hard) => reach <= 0 ? 0 : Math.min(.9, Math.max(.06, hard ? (reach - 2) / 5 : reach < 28 ? (Math.sqrt(256 + 48 * reach) - 16) / 80 : (reach - 16) / 40));
 const lab = x => [x.l, x.c * Math.cos(x.h * Math.PI / 180), x.c * Math.sin(x.h * Math.PI / 180)], unlab = ([l, a, b]) => ({ l, c: Math.hypot(a, b), h: (Math.atan2(b, a) * 180 / Math.PI + 360) % 360 }), blend = (a, b, t) => unlab(lab(a).map((v, i) => mix(v, lab(b)[i], t)));
 /** The colours a look brings, for this page: null if it only turns the ones that are there. `was`: the page's own ground, ink and main colour. */
 export function palette(k, was) {
@@ -153,8 +155,17 @@ export function paints(k, page) {
 export function readable(text, back, least) {
   const go = d => { let x = toLch(text); for (let i = 0; i < 50 && ratio(toRgb(x), back) < least; i++) x = { ...x, l: Math.min(1, Math.max(0, x.l + d)), c: x.c * .97 }; return toRgb(x); }, up = toLch(back).l < .6, a = go(up ? .02 : -.02); if (ratio(a, back) >= least) return a; const b = go(up ? -.02 : .02); return ratio(b, back) > ratio(a, back) ? b : a;
 }
+/** The room in and around something. Boxes and sections take all of it, small things less. Side gutters and list indents stay: more air shouldn't make the text narrower. Things in a row, like table cells, stay in line with their neighbours. */
+function room(s, role, k) {
+  const out = {}; if (k.space === 1) return out; const some = mix(1, k.space, .45), all = /surface|layout|page/.test(role) && !s.row ? k.space : some, by = (v, f) => px(parseFloat(v) * f);
+  if (s.padding && /[1-9]/.test(s.padding)) { const [t, r = t, b = t, l = r] = s.padding.split(' '), box = parseFloat(t) + parseFloat(b) > 0, side = !box || s.row || role === 'text' ? 1 : role === 'surface' ? k.space : some; out.padding = [by(t, all), by(r, side), by(b, all), by(l, side)].join(' '); }
+  if (s.gap) out.gap = s.gap.split(' ').map(v => /px/.test(v) ? by(v, k.space) : v).join(' ');
+  if (role !== 'page') for (const p of ['marginTop', 'marginBottom']) if (parseFloat(s[p]) >= 4) out[p] = by(s[p], /heading|text/.test(role) ? mix(1, k.space, .7) : all);
+  return out;
+}
 /** What a group of elements should look like. `s`: its computed style now, `role`: page, surface, button, input, heading or text, `under`: the new colour behind it, `page`: what the page is now, as mode (light or dark), bg, ink and main in OKLCH. Only what changes comes back. */
 export function turn(s, role, k, under, page) {
+  if (s.only) return { out: room(s, role, k), behind: under };
   const out = {}, bg = parse(s.backgroundColor), stops = (s.backgroundImage || '').includes('gradient') ? [...s.backgroundImage.matchAll(/rgba?\([^)]+\)/g)].map(m => parse(m[0])).filter(c => c.a > .3) : [], box = role === 'surface' || role === 'button' || role === 'input';
   const flat = list => list.reduce((t, c) => ({ r: t.r + c.r / list.length, g: t.g + c.g / list.length, b: t.b + c.b / list.length, a: t.a + c.a / list.length }), { r: 0, g: 0, b: 0, a: 0 }), flatOf = () => flat(stops);
   let back = bg && bg.a > 0 ? bg : null; if (stops.length && k.flat > .5) { back = flatOf(); out.backgroundImage = 'none'; } else if (stops.length) out.backgroundImage = s.backgroundImage.replace(/rgba?\([^)]+\)/g, m => css(colour(parse(m), k, 'surface', page)));
@@ -179,14 +190,13 @@ export function turn(s, role, k, under, page) {
     if (k.shadow !== 'keep') { const has = s.boxShadow && s.boxShadow !== 'none'; if (k.shadow === 'none') { if (has) out.boxShadow = 'none'; } else if (role !== 'input' && (has || role === 'button' || s.card)) out.boxShadow = SHADOW[k.shadow](role === 'button' ? k.depth * .6 : k.depth, (palette(k, page) || page).bg.l < .4 ? 1 : 0, back && toLch(back).c > .05 ? back : { r: 90, g: 120, b: 255 }); }
     const r = parseFloat(s.borderTopLeftRadius) || 0, h = s.height || 100, pill = r >= h / 2 - 1 && r > 0; if (k.round != null && !(pill && k.round >= 8) && (role !== 'surface' || s.card || r > 0)) out.borderRadius = px(mix(r, role === 'surface' ? k.round : Math.min(k.round, 14) * .75, k.mix));
     const w = parseFloat(s.borderTopWidth) || 0; if (k.border != null && !(s.lines > 0 && s.lines < 4) && (w > 0 || role === 'surface' && s.card && k.border > 0 || k.border > 1)) { const nw = role === 'input' ? Math.max(1, k.border) : k.border; if (nw !== w) out.borderWidth = px(nw); if (nw) out.borderStyle = 'solid'; if (nw >= 2) out.borderColor = css(toRgb((palette(k, page) || page).ink)); else if (nw) { const x = toLch(behind); out.borderColor = css(toRgb({ l: x.l > .5 ? x.l - .1 : x.l + .13, c: Math.min(x.c, .02), h: x.h, a: 1 })); } }
-    if (k.space !== 1 && s.padding) out.padding = s.padding.split(' ').map(v => px(parseFloat(v) * (role === 'surface' ? k.space : mix(1, k.space, .45)))).join(' ');
   }
   if (s.lines && !out.borderColor) { const was = parse(s.line), c = P && was && toLch(was).c < .06 ? { ...toRgb(P.line), a: was.a } : colour(was, k, 'line', page); if (c) out.borderColor = css(c); }
-  if (s.gap && k.space !== 1) out.gap = s.gap.split(' ').map(v => /px/.test(v) ? px(parseFloat(v) * k.space) : v).join(' ');
+  Object.assign(out, room(s, role, k));
   if (role === 'heading') { if (k.size !== 1) out.fontSize = px(parseFloat(s.fontSize) * k.size); if (k.tracking) out.letterSpacing = `${+k.tracking.toFixed(3)}em`; if (k.size > 1.2) out.lineHeight = '1.1'; }
   if ((role === 'heading' || role === 'button') && Math.abs(k.weight) >= 50) out.fontWeight = String(Math.round(Math.min(900, Math.max(300, +s.fontWeight + k.weight)) / 100) * 100);
   const face = role === 'heading' ? k.font : k.text || (k.font === 'serif' ? null : k.font); if (FONTS[face] && (page.mono || face === 'mono' || !MONO.test(s.fontFamily))) out.fontFamily = FONTS[face];          // code stays in a code font
-  const same = { backgroundColor: css(bg || { r: 0, g: 0, b: 0, a: 0 }), color: t && css(t), padding: s.padding, gap: s.gap, borderRadius: s.borderTopLeftRadius, borderColor: s.line ? css(parse(s.line)) : parse(s.borderTopColor) && css(parse(s.borderTopColor)), borderStyle: s.borderTopStyle, backgroundImage: s.backgroundImage };
+  const same = { backgroundColor: css(bg || { r: 0, g: 0, b: 0, a: 0 }), color: t && css(t), padding: s.padding, gap: s.gap, marginTop: s.marginTop, marginBottom: s.marginBottom, borderRadius: s.borderTopLeftRadius, borderColor: s.line ? css(parse(s.line)) : parse(s.borderTopColor) && css(parse(s.borderTopColor)), borderStyle: s.borderTopStyle, backgroundImage: s.backgroundImage };
   const near = (a, b) => { const x = a && b && parse2(a), y = x && parse2(b); return x && y && x.a === y.a && Math.max(Math.abs(x.r - y.r), Math.abs(x.g - y.g), Math.abs(x.b - y.b)) < 3; };
   for (const p of Object.keys(out)) if (out[p] === same[p] || /olor/.test(p) && near(out[p], same[p])) delete out[p]; return { out, behind };
 }
