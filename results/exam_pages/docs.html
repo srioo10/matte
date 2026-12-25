@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration — Crate CLI Documentation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b3c;
+      --muted: #627087;
+      --line: #dce3ec;
+      --accent: #315fc1;
+      --surface: #f4f7fb;
+      --warning: #fff7df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .layout { display: grid; grid-template-columns: 250px minmax(0, 760px); gap: 56px; max-width: 1160px; margin: 0 auto; padding: 42px 28px; }
+    aside { border-right: 1px solid var(--line); padding-right: 24px; }
+    .brand { margin: 0 0 28px; font-size: 1.15rem; font-weight: 750; }
+    .eyebrow { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    nav ul { margin: 10px 0 0; padding: 0; list-style: none; }
+    nav li { margin: 3px 0; }
+    nav a { display: block; padding: 7px 10px; color: #46546a; text-decoration: none; border-radius: 6px; }
+    nav a:hover, nav a[aria-current="page"] { color: var(--accent); background: #edf2ff; }
+    main { min-width: 0; }
+    h1 { margin: 6px 0 10px; font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.15; letter-spacing: -.035em; }
+    h2 { margin: 28px 0 10px; font-size: 1.25rem; }
+    p { color: #46546a; margin: 12px 0; }
+    pre { overflow-x: auto; margin: 14px 0; padding: 16px 18px; color: #e7edf8; background: #172235; border-radius: 8px; font: .9rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .warning { margin: 22px 0; padding: 14px 17px; background: var(--warning); border-left: 4px solid #d59a18; border-radius: 5px; }
+    .warning strong { display: block; margin-bottom: 3px; }
+    .warning p { margin: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 30px; }
+    th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { color: #46546a; font-size: .86rem; }
+    td code { color: #284a9a; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .chapter-nav a { color: var(--accent); text-decoration: none; }
+    .chapter-nav a:hover { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; gap: 28px; padding: 24px 18px; }
+      aside { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 18px; }
+      nav ul { display: flex; flex-wrap: wrap; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">Crate CLI</div>
+      <div class="eyebrow">Documentation</div>
+      <nav aria-label="Chapters">
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#installation">Installation</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#configuration" aria-current="page">Configuration</a></li>
+          <li><a href="#automation">Automation</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="eyebrow">Guide · Chapter 4</div>
+      <h1 id="configuration">Configuration</h1>
+      <p>Crate reads project settings from a <code>crate.toml</code> file in the current directory. You can keep this file beside your source code and commit it so every contributor uses the same defaults.</p>
+      <p>Command-line flags take precedence over file settings, and environment variables take precedence over both. If no value is supplied, Crate uses the built-in default shown in the options table below.</p>
+
+      <h2>Create a configuration file</h2>
+      <pre><code>[build]
+output = "dist"
+target = "release"
+jobs = 4</code></pre>
+
+      <div class="warning">
+        <strong>Warning</strong>
+        <p>Do not store access tokens or other secrets in <code>crate.toml</code>. Use the <code>CRATE_TOKEN</code> environment variable instead.</p>
+      </div>
+
+      <h2>Override a setting</h2>
+      <pre><code>crate build --output ./artifacts --jobs 8</code></pre>
+
+      <h2>Available options</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Option</th><th scope="col">Description</th><th scope="col">Default</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--output &lt;path&gt;</code></td><td>Directory where build files are written.</td><td><code>dist</code></td></tr>
+          <tr><td><code>--target &lt;name&gt;</code></td><td>Build profile to use.</td><td><code>debug</code></td></tr>
+          <tr><td><code>--jobs &lt;count&gt;</code></td><td>Maximum number of concurrent build tasks.</td><td>Available CPU cores</td></tr>
+          <tr><td><code>--offline</code></td><td>Use cached dependencies without contacting the network.</td><td>Disabled</td></tr>
+        </tbody>
+      </table>
+
+      <nav class="chapter-nav" aria-label="Chapter navigation">
+        <a href="#commands">← Previous: Commands</a>
+        <a href="#automation">Next: Automation →</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

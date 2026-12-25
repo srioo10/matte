@@ -72,3 +72,10 @@ None of the exam's pages, requests or pictures exist yet, and the limits above s
 - **Six looks instead of four.** The AI makes three and matte adds three from its list. This was tried without a model, on the looks and pictures saved from practice (30 requests, 2 people each): the distance after picking and adjusting went from 0.617 to 0.564, 95% range of the change -0.10 to -0.01. Most of that comes from a few requests where all four looks were far off. The number of requests matte would win stayed about the same (16 or 17 of 30), and with looks from a third model there was no change (0.565 and 0.568). It stays because it's never worse and the AI has one look less to write.
 
 Also tried on the same saved runs and left out, because none of them brought more wins: controls for contrast, warmth, lightness, shadow, lines and texture, a colour picker for page, boxes, text and buttons, asking the person what they see before making the looks, and three other texts for the last step. With perfect eyes the colour picker helps (0.494 to 0.436), with eyes that are off by a tenth it doesn't.
+
+### Changed before the run, 2026-12-25
+
+Still none of the exam's pages, requests or pictures exist, and the limits stay.
+
+- **The last step shows no CSS any more.** The AI got the first rules of the finished file and thought about the rest for 2,000 to 3,800 tokens, to write an answer of about 100. On 8 saved practice prompts, leaving them out took the step from 5,132 to 3,468 tokens, and all 8 still put the file in.
+- **Practice after that, 9 requests:** at least as close as four rounds in 7, for 45% of the tokens. The same three requests were run with the old wording too: 0.602 from the picture before, 0.627 after, for 53% and 46% of the tokens. The AI now corrects what the person says a little less well, and I took that for the tokens.
