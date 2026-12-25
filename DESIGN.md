@@ -140,3 +140,19 @@ The test for it found a bug that had been there all along: a background longer t
 ## Movement and texture, 2026-12-25
 
 `movement()` in `looks.mjs` writes plain CSS for the buttons and cards matte found on the page. It uses `translate` and `scale` on their own, so transforms the page already has keep working, and all of it sits inside `prefers-reduced-motion: no-preference`. What you try on the page is the same CSS you get at the end. Both choices stay when you press Closer or tap another look. From 1180 px wide the controls sit in two columns, so the panel covers less of the page.
+
+## The test of Closer, written 2026-12-25 before any of it exists
+
+The numbers above come from requests Closer was built on. This is the test on new ones.
+
+- `node tests/closer.mjs prepare` makes 30 new requests, 3 new pages (a band, a clinic, a job board) and one hidden picture for each request. Gemini writes all of that, because the picture library in matte is Claude's. Claude Sonnet then writes the first looks from matte's own tool description, without seeing the picture.
+- `node tests/closer.mjs run`: two made-up people for each request, with eyes that are 10% off. They pick the nearest of the first looks, with the colour and strength controls, and then tap six times.
+- Control: the same people get six random pictures from the library each time.
+
+It passes if all three hold:
+
+1. After six taps the mean distance is at least 10% lower than at the start.
+2. At least 20 of the 30 requests end closer than they started (mean of the two people).
+3. The mean distance is at least 0.03 lower than with random cards.
+
+It runs once, with the settings that are in `steer.mjs` now. A request that crashes is run again once, and counts as not closer if it crashes again. The result goes here, whatever it is.
