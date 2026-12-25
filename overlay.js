@@ -74,6 +74,15 @@ const LONG = { borderRadius: 'borderTopLeftRadius', borderWidth: 'borderTopWidth
 /** How strong a selector is: ids, then classes, then tags. */
 const weight = sel => { const t = sel.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, '').replace(/:(?:is|not|has)\(/g, ' ').replace(/::[\w-]+/g, ' x'); return 1e4 * (t.match(/#[\w-]+/g) || []).length + 100 * (t.match(/\.[\w\\-]+|\[[^\]]*\]|:[\w-]+/g) || []).length + (t.replace(/[#.:][\w\\-]+|\[[^\]]*\]/g, ' ').match(/[a-z][\w-]*/gi) || []).length; };
 const parts = sel => { const out = ['']; let deep = 0; for (const c of sel) { deep += '([{'.includes(c) - ')]}'.includes(c); if (c === ',' && !deep) out.push(''); else out[out.length - 1] += c; } return out.map(s => s.trim()); };
+/** One step stronger, for an element with no class to repeat: "body body li" would match nothing, ":root:root li" does. Null if the page's selector starts at the root itself. */
+const stronger = (e, sel) => { const next = sel.startsWith(':root') ? ':root' + sel : `:root ${sel}`; try { return e.matches(next) ? next : null; } catch { return null; } };
+/** The page's own selectors for this element. */
+function owns(e) {
+  const out = new Set(), go = list => { for (const r of list) { if (r.selectorText) for (const s of parts(r.selectorText)) { try { if (!/::|:hover|:focus|:active/.test(s) && e.matches(s)) out.add(s); } catch { /* nested, or too new for this browser */ } } if (r.cssRules?.length && (!r.media || matchMedia(r.media.mediaText).matches)) go(r.cssRules); } };
+  for (const sh of document.styleSheets) if (!['matte-paint', 'matte-sheet'].includes(sh.ownerNode?.id)) try { go(sh.cssRules); } catch { /* a sheet from another site */ } return [...out];
+}
+/** Where an element is, step by step. Only for elements that the page itself doesn't tell apart. */
+const place = e => { const out = []; for (let x = e; x && x !== document.body; x = x.parentElement) out.unshift(`${x.localName}:nth-child(${[...x.parentElement.children].filter(y => !y.id.startsWith('matte')).indexOf(x) + 1})`); return ['body', ...out].join(' > '); };
 /** The page's strongest rule for this element that says something about one of these properties. */
 function strongest(e, props) {
   let top = 0, must = false; const go = list => { for (const r of list) { if (r.selectorText) { if (!props.some(p => r.style.getPropertyValue(p))) { if (r.cssRules?.length) go(r.cssRules); continue; } for (const s of parts(r.selectorText)) { let hit; try { hit = e.matches(s); } catch { hit = false; } if (hit) { top = Math.max(top, weight(s)); must ||= props.some(p => r.style.getPropertyPriority(p)); } } } if (r.cssRules?.length && (!r.media || matchMedia(r.media.mediaText).matches)) go(r.cssRules); } };
@@ -82,17 +91,23 @@ function strongest(e, props) {
 /** The person's selector, made just strong enough to win against the page's own rules. */
 function winning(e, sel, props) {
   const { top, must } = strongest(e, props); let up = e.parentElement, s = sel; while (weight(s) < top && up && up !== document.documentElement) { const p = up === document.body ? 'body' : up.id && !/\d{3,}|:/.test(up.id) ? '#' + CSS.escape(up.id) : up.localName + [...up.classList].slice(0, 2).map(c => '.' + CSS.escape(c)).join(''), next = sel.includes(' > ') || s !== sel ? `${p} ${s}` : `${p} ${sel}`; try { if (e.matches(next)) s = next; } catch { break; } up = up.parentElement; }
-  const last = /[.#][\w\\-]+$/.exec(s)?.[0]; while (weight(s) < top && last && weight(s) + weight(last) < 9e5) s += last; return { sel: s, must };
+  const last = /[.#][\w\\-]+$/.exec(s)?.[0]; while (weight(s) < top && last && weight(s) + weight(last) < 9e5) s += last;
+  for (let n = 0, next; weight(s) < top && n < 9 && (next = stronger(e, s)); n++) s = next; return { sel: s, must };
 }
 /** A wide rule can catch elements it wasn't meant for. The narrower rule has to win, and what's caught by accident keeps its own value. */
 function apartFrom(rules) {
   const hits = s => { try { return all(s).filter(e => !e.closest('#matte-ui')); } catch { return []; } }, said = r => r.change.filter(c => !c.inherited), of = e => rules.find(r => r.els.has(e));
-  for (const r of rules) if (r.els.size === 1 && rules.some(o => o !== r && o.sel === r.sel)) { const e = [...r.els][0]; r.sel += `:nth-child(${[...e.parentElement.children].filter(x => !x.id.startsWith('matte')).indexOf(e) + 1})`; }
+  // A selector that also catches its lookalikes, like the switches that are off next to the ones that are on. The page's own rules know the difference. If they don't, the bigger half keeps the plain selector and the rest is found by its place
+  const narrow = (els, sel, rest, props) => { const e = els[0], own = owns(e).filter(s => { const on = new Set(hits(s)); return els.every(x => on.has(x)) && !rest.some(x => on.has(x)); }).sort((a, b) => a.length - b.length)[0]; return own ? winning(e, own, props).sel : `${sel}:where(${els.map(place).join(', ')})`; }, propsOf = r => said(r).map(c => LONGHANDS[c.p] || c.p);
+  for (const r of [...rules].sort((a, b) => b.els.size - a.els.size)) {
+    const els = [...r.els], name = selector(els[0]), rest = hits(r.sel).filter(e => !r.els.has(e) && selector(e) === name); if (!rest.length) continue;
+    const sel = narrow(els, r.sel, rest, propsOf(r)); if (!sel.includes(':where(') || els.length < rest.length || rest.some(e => (of(e)?.sel || '') === r.sel && of(e).els.size === els.length)) r.sel = sel;
+  }
   const wide = rules.map(r => ({ r, on: hits(r.sel) })).sort((a, b) => b.on.length - a.on.length);
   for (const { r } of wide) for (const e of hits(r.sel)) {
     if (r.els.has(e) || !said(r).length) continue; let o = of(e); const s = style(e);
-    for (const c of said(r)) { const p = LONG[c.p.replace(/-(.)/g, (_, x) => x.toUpperCase())] || c.p.replace(/-(.)/g, (_, x) => x.toUpperCase()), mine = o?.change.find(x => x.p === c.p); if (mine) { mine.inherited = false; continue; } if (matches(c.p, c.measured, s[p])) continue; if (p === 'borderTopColor' && !s.lines || p === 'gap' && !s.gap) continue; if (!o) { rules.push(o = { els: new Set([e]), sel: selector(e), role: 'text', count: 1, area: 1, at: where(e), change: [] }); } o.change.push({ p: c.p, from: s[p], to: s[p], measured: s[p] }); }
-    if (o && said(o).length) for (let n = 0; weight(o.sel) <= weight(r.sel) && n < 6; n++) { const last = /[.#][\w\\-]+$/.exec(o.sel)?.[0], up = [...o.els][0].parentElement; o.sel = last && last[0] === '.' ? o.sel + last : n < 1 && up && up !== document.body ? `${selector(up)} > ${o.sel.split(' > ').at(-1)}` : `body ${o.sel}`; }
+    for (const c of said(r)) { const p = LONG[c.p.replace(/-(.)/g, (_, x) => x.toUpperCase())] || c.p.replace(/-(.)/g, (_, x) => x.toUpperCase()), mine = o?.change.find(x => x.p === c.p); if (mine) { mine.inherited = false; continue; } if (matches(c.p, c.measured, s[p])) continue; if (p === 'borderTopColor' && !s.lines || p === 'gap' && !s.gap) continue; if (!o) { const plain = selector(e), rest = hits(plain).filter(x => x !== e && of(x)); rules.push(o = { els: new Set([e]), sel: rest.length ? narrow([e], plain, rest, [c.p]) : plain, role: 'text', count: 1, area: 1, at: where(e), change: [] }); } o.change.push({ p: c.p, from: s[p], to: s[p], measured: s[p] }); }
+    if (o && said(o).length) for (let n = 0; weight(o.sel) <= weight(r.sel) && n < 6; n++) { const last = /[.#][\w\\-]+$/.exec(o.sel)?.[0], next = last && last[0] === '.' ? o.sel + last : stronger([...o.els][0], o.sel); if (!next) break; o.sel = next; }
   }
   return rules.map(({ els, ...r }) => r).filter(r => r.change.length);
 }
