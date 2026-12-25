@@ -2,6 +2,8 @@
 
 Make your page look good without knowing any design words.
 
+![A page before and after Fix](demo/fix.png)
+
 Your AI opens your own running page with a small bar under it. Four things to press:
 
 - **Fix.** matte measures the page and puts right what's wrong with it, in plain words: "Hard to read", "Too crowded", "Two buttons compete", "Too wide for a phone". It's already done when you look. Tap one to take it back.
