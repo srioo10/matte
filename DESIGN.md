@@ -279,3 +279,14 @@ Four colour pickers in the panel. What you set is held as you picked it, not mea
 Everything as in the third test, with 30 new requests and 3 new pages (a museum exhibition, a bicycle repair shop, a weekend trip). The code is the one with the repaint bugs fixed. The same four things have to hold: at least 14% closer after six taps, at least 22 of 30 end closer, at least 0.015 better than random cards, and at least 0.015 better than whole cards only.
 
 `node tests/closer.mjs prepare closer4`, then `run closer4`, once, with the code of the commit that adds this text. A request that crashes is run again once, and counts as not closer if it crashes again. The result goes here, whatever it is.
+
+**The result, run once on 2026-12-26: it failed, one of the four things didn't hold.**
+
+| | goal | result |
+|---|---|---|
+| Closer after six taps | 14% | **15.9%** (0.567 to 0.477) |
+| Requests that end closer | 22 of 30 | **27 of 30** |
+| Better than random cards | 0.015 | **0.007, missed** |
+| Better than whole cards only | 0.015 | **0.031** |
+
+The walk itself works: people get closer in 9 of 10 cases, and saying what you like about a card is worth twice what I asked for. What doesn't show is that Closer chooses its cards well. Random ones get 14.6% closer, nearly the same. The best the knobs can do at all here is 0.416, so six taps get about 60% of the way there. The rest of the distance is in what the knobs can't change, like the arrangement of things. That's where the next work goes, not into choosing cards.
