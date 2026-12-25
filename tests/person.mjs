@@ -1,7 +1,7 @@
 // The test from DESIGN.md: a made-up person has a picture in mind, and we see how fast an AI gets there with and without matte.
 //   node tests/person.mjs prepare            requests, pages and hidden pictures, once
 //   node tests/person.mjs run OUT.json [many at once]
-import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { code, sheet, coder } from './coder.mjs';
+import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { code, sheet, coder } from './coder.mjs'; import { apart } from './apart.mjs';
 const PICTURES = process.env.PICTURES || process.env.MODEL || 'openai/gpt-6-luna';          // who imagines the pictures: another family than the one that writes the code
 const HERE = path.dirname(new URL(import.meta.url).pathname), DATA = path.join(HERE, '../results'), EXAM = !!process.env.EXAM, PAGES = path.join(DATA, EXAM ? 'exam_pages' : 'pages'), CASES = process.env.CASES ? path.resolve(process.env.CASES) : path.join(DATA, EXAM ? 'exam_cases.json' : 'person_cases.json'), MODEL = process.env.MODEL || 'openai/gpt-6-luna', EMPTY = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-person-'));
 Object.assign(process.env, { MATTE_HOME: path.join(EMPTY, 'home'), MATTE_NO_OPEN: '1', MATTE_WAIT: '15000' });
@@ -32,10 +32,6 @@ async function prepare() {
 
 // ---------- how far is one page from another, by eye ----------
 const LOOKAT = `const m = window.__matteDebug; const all = [document.body, ...document.querySelectorAll('body *')].filter(e => !e.closest('#matte-ui,script,style')); return all.map(e => m.eye(e));`;
-export function apart(a, b) {                                                                         // 0 = same, 1 = as different as it gets, for each thing a person would notice
-  const lab = c => { const h = c.h * Math.PI / 180; return [c.l, c.c * Math.cos(h), c.c * Math.sin(h)]; }, col = (x, y) => Math.min(1, Math.hypot(...lab(x).map((v, i) => v - lab(y)[i])) / .35), rel = (x, y, most) => Math.min(1, Math.abs(x - y) / most);
-  return { back: col(a.back, b.back), ink: a.ink && b.ink ? col(a.ink, b.ink) : 0, shadow: rel(a.shadow, b.shadow, 24), round: rel(a.round, b.round, 16), line: rel(a.line, b.line, 3), room: rel(a.room, b.room, 24), size: a.ink ? rel(Math.log(a.size), Math.log(b.size), .4) : 0, weight: a.ink ? rel(a.weight, b.weight, 300) : 0, font: a.ink && a.font !== b.font ? 1 : 0, shine: a.shine !== b.shine ? 1 : 0 };
-}
 const total = (A, B) => A.reduce((s, a, i) => { const d = B[i] ? Object.values(apart(a, B[i])).reduce((x, y) => x + y, 0) : 0; return s + d * a.heavy; }, 0);
 
 // nobody sees which of two pages is closer to the decimal: what the person thinks they see is off by about a tenth. One such person can be lucky, so each case is played by SEEDS of them.
