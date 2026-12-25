@@ -16,7 +16,9 @@ function learn(words, pick, look) {
 // ---------- the page, with the picker added ----------
 const sessions = new Map(), LOCAL = /^(localhost|127(\.\d+){3}|\[?::1\]?|0\.0\.0\.0|[\w-]+\.localhost)$/, TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', ico: 'image/x-icon', woff2: 'font/woff2', woff: 'font/woff' };
 const plainly = f => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/^export |^import .*$/gm, ''), script = s => [plainly('looks.mjs'), ...(s.code ? [plainly('pencil.js')] : [`const CLOSER = (() => {\n${plainly('steer.mjs')}\nreturn { begin, tapped, next, against, toKnobs, library, says, offers, LIKES, hold }; })(), PHOTO = (() => {\n${plainly('photo.mjs')}\nreturn fromPhoto; })(), ARRANGE = (() => {\n${plainly('arrange.mjs')}\nreturn { kids, part, fits, ideas, trial, best, code, breaks }; })(), FAULTS = (() => {\n${plainly('faults.mjs')}\nreturn { faults, toowide }; })();`, plainly('overlay.js')])].join('\n');
+const POLICY = /<meta\b(?=[^>]*http-equiv\s*=\s*["']?content-security-policy)(?:"[^"]*"|'[^']*'|[^>"'])*>/gi;
 function add(s, html) {
+  html = html.replace(POLICY, '');      // a page can lock the picker out from inside too. Only what matte shows changes, never the file
   const cfg = { token: s.token, words: s.words, looks: s.looks, picked: !!s.pick && !s.check, check: s.check, ...(s.check ? { lays: s.pick.lays, fixes: s.pick.fixes } : {}), ...(s.start_ ? { start: s.start_ } : {}) }, put = `<script>window.__matte=${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script><script type="module" src="/__matte/on.js"></script>`;
   return /<\/body>(?![\s\S]*<\/body>)/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => put + '</body>') : html + put;
 }
@@ -127,7 +129,7 @@ const TOOLS = {
 };
 
 // ---------- MCP over stdin and stdout, the 2026-07-28 way and the older one with a handshake ----------
-const NEW = '2026-07-28', OLD = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], INFO = { name: 'matte', version: '0.2.0' };
+const NEW = '2026-07-28', OLD = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], INFO = { name: 'matte', version: '0.2.1' };
 export const about = name => ({ name, description: TOOLS[name][0], inputSchema: { type: 'object', properties: TOOLS[name][1], required: TOOLS[name][2] } });
 export async function answer(m) {
   const p = m.params || {}, asked = p._meta?.['io.modelcontextprotocol/protocolVersion'], modern = asked != null, done = r => ({ jsonrpc: '2.0', id: m.id, result: modern ? { resultType: 'complete', ...r } : r }), fail = (code, message, data) => ({ jsonrpc: '2.0', id: m.id, error: { code, message, ...(data ? { data } : {}) } });
