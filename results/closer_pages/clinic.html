@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oakridge Neighbourhood Clinic</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #1f2933;
+      background: #f8fafc;
+      line-height: 1.5;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .site-header { background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; color: #0f4c5c; text-decoration: none; }
+    .nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav a { color: #334e68; text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    .nav a:hover { color: #0f4c5c; text-decoration: underline; }
+    .hero { padding: 48px 0 36px; }
+    .hero h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.2; color: #102a43; }
+    .hero p { margin: 0 0 22px; max-width: 60ch; color: #486581; }
+    .btn-primary {
+      display: inline-block;
+      background: #0f4c5c;
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #0b3945; }
+    section { padding: 20px 0; }
+    h2 { margin: 0 0 14px; font-size: 1.35rem; color: #102a43; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: #0f4c5c; }
+    .card p { margin: 0; color: #486581; font-size: 0.95rem; }
+    .hours-table {
+      width: 100%;
+      max-width: 460px;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .hours-table th, .hours-table td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .hours-table th { background: #f1f5f9; color: #102a43; font-weight: 600; }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .notice {
+      background: #ecfeff;
+      border-left: 4px solid #0f4c5c;
+      padding: 14px 18px;
+      border-radius: 4px;
+      color: #102a43;
+    }
+    .notice strong { display: block; margin-bottom: 4px; }
+    .faq-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 18px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 1.05rem; color: #102a43; }
+    .faq-item p { margin: 0; color: #486581; font-size: 0.95rem; }
+    .site-footer { margin-top: 32px; padding: 20px 0; border-top: 1px solid #e2e8f0; color: #627d98; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">Oakridge Neighbourhood Clinic</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#hours">Hours</a>
+        <a href="#notice">Notice</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Primary care close to home.</h1>
+      <p>
+        We provide unhurried family medicine, preventive check-ups, and same-day visits for
+        Oakridge residents at 418 Maplewood Avenue.
+      </p>
+      <a class="btn-primary" href="mailto:appointments@oakridgeclinic.org?subject=Appointment%20Request">Book an appointment</a>
+    </section>
+
+    <section id="services">
+      <h2>Our Services</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Family Medicine</h3>
+          <p>Routine physicals, chronic condition management, and ongoing care for children, adults, and seniors.</p>
+        </article>
+        <article class="card">
+          <h3>Vaccinations &amp; Screening</h3>
+          <p>Seasonal flu shots, routine childhood immunizations, travel vaccines, and blood pressure checks.</p>
+        </article>
+        <article class="card">
+          <h3>Same-Day Minor Illness</h3>
+          <p>Prompt evaluation for fevers, earaches, minor sprains, rashes, and prescription renewals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="hours">
+      <h2>Opening Hours</h2>
+      <table class="hours-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Monday – Friday</td>
+            <td>8:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Saturday</td>
+            <td>9:00 AM – 2:00 PM</td>
+          </tr>
+          <tr>
+            <td>Sunday</td>
+            <td>Closed</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="notice">
+      <div class="notice">
+        <strong>Clinic Notice</strong>
+        If you have a fever, cough, or sore throat, please wear a mask upon arrival. Free surgical masks are available at the front desk.
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Common Question</h2>
+      <div class="faq-item">
+        <h3>Are you accepting new patients?</h3>
+        <p>
+          Yes. Dr. Priya Nair and Dr. Thomas Alvarez are welcoming new patients from the local
+          neighbourhood. Call us at (503) 555-0148 or use the booking button above to register.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      418 Maplewood Avenue, Suite 102 &middot; (503) 555-0148 &middot; appointments@oakridgeclinic.org
+    </div>
+  </footer>
+</body>
+</html>

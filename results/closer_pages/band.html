@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cedar &amp; Static — Official Site</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #1f2421; background: #f6f4ef; }
+    .container { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    .site-header { border-bottom: 2px solid #1f2421; padding-bottom: 1rem; margin-bottom: 2rem; }
+    .band-name { margin: 0; font-size: 2.25rem; letter-spacing: -0.02em; }
+    .tagline { margin: 0.25rem 0 0; color: #555c58; }
+    section { margin-bottom: 2.25rem; }
+    h2 { font-size: 1.25rem; margin: 0 0 0.75rem; border-bottom: 1px solid #d5d0c5; padding-bottom: 0.35rem; }
+    .tour-table { width: 100%; border-collapse: collapse; }
+    .tour-table th, .tour-table td { text-align: left; padding: 0.65rem 0.5rem; border-bottom: 1px solid #e2ddd3; }
+    .tour-table th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: #555c58; }
+    .ticket-link { color: #9b3d20; font-weight: 600; text-decoration: none; }
+    .ticket-link:hover { text-decoration: underline; }
+    .record-list { list-style: none; padding: 0; margin: 0; }
+    .record-item { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid #e2ddd3; }
+    .record-meta { color: #555c58; font-size: 0.95rem; }
+    .newsletter-box { background: #ebe7de; border: 1px solid #d5d0c5; border-radius: 6px; padding: 1.25rem; }
+    .newsletter-box p { margin: 0 0 0.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .email-input { flex: 1 1 220px; padding: 0.6rem 0.75rem; border: 1px solid #b9b2a4; border-radius: 4px; font: inherit; }
+    .btn-primary { padding: 0.6rem 1.1rem; background: #9b3d20; color: #fff; border: 0; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; }
+    .btn-primary:hover { background: #7f3018; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="site-header">
+      <h1 class="band-name">Cedar &amp; Static</h1>
+      <p class="tagline">Indie folk &amp; chamber rock from Portland, Oregon</p>
+    </header>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>
+        Cedar &amp; Static began in 2019 as a late-night recording project between siblings Maya and
+        Liam Reyes, later joined by cellist Nora Lindqvist. Blending fingerpicked acoustic guitar,
+        analog tape loops, and quiet harmonies, the trio writes songs about coastal highways,
+        long winters, and the places we leave behind.
+      </p>
+    </section>
+
+    <section class="tour">
+      <h2>Tour Dates</h2>
+      <table class="tour-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>City</th>
+            <th>Venue</th>
+            <th>Tickets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mar 14</td>
+            <td>Seattle, WA</td>
+            <td>Tractor Tavern</td>
+            <td><a class="ticket-link" href="#tickets-seattle">Get Tickets</a></td>
+          </tr>
+          <tr>
+            <td>Mar 18</td>
+            <td>San Francisco, CA</td>
+            <td>The Independent</td>
+            <td><a class="ticket-link" href="#tickets-sf">Get Tickets</a></td>
+          </tr>
+          <tr>
+            <td>Mar 24</td>
+            <td>Denver, CO</td>
+            <td>Globe Hall</td>
+            <td><a class="ticket-link" href="#tickets-denver">Get Tickets</a></td>
+          </tr>
+          <tr>
+            <td>Apr 02</td>
+            <td>Chicago, IL</td>
+            <td>Empty Bottle</td>
+            <td><a class="ticket-link" href="#tickets-chicago">Get Tickets</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="records">
+      <h2>Records</h2>
+      <ul class="record-list">
+        <li class="record-item">
+          <span><strong>Glass Harbor</strong> (LP)</span>
+          <span class="record-meta">2025 · Pinebox Records</span>
+        </li>
+        <li class="record-item">
+          <span><strong>Low Tide on 101</strong> (LP)</span>
+          <span class="record-meta">2022 · Pinebox Records</span>
+        </li>
+        <li class="record-item">
+          <span><strong>Winter Radio</strong> (EP)</span>
+          <span class="record-meta">2020 · Self-Released</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="newsletter">
+      <div class="newsletter-box">
+        <h2>Sign Up for News</h2>
+        <p>Get tour announcements, vinyl pressings, and new demos straight to your inbox.</p>
+        <form class="newsletter-form" action="#" method="post">
+          <label class="sr-only" for="email">Email address</label>
+          <input class="email-input" id="email" name="email" type="email" placeholder="you@example.com" required>
+          <button class="btn-primary" type="submit">Join Mailing List</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

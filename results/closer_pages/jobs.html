@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northstar Jobs — Small Team &amp; Remote Roles</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f6f7f9; color: #1a1d21; line-height: 1.5; }
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+    .header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 1px solid #e2e5ea; margin-bottom: 24px; }
+    .logo { font-size: 1.5rem; font-weight: 700; color: #111; text-decoration: none; }
+    .subtitle { font-size: 0.9rem; color: #5c6470; }
+    .search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+    .search-input { flex: 1; padding: 10px 14px; border: 1px solid #cfd5de; border-radius: 6px; font-size: 0.95rem; background: #fff; }
+    .btn { padding: 10px 18px; background: #1d4ed8; color: #fff; border: none; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn:hover { background: #1e40af; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .tag { padding: 4px 12px; background: #e9ecf1; color: #374151; border-radius: 999px; font-size: 0.82rem; text-decoration: none; }
+    .tag-active { background: #1d4ed8; color: #fff; }
+    .layout { display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start; }
+    .jobs { display: flex; flex-direction: column; gap: 12px; }
+    .job-card { background: #fff; border: 1px solid #e2e5ea; border-radius: 8px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .job-title { font-size: 1.05rem; font-weight: 600; color: #111; margin-bottom: 3px; }
+    .job-company { font-size: 0.9rem; color: #5c6470; }
+    .job-meta { text-align: right; font-size: 0.88rem; white-space: nowrap; }
+    .job-pay { font-weight: 600; color: #0f766e; }
+    .job-place { color: #5c6470; margin-top: 2px; }
+    .post-box { background: #fff; border: 1px solid #e2e5ea; border-radius: 8px; padding: 20px; }
+    .post-box h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    .post-box p { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; }
+    .post-box .btn { width: 100%; text-align: center; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .job-card { flex-direction: column; align-items: flex-start; }
+      .job-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="#" class="logo">Northstar Jobs</a>
+      <span class="subtitle">Curated roles at independent companies</span>
+    </header>
+
+    <form class="search-bar" action="#" method="get">
+      <input class="search-input" type="search" name="q" placeholder="Search by title, skill, or city..." aria-label="Search jobs">
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <nav class="filters" aria-label="Job filters">
+      <a href="#" class="tag tag-active">All</a>
+      <a href="#" class="tag">Engineering</a>
+      <a href="#" class="tag">Design</a>
+      <a href="#" class="tag">Product</a>
+      <a href="#" class="tag">Operations</a>
+      <a href="#" class="tag">Remote</a>
+      <a href="#" class="tag">Full-time</a>
+    </nav>
+
+    <div class="layout">
+      <main class="jobs">
+        <article class="job-card">
+          <div>
+            <h2 class="job-title">Senior Backend Engineer</h2>
+            <p class="job-company">Harborline Analytics &middot; Full-time</p>
+          </div>
+          <div class="job-meta">
+            <div class="job-pay">$145,000 – $170,000</div>
+            <div class="job-place">Remote (US / Canada)</div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <div>
+            <h2 class="job-title">Product Designer</h2>
+            <p class="job-company">Fieldnote Studio &middot; Full-time</p>
+          </div>
+          <div class="job-meta">
+            <div class="job-pay">$120,000 – $140,000</div>
+            <div class="job-place">Chicago, IL (Hybrid)</div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <div>
+            <h2 class="job-title">Technical Support Specialist</h2>
+            <p class="job-company">RelayCloud &middot; Full-time</p>
+          </div>
+          <div class="job-meta">
+            <div class="job-pay">$72,000 – $85,000</div>
+            <div class="job-place">Remote (Anywhere)</div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <div>
+            <h2 class="job-title">Staff Frontend Developer</h2>
+            <p class="job-company">Kestrel Ledger &middot; Full-time</p>
+          </div>
+          <div class="job-meta">
+            <div class="job-pay">$160,000 – $185,000</div>
+            <div class="job-place">New York, NY</div>
+          </div>
+        </article>
+
+        <article class="job-card">
+          <div>
+            <h2 class="job-title">Operations &amp; Finance Manager</h2>
+            <p class="job-company">Brightwood Robotics &middot; Full-time</p>
+          </div>
+          <div class="job-meta">
+            <div class="job-pay">$105,000 – $125,000</div>
+            <div class="job-place">Austin, TX</div>
+          </div>
+        </article>
+      </main>
+
+      <aside class="post-box">
+        <h2>Hiring for your team?</h2>
+        <p>Reach over 18,000 engineers, designers, and operators looking for their next role. Listings stay live for 30 days and include a spot in our weekly digest.</p>
+        <a href="#" class="btn">Post a job — $199</a>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
