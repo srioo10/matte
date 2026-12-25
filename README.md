@@ -36,6 +36,14 @@ Then talk like you always do: "make the pricing page less corporate".
 - Type what is still off, like "the button should be orange". Your AI puts your pick in and adds just that.
 - Say "none of these" and write what you pictured. Your AI comes back with closer ones.
 
+## Draw on it instead
+
+Say "let me draw it" and the AI gives you an address and a 6-digit code. Open it on an iPad on the same Wi-Fi and your running page is there. The Pencil draws, a finger scrolls. Circle a button and write "red", cross out a price, draw an arrow, press Send.
+
+The AI gets a picture of the page with your ink on it, and the exact element under every mark. When it's done the page reloads on the iPad with your drawing faded on top, so you can see if it did what you meant.
+
+Only a device that typed the code gets in, 8 wrong codes lock it, and it closes when the AI's program does. It's plain http, so use it on a Wi-Fi you trust.
+
 ## Where the looks come from
 
 Your AI brings them, written for the page you have open. You can also name something whose feel you like, and matte takes its colours, type and spacing, not its layout or its content:
@@ -63,5 +71,6 @@ The test is in [DESIGN.md](DESIGN.md), written before the results. The part that
 
 ```
 node --test tests/test.mjs  the tests, about 10 seconds
+node --test tests/pencil.test.mjs  drawing, with a simulated pencil
 node tests/keeps.mjs 60     does it remember, and does the check catch wrong values
 ```
