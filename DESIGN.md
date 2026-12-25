@@ -290,3 +290,24 @@ Everything as in the third test, with 30 new requests and 3 new pages (a museum 
 | Better than whole cards only | 0.015 | **0.031** |
 
 The walk itself works: people get closer in 9 of 10 cases, and saying what you like about a card is worth twice what I asked for. What doesn't show is that Closer chooses its cards well. Random ones get 14.6% closer, nearly the same. The best the knobs can do at all here is 0.416, so six taps get about 60% of the way there. The rest of the distance is in what the knobs can't change, like the arrangement of things. That's where the next work goes, not into choosing cards.
+
+## Fix, Layout and Comment, 2026-12-26
+
+matte asked people to know what they want. Someone who has never designed anything doesn't, and the panel had 14 controls and covered half the page. So the bar now starts with four words: **Fix, Look, Layout, Comment**, and the controls wait behind "Fine-tune".
+
+What others do, read on 2026-12-26 in their own docs: [Impeccable](https://github.com/pbakaus/impeccable) (live mode) lets you click an element, and an AI writes three variants into your code. [Design and Refine](https://github.com/0xdesign/design-plugin) has an AI build five versions of a component on a page of its own. Live Canvas and [Agentation](https://github.com/benjitaylor/agentation) let you click an element and leave a comment for the AI. All of them need an AI for every version, a dev server or a change to your code before you see one, and you have to tell them what's wrong.
+
+- **Fix** (`faults.mjs`) measures 15 things and puts them right on the spot, in plain words: contrast, text size, line length, line height, crowded boxes, small buttons, two buttons that compete, a headline that belongs to the wrong text or doesn't lead, long centred text, too many sizes, corners that don't match, stretched pictures, boxes that nearly touch, and pages wider than a phone. A fix that would break something is dropped, one that doesn't fit a phone stays off phones, and it measures again after fixing.
+- **Layout** (`arrange.mjs`) works out other arrangements from what's in a part: a line, a set of alike things, two halves or a stack. Each is tried on a hidden copy at five widths. What sticks out, overlaps, gets cut off, squeezed or empty isn't shown. Below the width where it stops working the page keeps its own layout.
+- **Comment** gives the AI your words with the exact element.
+
+### The test, written before it ran
+
+`node tests/faults.mjs` on 9 pages that this part has never seen (from the second, third and fourth Closer tests). It plants up to 15 faults into each, one at a time, where the page has a place for them. A second way of looking (where the letters are, not where the boxes are) judges if something broke, at 1440, 1130, 900, 760 and 390 pixels. matte itself never tries 1130, 900 and 760.
+
+1. At least 85% of the planted faults are found.
+2. At least 95% of those are gone on the finished page.
+3. At most 3% of the finished pages have words that overlap, get cut off, or a page that scrolls sideways, where they didn't before.
+4. At least 98% of all layouts offered, for every part of every page, are whole at all five widths.
+
+Once, with the code of the commit that adds this text. The result goes here, whatever it is. It says nothing about taste: whether a page is nicer afterwards only people can say.

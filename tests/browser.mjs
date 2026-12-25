@@ -14,7 +14,7 @@ export async function browser() {
     const run = async js => { const r = await go('Runtime.evaluate', { expression: `(async()=>{${js}})()`, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
     const until = async (js, ms = 40000) => { for (const t = Date.now(); Date.now() - t < ms;) { try { const v = await run(`return ${js}`); if (v) return v; } catch { /* the page is still loading */ } await new Promise(r => setTimeout(r, 80)); } throw new Error('waited too long for ' + js); };
     const key = async (key, code = key, windowsVirtualKeyCode = { Tab: 9, ArrowLeft: 37, ArrowRight: 39 }[key]) => { for (const type of ['rawKeyDown', 'keyUp']) await go('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode }); };
-    return { run, until, key, shot: async f => fs.writeFileSync(f, Buffer.from((await go('Page.captureScreenshot', { format: 'png' })).data, 'base64')), close: () => call('Target.closeTarget', { targetId }) };
+    return { run, until, key, size: w => go('Emulation.setDeviceMetricsOverride', { width: w, height, deviceScaleFactor: 1, mobile: false }), shot: async f => fs.writeFileSync(f, Buffer.from((await go('Page.captureScreenshot', { format: 'png' })).data, 'base64')), close: () => call('Target.closeTarget', { targetId }) };
   };
   return { page, errors, close: async () => { p.removeAllListeners('exit'); p.kill(); await new Promise(r => p.on('exit', r)); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } };
 }

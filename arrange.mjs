@@ -88,6 +88,8 @@ function broken(was, is, o) {
   if (!o.scrolls) for (let i = 0; i < is.leaf.length; i++) for (let j = i + 1; j < is.leaf.length; j++) { const a = is.leaf[i], b = is.leaf[j]; if (cross(a.b, b.b) && !cross(was.leaf[i].b, was.leaf[j].b) && !a.x.contains(b.x) && !b.x.contains(a.x)) return 'things overlap'; }
   return '';
 }
+/** What a change would break in `e`, or ''. The change is taken back either way. */
+export const breaks = (e, change, undo) => { const was = shot(e); change(); const bad = broken(was, shot(e), {}); undo(); return bad; };
 /** The look of an arrangement in numbers: where each thing starts and how wide it is, next to the part itself. */
 const print = s => s.leaf.slice(0, 60).flatMap(l => [l.b.left - s.top.left, l.b.top - s.top.top, l.b.width]), near = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 9);
 /** Tries every idea on the page as wide as it is now: what breaks, and what it looks like. */
