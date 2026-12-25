@@ -230,7 +230,7 @@ It passes if all four hold:
 
 1. After six taps the mean distance is at least 14% lower than at the start.
 2. At least 22 of the 30 requests end closer.
-3. It is at least 0.015 better than random cards, where you can also say what you like. That's a harder control than before: on practice requests such random cards are already 14% to 17% better than the start, and Closer's lead was 0.029.
+3. It is at least 0.015 better than random cards, where you can also say what you like. That's a harder control than before: on practice requests such random cards already end 13% to 17% closer than the start, and Closer's lead was 0.029.
 4. It is at least 0.015 better than Closer as it was, with whole cards only.
 
 `node tests/closer.mjs prepare closer3`, then `run closer3`, once, with the code of the commit that adds this text. A request that crashes is run again once, and counts as not closer if it crashes again. The result goes here, whatever it is.
