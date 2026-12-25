@@ -11,7 +11,7 @@ const INK = ['page', 'card', 'ink', 'main'], MORE = ['band', 'block', 'soft', 'l
 /** From what stands on the page (colours as LCH) to a point, and back to the knobs that make it. `base`: the look the knobs go on top of. */
 export const point = n => ({ ...Object.fromEntries(MORE.filter(c => n[c]).map(c => [c, Array.isArray(n[c]) ? n[c] : lab(n[c])])), ...Object.fromEntries(INK.map(c => [c, Array.isArray(n[c]) ? n[c] : lab(n[c])])), ...Object.fromEntries(Object.keys(SHAPE).map(s => [s, n[s]])), hard: n.shadow === 'hard' || n.hard === true, font: n.font, text: n.text, wash: n.wash || 'none' });
 export function toKnobs(p, base) {
-  const k = Object.fromEntries([...INK, ...MORE].filter(c => p[c]).map(c => [c, hex(p[c])])); const off = (n, by) => Math.abs(p[n] - base[n]) >= by;                      // what stayed the same stays the look's own
+  const k = Object.fromEntries([...INK, ...MORE].filter(c => p[c] && !(base.worn?.own && base[c] && Math.hypot(...p[c].map((v, i) => v - base[c][i])) < .015)).map(c => [c, hex(p[c])])); const off = (n, by) => Math.abs(p[n] - base[n]) >= by;                      // what stayed the same stays the look's own
   if (off('round', 1)) k.round = Math.round(p.round); if (off('border', .5)) k.border = Math.round(p.border * 2) / 2; if (off('depth', .04) || p.hard !== base.hard && p.depth >= .06) { k.shadow = p.depth < .06 ? 'none' : p.hard ? 'hard' : 'soft'; k.depth = +p.depth.toFixed(2); }
   const on = base.worn || { space: 1, size: 1, weight: 0 };                  // the look may already have turned these: go on from there
   k.space = +clamp(on.space * p.space / base.space, .4, 2.4).toFixed(2); k.size = +clamp(on.size * p.size / base.size, .6, 1.8).toFixed(2); k.weight = Math.round((on.weight + p.weight - base.weight) / 100) * 100; if (p.font !== base.font) k.font = p.font; if (p.text !== base.text) k.text = p.text; if (p.wash !== base.wash) k.wash = p.wash; return k;
@@ -68,8 +68,13 @@ export function begin(table, took, paint = took, others = [], seed = 1, how = HO
 export function tapped(s, cards, i) {
   const { r, how } = s, C = cards.map(flat), w = s.all.map(p => { const f = flat(p), d = C.map(c => gap(c, f)), mine = d[i], off = .12 * (mine + 1); return 1 / d.reduce((t, x) => t + Math.exp(clamp((mine - x) / off * how.sharp / 9, -30, 30)), 0); }), sum = w.reduce((a, b) => a + b, 0), all = [], here = cards[i];
   let at = r() / how.many, k = 0, run = w[0] / sum; for (let n = 0; n < how.many; n++) { while (at > run && k < w.length - 1) run += w[++k] / sum; const p = s.all[k]; let q = r() < how.stay ? p : shake(p, r, .5); if (!readable(q)) q = p; all.push(q); at += 1 / how.many; }
-  return { ...s, all, here, round: s.round + 1 };
+  return { ...s, all: s.held ? all.map(p => kept(p, s.held, here)) : all, here, round: s.round + 1 };
 }
+/** What you set by hand stays as it is, in every picture you could still have in mind. `fields`: page, ink, round and so on. Text that can't be read on it takes the text colour you have. */
+export function hold(s, here, fields) {
+  const held = { ...s.held }; for (const f of fields) if (here[f] !== undefined) held[f] = here[f]; return { ...s, held, here, all: s.all.map(p => kept(p, held, here)) };
+}
+const kept = (p, held, here) => { const q = { ...p, ...held }; return readable(q) ? q : { ...q, ink: here.ink }; };
 /** The next looks: each one is picked so that, with the ones before it and the one you have, whatever you picture is as near as possible to one of them. */
 export function next(s, count = 6) {
   const few = (n, step, off = 0) => Array.from({ length: n }, (_, i) => s.all[(i * step + off) % s.all.length]), here = flat(s.here), heads = few(s.how.heads, 5, 3).map(flat), near = heads.map(h => gap(here, h)), out = [];

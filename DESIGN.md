@@ -251,3 +251,21 @@ By tap: 0.602, 0.579, 0.567, 0.557, 0.546, 0.553, 0.554.
 Saying what you like helps. Closer's own choice of cards doesn't, once you can say that: it is quicker for the first four taps and then random cards catch up. The 18.3% in practice was too good, because I had picked the settings on those requests.
 
 There was also less to win than before. The first looks started nearer (0.602, against 0.663 in the second test), and with every knob set exactly right it would still have been 0.510. So the bigger part of the distance is now in what the knobs can't do at all. These 30 requests are practice from now on.
+
+## Repainting only what changed, 2026-12-26
+
+Setting colours by hand on a page made things worse, which can't be right when the colours are the right ones. Three bugs were behind it:
+
+- Going on from a look the AI had written, matte repainted the whole page in its own scheme. Wearing the very same look again already cost 0.02. Now it moves only the colours that changed, and shades that belong to them move along. Wearing the same look costs exactly 0.
+- A light card on a dark page was taken for a dark block and got the wrong text colour.
+- The average colour of a gradient or a pattern was a guess. Now it's worked out properly: on 90 backgrounds the median error against the real pixels went from 7.6 to 0.3.
+
+The third one also sits in what I measure with, so numbers from here on can't be compared with the ones above. On all 120 practice requests, two people each, six taps:
+
+| | start | after six taps | |
+|---|---|---|---|
+| before | 0.672 | 0.569 | 15.3% closer |
+| now | 0.673 | 0.556 | 17.4% closer |
+| now, with random cards | 0.673 | 0.590 | 12.4% closer |
+
+This is practice, on requests I worked with. It isn't a fourth test.

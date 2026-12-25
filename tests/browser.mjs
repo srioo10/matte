@@ -6,7 +6,7 @@ export const finished = told => fs.readFileSync(/CSS is in (.+\.css)$/m.exec(tol
 export async function browser() {
   if (!found) return null; const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-chrome-')), p = spawn('nice', ['-n', '19', found, '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', '--no-sandbox', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const ws = await new Promise((ok, no) => { let t = ''; p.stderr.on('data', d => { t += d; const m = /ws:\/\/\S+/.exec(t); if (m) ok(m[0]); }); p.on('exit', () => no(new Error('no browser: ' + t.slice(-300)))); }), sock = new WebSocket(ws); await new Promise(r => sock.onopen = r);
-  process.on('exit', () => p.kill());
+  process.on('exit', () => { p.kill('SIGKILL'); try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }); for (const s of ['SIGTERM', 'SIGINT', 'SIGHUP']) if (!process.listenerCount(s)) process.on(s, () => process.exit(1));      // a stopped test takes its browser with it
   let n = 0; const waiting = new Map(), errors = []; sock.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { const [ok, no] = waiting.get(m.id) || []; waiting.delete(m.id); m.error ? no?.(new Error(m.error.message)) : ok?.(m.result); } else if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text); };
   const call = (method, params = {}, sessionId) => new Promise((ok, no) => { waiting.set(++n, [ok, no]); sock.send(JSON.stringify({ id: n, method, params, sessionId })); });
   const page = async (url, width = 1280, height = 900) => {

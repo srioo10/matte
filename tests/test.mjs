@@ -1,7 +1,7 @@
 // node --test tests/test.mjs   (the browser tests need a Chromium: set CHROME or have Playwright's)
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import http from 'node:http'; import { spawn } from 'node:child_process';
 const home = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-test-')); Object.assign(process.env, { MATTE_HOME: home, MATTE_NO_OPEN: '1', MATTE_WAIT: '8000' });
-const M = await import('../looks.mjs'), { toKnobs } = await import('../steer.mjs'), { answer } = await import('../server.mjs'), { browser, finished } = await import('./browser.mjs'), { coder, sheet } = await import('./coder.mjs');
+const M = await import('../looks.mjs'), { toKnobs, begin, hold, next, tapped, library } = await import('../steer.mjs'), { answer } = await import('../server.mjs'), { browser, finished } = await import('./browser.mjs'), { coder, sheet } = await import('./coder.mjs');
 const DEMO = new URL('../demo/index.html', import.meta.url).pathname, call = async (name, args = {}) => (await answer({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } })).result, say = async (...a) => (await call(...a)).content[0].text, link = t => /http:\S+/.exec(t)[0];
 const B = await browser(), R = "document.querySelector('#matte-ui').shadowRoot"; test.after(async () => { await B?.close(); fs.rmSync(home, { recursive: true, force: true }); setTimeout(() => process.exit(), 50).unref(); });
 
@@ -66,6 +66,19 @@ test('more room reaches plain sections and margins, and leaves gutters, automati
   const p = await open({ page: f, words: 'roomier rooms', looks: [{ name: 'Same', see: 'Same.', knobs: {} }] }), at = space => p.run(`window.__matteDebug.tune({ space: ${space} }); window.__matteDebug.settle(); const c = (s, v) => getComputedStyle(document.querySelector(s))[v]; return [c('section', 'padding'), c('h2', 'marginBottom'), c('.card', 'padding'), c('.wrap', 'padding'), c('ul', 'paddingLeft'), c('th', 'paddingLeft') === c('td', 'paddingLeft') && c('th', 'paddingTop') === c('td', 'paddingTop'), document.querySelector('.col').getBoundingClientRect().bottom - document.querySelector('.end').getBoundingClientRect().bottom]`);
   assert.deepEqual(await at(1), ['40px 24px 30px', '20px', '20px', '0px 20px', '40px', true, 0]); assert.deepEqual(await at(1.5), ['60px 29px 45px', '27px', '30px', '0px 20px', '40px', true, 0]);
   await p.run(`${R}.querySelector('#use').click()`); assert.match(finished(await say('wait_for_pick')), /section \{[^}]*padding: 60px 29px 45px/); await p.close();
+});
+test('a light box on a dark page is a card, a dark one on a light page is a dark block', () => {
+  const is = (bg, box) => M.partOf({ backgroundColor: box, color: 'rgb(20, 20, 20)', card: true, height: 400 }, 'surface', { mode: 'light', bg: M.toLch(M.parse(bg)), ink: M.toLch({ r: 20, g: 20, b: 20, a: 1 }), main: null }).part;
+  assert.equal(is('rgb(24, 90, 58)', 'rgb(255, 254, 251)'), 'card'); assert.equal(is('rgb(244, 246, 248)', 'rgb(20, 26, 40)'), 'block'); assert.equal(is('rgb(244, 246, 248)', 'rgb(255, 255, 255)'), 'card');
+});
+test('a pattern counts for as much as it covers', () => {
+  const near = (a, [r, g, b, o]) => { assert.ok(Math.hypot(a.r - r, a.g - g, a.b - b) < 4, JSON.stringify(a)); assert.ok(Math.abs(a.a - o) < .03, JSON.stringify(a)); }, dot = 'rgb(74, 52, 32)', none = 'rgba(0, 0, 0, 0)';
+  near(M.average(`radial-gradient(circle, ${dot} 3.5px, ${none} 4.5px)`, '28px 28px', 900, 700), [74, 52, 32, Math.PI * 16 / 784]); near(M.average(`repeating-linear-gradient(45deg, ${dot} 0px, ${dot} 2px, ${none} 2px, ${none} 8px)`, 'auto', 900, 700), [74, 52, 32, .25]);
+  near(M.average('linear-gradient(rgb(0, 0, 0), rgb(200, 100, 50))', 'auto', 300, 300), [100, 50, 25, 1]); near(M.average(`linear-gradient(90deg, ${none} 50%, ${dot} 50%), linear-gradient(rgb(255, 255, 255), rgb(255, 255, 255))`, 'auto', 200, 100), [164.5, 153.5, 143.5, 1]);
+});
+test('what you set by hand stays through every round of Closer, and the text on it can be read', () => {
+  const others = library(JSON.parse(fs.readFileSync(new URL('../pictures.json', import.meta.url)))), here = { ...others[3], page: [.2, .01, -.02], ink: [.93, 0, 0] }; let s = hold(begin(others.slice(0, 4), 3, 3, others, 5), here, ['page', 'round']);
+  for (let n = 0; n < 4; n++) { const cards = next(s); assert.equal(cards.length, 6); for (const c of cards) { assert.deepEqual(c.page, here.page); assert.equal(c.round, here.round); assert.ok(Math.abs(c.ink[0] - .2) > .38, 'text ' + c.ink[0]); } s = tapped(s, [s.here, ...cards], 1 + n); }
 });
 test('Closer goes on from the look you picked, and leaves alone what a card leaves alone', () => {
   
