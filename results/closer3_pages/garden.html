@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elmwood Community Garden</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #243026; background: #f7f6f1; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .site-header { background: #2f5233; color: #fff; padding: 16px 0; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .site-title { font-size: 1.25rem; font-weight: 700; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { color: #e8f0e6; text-decoration: none; font-size: 0.95rem; }
+    .nav-links a:hover { text-decoration: underline; }
+    .welcome { padding: 48px 0 32px; text-align: center; }
+    .welcome h1 { font-size: 2.1rem; margin-bottom: 12px; color: #1e3a23; }
+    .welcome p { max-width: 600px; margin: 0 auto 24px; color: #475649; }
+    .btn-primary { display: inline-block; background: #2f5233; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+    .btn-primary:hover { background: #234027; }
+    section { padding: 28px 0; }
+    h2 { font-size: 1.45rem; margin-bottom: 16px; color: #1e3a23; }
+    .plot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .plot-card { background: #fff; border: 1px solid #dce2d8; border-radius: 8px; padding: 20px; }
+    .plot-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .plot-meta { font-weight: 700; color: #2f5233; margin-bottom: 8px; font-size: 0.95rem; }
+    .plot-card p { font-size: 0.92rem; color: #475649; }
+    .hours-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dce2d8; }
+    .hours-table th, .hours-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e6ebe3; }
+    .hours-table th { background: #eef2eb; color: #1e3a23; }
+    .quote-box { background: #eef2eb; border-left: 4px solid #2f5233; padding: 20px 24px; border-radius: 4px; margin-bottom: 40px; }
+    .quote-box p { font-family: Georgia, serif; font-style: italic; margin-bottom: 8px; }
+    .quote-box cite { font-style: normal; font-weight: 600; font-size: 0.9rem; color: #3d4d40; }
+    .site-footer { border-top: 1px solid #dce2d8; padding: 20px 0; font-size: 0.88rem; color: #566658; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-title">Elmwood Community Garden</div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#plots">Plots</a></li>
+          <li><a href="#hours">Opening Hours</a></li>
+          <li><a href="#story">Community</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <h1>Grow Fresh Food With Your Neighbors</h1>
+      <p>Elmwood Community Garden offers sunny raised beds, shared tools, and organic compost for local residents of all experience levels.</p>
+      <a href="#plots" class="btn-primary">Get a Plot</a>
+    </section>
+
+    <section id="plots">
+      <h2>Available Garden Plots</h2>
+      <div class="plot-grid">
+        <article class="plot-card">
+          <h3>Herb &amp; Salad Bed</h3>
+          <p class="plot-meta">4 ft &times; 4 ft &middot; $25 / season</p>
+          <p>Ideal for beginners growing leafy greens, radishes, basil, and compact patio tomatoes.</p>
+        </article>
+        <article class="plot-card">
+          <h3>Standard Plot</h3>
+          <p class="plot-meta">4 ft &times; 8 ft &middot; $45 / season</p>
+          <p>Our most popular raised bed with room for trellised beans, peppers, and summer squash.</p>
+        </article>
+        <article class="plot-card">
+          <h3>Family Plot</h3>
+          <p class="plot-meta">8 ft &times; 12 ft &middot; $75 / season</p>
+          <p>Spacious ground-level bed suited for households planting root crops, corn, and perennials.</p>
+        </article>
+        <article class="plot-card">
+          <h3>Accessible Raised Bed</h3>
+          <p class="plot-meta">3 ft &times; 8 ft &middot; $35 / season</p>
+          <p>Waist-high cedar bed with wide gravel paths nearby for comfortable seated or standing gardening.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="hours">
+      <h2>Opening Hours</h2>
+      <table class="hours-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Gate Hours</th>
+            <th>Tool Shed &amp; Volunteer Desk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Monday &ndash; Friday</td>
+            <td>6:30 AM &ndash; 8:00 PM</td>
+            <td>4:00 PM &ndash; 7:00 PM</td>
+          </tr>
+          <tr>
+            <td>Saturday</td>
+            <td>7:00 AM &ndash; 8:00 PM</td>
+            <td>9:00 AM &ndash; 2:00 PM</td>
+          </tr>
+          <tr>
+            <td>Sunday</td>
+            <td>8:00 AM &ndash; 7:00 PM</td>
+            <td>10:00 AM &ndash; 1:00 PM</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="story">
+      <h2>From Our Gardeners</h2>
+      <blockquote class="quote-box">
+        <p>"I joined three springs ago knowing nothing about soil or pruning. Now my Saturday mornings are spent trading seedlings and cherry tomatoes with neighbors I never would have met otherwise."</p>
+        <cite>&mdash; Martha Alvarez, Plot #14 Gardener</cite>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Elmwood Community Garden &middot; 412 Birch Lane &middot; Open April through November</div>
+  </footer>
+</body>
+</html>

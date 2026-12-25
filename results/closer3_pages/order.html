@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order #4812 — Cedar &amp; Page Bookshop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: Georgia, serif;
+      color: #2c2825;
+      background: #f7f4ef;
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1px solid #e2dbd0;
+      padding: 32px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #e2dbd0;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .shop { font-size: 13px; color: #6e655c; margin: 0 0 4px; }
+    h1 { font-size: 24px; margin: 0; }
+    .status {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      background: #e6efe6;
+      color: #24522a;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #ece6dc; }
+    th { font-family: system-ui, sans-serif; font-size: 12px; text-transform: uppercase; color: #6e655c; }
+    .price { text-align: right; white-space: nowrap; }
+    tfoot td { font-weight: bold; border-bottom: none; border-top: 2px solid #2c2825; }
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .box { border: 1px solid #e2dbd0; padding: 16px; background: #faf7f2; }
+    .box h2, .message-form h2 { font-size: 15px; margin: 0 0 8px; }
+    .box p { margin: 0; font-size: 14px; color: #4a433d; }
+    .message-form label { display: block; font-size: 14px; margin-bottom: 6px; }
+    .message-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cfc6b8;
+      font: inherit;
+      margin-bottom: 12px;
+    }
+    .btn {
+      font-family: system-ui, sans-serif;
+      background: #2c2825;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <p class="shop">Cedar &amp; Page Bookshop</p>
+        <h1>Order #4812</h1>
+      </div>
+      <span class="status">Shipped</span>
+    </header>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Author</th>
+          <th class="price">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>The Left Hand of Darkness</td>
+          <td>Ursula K. Le Guin</td>
+          <td class="price">$16.50</td>
+        </tr>
+        <tr>
+          <td>Invisible Cities</td>
+          <td>Italo Calvino</td>
+          <td class="price">$14.00</td>
+        </tr>
+        <tr>
+          <td>Piranesi</td>
+          <td>Susanna Clarke</td>
+          <td class="price">$18.25</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">Total</td>
+          <td class="price">$48.75</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <section class="boxes">
+      <div class="box">
+        <h2>Delivery Address</h2>
+        <p>
+          Hannah Alvarez<br>
+          418 Maplewood Avenue, Apt 3B<br>
+          Portland, OR 97205
+        </p>
+      </div>
+      <div class="box">
+        <h2>Payment</h2>
+        <p>
+          Visa ending in 4092<br>
+          Paid on October 14, 2026<br>
+          Receipt #CP-9031
+        </p>
+      </div>
+    </section>
+
+    <form class="message-form" action="#" method="post">
+      <h2>Leave a Message</h2>
+      <label for="order-note">Questions about your parcel or gift wrapping?</label>
+      <textarea id="order-note" name="message" rows="3" placeholder="Write a short note to the bookshop..."></textarea>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </main>
+</body>
+</html>

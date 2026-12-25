@@ -234,3 +234,20 @@ It passes if all four hold:
 4. It is at least 0.015 better than Closer as it was, with whole cards only.
 
 `node tests/closer.mjs prepare closer3`, then `run closer3`, once, with the code of the commit that adds this text. A request that crashes is run again once, and counts as not closer if it crashes again. The result goes here, whatever it is.
+
+### The result, 2026-12-26: failed
+
+It ran once and nothing crashed. The runs are in `results/closer3_result.json`.
+
+| Rule | Needed | Got | |
+|---|---|---|---|
+| 1. closer after six taps | 14% | 8.1% (0.602 to 0.554) | failed |
+| 2. requests that end closer | 22 of 30 | 19 of 30 | failed |
+| 3. better than random cards | 0.015 | 0.003 (0.557 with random cards) | failed |
+| 4. better than whole cards only | 0.015 | 0.019 (0.573 with whole cards) | passed |
+
+By tap: 0.602, 0.579, 0.567, 0.557, 0.546, 0.553, 0.554.
+
+Saying what you like helps. Closer's own choice of cards doesn't, once you can say that: it is quicker for the first four taps and then random cards catch up. The 18.3% in practice was too good, because I had picked the settings on those requests.
+
+There was also less to win than before. The first looks started nearer (0.602, against 0.663 in the second test), and with every knob set exactly right it would still have been 0.510. So the bigger part of the distance is now in what the knobs can't do at all. These 30 requests are practice from now on.

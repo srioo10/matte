@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical SQL &amp; Data Modeling — Course Overview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f8; color: #1e293b; line-height: 1.6; padding: 2rem 1rem; }
+    .container { max-width: 760px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 2rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: #0f172a; }
+    .description { color: #475569; margin-bottom: 1.5rem; }
+    .progress-box { margin-bottom: 2rem; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { width: 37.5%; height: 100%; background: #2563eb; }
+    h2 { font-size: 1.125rem; margin-bottom: 0.75rem; color: #0f172a; }
+    .lesson-list { list-style: none; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 2rem; }
+    .lesson-item { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1rem; border-bottom: 1px solid #e2e8f0; gap: 1rem; }
+    .lesson-item:last-child { border-bottom: none; }
+    .lesson-title { font-weight: 500; }
+    .lesson-meta { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; font-size: 0.875rem; }
+    .lesson-length { color: #64748b; }
+    .tag { padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+    .tag-done { background: #dcfce7; color: #166534; }
+    .tag-open { background: #f1f5f9; color: #475569; }
+    .teacher-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.75rem; }
+    .teacher-name { font-weight: 600; margin-bottom: 0.25rem; }
+    .teacher-bio { font-size: 0.925rem; color: #475569; }
+    .btn-primary { display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 8px; }
+    .btn-primary:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Practical SQL &amp; Data Modeling</h1>
+      <p class="description">Learn how to design clean relational schemas, write analytical queries, and optimize database performance for real-world applications.</p>
+    </header>
+
+    <section class="progress-box" aria-label="Course progress">
+      <div class="progress-label">
+        <span>Course progress</span>
+        <span>3 of 8 lessons completed (38%)</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Lessons</h2>
+      <ol class="lesson-list">
+        <li class="lesson-item">
+          <span class="lesson-title">1. Relational Thinking and Table Design</span>
+          <span class="lesson-meta">
+            <span class="lesson-length">14 min</span>
+            <span class="tag tag-done">done</span>
+          </span>
+        </li>
+        <li class="lesson-item">
+          <span class="lesson-title">2. Primary Keys, Foreign Keys, and Constraints</span>
+          <span class="lesson-meta">
+            <span class="lesson-length">18 min</span>
+            <span class="tag tag-done">done</span>
+          </span>
+        </li>
+        <li class="lesson-item">
+          <span class="lesson-title">3. Filtering, Sorting, and Aggregating Data</span>
+          <span class="lesson-meta">
+            <span class="lesson-length">22 min</span>
+            <span class="tag tag-done">done</span>
+          </span>
+        </li>
+        <li class="lesson-item" id="lesson-4">
+          <span class="lesson-title">4. Mastering Inner, Left, and Self Joins</span>
+          <span class="lesson-meta">
+            <span class="lesson-length">26 min</span>
+            <span class="tag tag-open">open</span>
+          </span>
+        </li>
+        <li class="lesson-item">
+          <span class="lesson-title">5. Subqueries and Common Table Expressions</span>
+          <span class="lesson-meta">
+            <span class="lesson-length">24 min</span>
+            <span class="tag tag-open">open</span>
+          </span>
+        </li>
+        <li class="lesson-item">
+          <span class="lesson-title">6. Window Functions for Running Totals and Ranking</span>
+          <span class="lesson-meta">
+            <span class="lesson-length">29 min</span>
+            <span class="tag tag-open">open</span>
+          </span>
+        </li>
+        <li class="lesson-item">
+          <span class="lesson-title">7. Indexing Strategies and Query Plans</span>
+          <span class="lesson-meta">
+            <span class="lesson-length">21 min</span>
+            <span class="tag tag-open">open</span>
+          </span>
+        </li>
+        <li class="lesson-item">
+          <span class="lesson-title">8. Transactions, Locks, and Schema Migrations</span>
+          <span class="lesson-meta">
+            <span class="lesson-length">25 min</span>
+            <span class="tag tag-open">open</span>
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="teacher-box">
+      <p class="teacher-name">Instructor: Elena Navarro, Principal Data Engineer</p>
+      <p class="teacher-bio">Elena has spent 12 years building high-throughput analytics pipelines and PostgreSQL backends for fintech and healthcare teams. She focuses on clear mental models and practical debugging techniques.</p>
+    </aside>
+
+    <a href="#lesson-4" class="btn-primary">Continue to Lesson 4</a>
+  </main>
+</body>
+</html>
