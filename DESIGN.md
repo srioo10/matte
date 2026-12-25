@@ -130,3 +130,9 @@ Distance to the picture, on requests that were used to build it:
 - With eyes that are never off, the last two rows end at 0.582 and 0.552. So near the goal it's the person who can't tell small differences apart, and that's what Back is for.
 - With every knob set exactly right the distance would still be about 0.50, because knobs can't make everything a picture has.
 - The settings differ by about 0.02 from run to run, so the last two rows of settings are not clearly different from each other.
+
+## Start from a photo, 2026-12-25
+
+`photo.mjs` looks at the photo on 120 by 120 dots. It finds up to nine colours, starting far apart so that a small bright thing isn't lost, and measures how light and how busy the photo is. A calm photo gives round corners and soft shadows, a busy one sharp corners and lines. That makes six looks, about 0.3 s after dropping it, and Closer goes on from there. Text gets at least 7:1 against the page and the cards. That was checked on 300 made-up photos and looked at on four real ones.
+
+The test for it found a bug that had been there all along: a background longer than 150 characters was cut off in the finished CSS, and everything after it was lost. Every look with a glow had that. Fixed.

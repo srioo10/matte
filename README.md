@@ -29,6 +29,7 @@ Then talk like you always do: "make the pricing page less corporate".
 
 - See the looks side by side, live, and switch between them.
 - Press **Closer** and get six new ones around the one you picked. Tap the nearest, press it again, and you walk towards what you pictured. It takes a fifth of a second and asks no AI.
+- **Start from a photo**: drop one on the page and get six looks out of it, then go Closer from there. The photo never leaves the page.
 - Put the colours of one look on the shape of another.
 - Make the page light or dark, whichever way the look came.
 - Set strength, corners, space, heading size, weight, typeface, colour and hue.

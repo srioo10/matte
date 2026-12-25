@@ -15,7 +15,7 @@ function learn(words, pick, look) {
 
 // ---------- the page, with the picker added ----------
 const sessions = new Map(), LOCAL = /^(localhost|127(\.\d+){3}|\[?::1\]?|0\.0\.0\.0|[\w-]+\.localhost)$/, TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', ico: 'image/x-icon', woff2: 'font/woff2', woff: 'font/woff' };
-const plainly = f => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/^export |^import .*$/gm, ''), script = s => [plainly('looks.mjs'), ...(s.code ? [plainly('pencil.js')] : [`const CLOSER = (() => {\n${plainly('steer.mjs')}\nreturn { begin, tapped, next, against, toKnobs, library, says }; })();`, plainly('overlay.js')])].join('\n');
+const plainly = f => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/^export |^import .*$/gm, ''), script = s => [plainly('looks.mjs'), ...(s.code ? [plainly('pencil.js')] : [`const CLOSER = (() => {\n${plainly('steer.mjs')}\nreturn { begin, tapped, next, against, toKnobs, library, says }; })(), PHOTO = (() => {\n${plainly('photo.mjs')}\nreturn fromPhoto; })();`, plainly('overlay.js')])].join('\n');
 function add(s, html) {
   const cfg = { token: s.token, words: s.words, looks: s.looks, picked: !!s.pick && !s.check, check: s.check }, put = `<script>window.__matte=${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script><script type="module" src="/__matte/on.js"></script>`;
   return /<\/body>(?![\s\S]*<\/body>)/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => put + '</body>') : html + put;
@@ -85,7 +85,7 @@ function told(s) {
 /** The pick as CSS, as short as it gets: the page's own variables first, then what they don't cover, and rules that say the same together. */
 function sheet(p, rules) {
   const vars = p.vars || [], covered = c => /color/.test(c.p) && vars.some(v => v.to === c.to && near(c.from, v.from)), by = new Map(), out = []; if (vars.length) out.push(`${vars[0].on} { ${vars.map(v => `${v.name}: ${v.to}`).join('; ')} }`);
-  for (const r of rules) { const body = r.change.filter(c => !covered(c)).map(c => `${c.p}: ${short(c.to)}${c.must ? ' !important' : ''}`).join('; '); if (body) by.set(body, [...new Set([...(by.get(body) || []), r.sel])]); }
+  for (const r of rules) { const body = r.change.filter(c => !covered(c)).map(c => `${c.p}: ${c.to}${c.must ? ' !important' : ''}`).join('; '); if (body) by.set(body, [...new Set([...(by.get(body) || []), r.sel])]); }
   const uses = new Map(); for (const body of by.keys()) for (const [, f] of body.matchAll(/font-family: ([^;!]+?)(?= !|;|$)/g)) uses.set(f, (uses.get(f) || 0) + 1);          // a typeface is a long list, so one that comes back gets a name
   const named = [...uses].filter(([, n]) => n > 1).map(([f], i) => [f, `--look-font${i ? '-' + (i + 1) : ''}`]); if (named.length) out.unshift(`:root { ${named.map(([f, n]) => `${n}: ${f}`).join('; ')} }`);
   for (const [body, sels] of by) out.push(`${sels.join(', ')} { ${named.reduce((b, [f, n]) => b.replaceAll(`font-family: ${f}`, `font-family: var(${n})`), body)} }`); return out;
