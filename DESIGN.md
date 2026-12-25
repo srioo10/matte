@@ -156,3 +156,17 @@ It passes if all three hold:
 3. The mean distance is at least 0.03 lower than with random cards.
 
 It runs once, with the settings that are in `steer.mjs` now. A request that crashes is run again once, and counts as not closer if it crashes again. The result goes here, whatever it is.
+
+### The result, 2026-12-25: failed
+
+It ran once and nothing crashed. The runs are in `results/closer_result.json`.
+
+| Rule | Needed | Got | |
+|---|---|---|---|
+| 1. closer after six taps | 10% | 5.1% (0.733 to 0.696) | failed |
+| 2. requests that end closer | 20 of 30 | 21 of 30 | passed |
+| 3. better than random cards | 0.03 | 0.024 (0.720 with random cards) | failed |
+
+So Closer helps a little, and much less than practice said (17%). Nearly all of it comes from the first two taps (0.733, 0.720, 0.697), after that it stands still.
+
+Part of the reason is that there was little to win: with every knob set exactly right the distance would have been 0.644 here, and 0.50 in practice. Closer got 0.037 of those 0.089. What the knobs can't follow is mostly spacing (0.141 of the 0.644) and the background colours (0.105). These 30 requests are practice from now on.
