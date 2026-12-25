@@ -1,0 +1,10 @@
+{
+  "name": "matte",
+  "version": "0.1.0",
+  "description": "Say \"on matte\" and your own page opens with a few looks on it. Pick one, change it by hand, and Claude writes it into your code.",
+  "author": { "name": "srioo10", "url": "https://github.com/srioo10" },
+  "homepage": "https://github.com/srioo10/matte",
+  "repository": "https://github.com/srioo10/matte",
+  "license": "MIT",
+  "mcpServers": { "matte": { "type": "stdio", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/server.mjs"] } }
+}

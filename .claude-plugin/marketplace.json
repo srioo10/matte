@@ -1,0 +1,5 @@
+{
+  "name": "matte",
+  "owner": { "name": "srioo10" },
+  "plugins": [{ "name": "matte", "source": "./", "description": "Pick the look you meant on your own running page, and Claude writes it into your code." }]
+}

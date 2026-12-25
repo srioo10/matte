@@ -22,7 +22,7 @@ Then, in that folder, run the line for your agent:
 
 | Agent | Command |
 |---|---|
-| Claude Code | `claude mcp add --scope user matte -- node "$PWD/server.mjs"` |
+| Claude Code | `claude plugin marketplace add srioo10/matte && claude plugin install matte@matte` |
 | Codex | `codex mcp add matte -- node "$PWD/server.mjs"` |
 | Gemini CLI | `gemini mcp add --scope user matte node "$PWD/server.mjs"` |
 | Antigravity | `agy mcp add matte node "$PWD/server.mjs"` |
@@ -37,7 +37,7 @@ Cursor has no command for it. Put this in `~/.cursor/mcp.json`, with your own pa
 
 I've run the ones for Claude Code, Antigravity and opencode. The others come from their docs.
 
-Then talk like you always do: "make the pricing page less corporate".
+In Claude Code that's all, you don't need the clone. Start a new session, say **"on matte"**, and your page opens with looks on it. In every agent you can also talk like you always do: "make the pricing page less corporate".
 
 ## What you can do on the page
 
