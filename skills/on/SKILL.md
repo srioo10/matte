@@ -3,7 +3,7 @@ name: on
 description: Opens matte's interface on the user's own page. Use it when they say "on matte", "matte on", "open matte", "start matte" or "use matte", with or without a wish such as "on matte, make it cosy". Also for "matte on the iPad".
 ---
 
-They want to see matte now. Get their page open with looks on it, and don't ask anything you can find out yourself.
+They want to see matte now. Get their page open with designs on it, and don't ask anything you can find out yourself.
 
 1. **Find the page.** Use the page they named. Otherwise look in this project:
    - a dev server that's already running for it: use its address, and the page they were working on
@@ -11,14 +11,13 @@ They want to see matte now. Get their page open with looks on it, and don't ask 
    - plain HTML: the path of the file they were working on, or `index.html`
 
    If this folder has no page at all, say so and ask which page to open. That's the only question.
-2. **Read the page's code** for a moment: what it's for, its colours, its type.
-3. **Open it:**
-   - They said how it should feel ("make it cosy"): call `show_looks` with that page. `words` is their wish, as they said it. Bring 3 `looks` of your own that suit this page and differ clearly from each other.
-   - They only said "on matte", or that it looks off: the same, with `words` "a better look for this page" and `start` "fix". Then they first see what matte has put right, and your looks are one tap away.
-   - They want a part arranged differently: call `improve_page` with `layout` true, and `part` if you know which one they mean.
-4. Give them the link in one short line. The browser opens by itself. Then call `wait_for_pick`, again and again while they're still choosing.
-5. When they've picked, do what the answer says: copy the CSS file into the project's styles, and call `check_page`.
+2. **Open it:** call `design_brief` with that page. `words` is their wish as they said it ("make it cosy"), or "a better design for this page" if they only said "on matte". The browser opens by itself. Give them the link in one short line.
+   - They want one part arranged differently, or only its faults fixed: call `improve_page` instead, with `layout` true and `part` for a layout.
+3. **Draw three designs.** The brief has the page's measurements and three directions. Read the page's own markup and CSS once, then write each design as complete CSS and send it with `add_design` as soon as it's done. They're watching them appear, so don't save them up.
+   - Change the composition, not only the colours. matte measures every design and turns down recolours, AI habits, unreadable text and anything that breaks on a phone. It says what to mend: mend that and send the whole design again.
+4. **Call `wait_for_pick`,** again and again while they're choosing. It also comes back when they want other designs, want more like one of them, or drew something on their iPad. Do what it says, then wait again.
+5. When they've picked, do what the answer says: copy the CSS file into the project's styles, add the font link, and call `check_page`.
 
-If they mention an iPad, a tablet or a pencil, call `let_them_draw` instead of `show_looks`. Give them the address and the code, then call `wait_for_drawing`.
+If they mention an iPad, a tablet or a pencil: the page has a **Draw on iPad** button with a code to scan. If they only want to draw, call `let_them_draw`, give them the address and the code, then call `wait_for_drawing`.
 
 If matte's tools aren't there, node is probably missing. Say that, and don't imitate matte by writing CSS.

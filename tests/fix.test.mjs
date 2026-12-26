@@ -1,0 +1,17 @@
+// Unslop, another layout, a comment, and drawing on the iPad from the same panel.
+import { B, DEMO, R, assert, brief, click, fs, nap, say, site, test, use } from './panel.mjs';
+const back = p => p.run(`[...${R}.querySelectorAll('.head button')].find(b => /Back to the page/.test(b.textContent)).click()`), BAD = new URL('beginner.html', import.meta.url).pathname;
+test('AI habits are named and taken off, and stay off in the code', { skip: !B }, async () => {
+  const f = site(DEMO, h => h.replace('</head>', `<style>h1{background:linear-gradient(90deg,#7c3aed,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}.card{border-left:4px solid #7c3aed;backdrop-filter:blur(12px);background:rgba(255,255,255,.6)}</style></head>`)), { p } = await brief(f, 'less like an AI made it'); await back(p);
+  await click(p, '#fix'); await p.until(`${R}.querySelectorAll('.slop .sw').length > 1`, 15000); const ids = await p.run('return __matteDebug.found().map(f => f.id)'); for (const id of ['slop-shine', 'slop-stripe', 'slop-glass']) assert.ok(ids.some(i => i.startsWith(id)), `${id} not in ${ids}`);
+  const [img, ink] = await p.run(`const c = getComputedStyle(document.querySelector('h1')); return [c.backgroundImage, c.webkitTextFillColor]`); assert.equal(img, 'none'); assert.doesNotMatch(ink, /, 0\)|transparent/); const { check } = await use(p, f); assert.match(check, /^All \d+ values match/, check); await p.close();
+});
+test("a beginner's page: its faults are found and gone from the finished page", { skip: !B }, async () => {
+  const f = site(BAD), { p } = await brief(f, 'just make it right'); await back(p); await click(p, '#fix'); await p.until(`${R}.querySelectorAll('.slop .sw').length > 5`, 20000); const n = await p.run('return __matteDebug.found().length'); const { check } = await use(p, f); assert.match(check, /^All \d+ values match/, check); await p.close();
+  const again = await brief(f, 'and now'); await back(again.p); await click(again.p, '#fix'); await again.p.until(`${R}.querySelector('.pop h2')?.textContent !== 'Looking for what makes it look off'`, 20000); const left = await again.p.run('return __matteDebug.found().map(f => f.id)'); assert.ok(left.length === 0, `${n} before, still ${left}`); await again.p.close();
+});
+test('another layout for a part, and a comment on one thing, both reach the AI', { skip: !B }, async () => {
+  const f = site(), { p } = await brief(f, 'arrange it'); await back(p); await click(p, '#lay'); await p.run(`document.querySelector('#plants > *').click()`); await p.until(`${R}.querySelectorAll('.lays .look').length > 1`, 20000); const tops = "[...document.querySelectorAll('#plants > *')].map(e => Math.round(e.getBoundingClientRect().left)).join()", was = await p.run(`return ${tops}`); await click(p, '.lays .look'); await nap(900); assert.notEqual(await p.run(`return ${tops}`), was);
+  await click(p, '#say'); await p.run(`document.querySelector('.card h3').click(); const f = ${R}.querySelector('.say'); f.querySelector('textarea').value = 'say it shorter'; f.requestSubmit()`); const { t, check } = await use(p, f); assert.match(t, /Another layout for/); assert.match(t, /say it shorter/); assert.match(check, /^All \d+ values match/, check); await p.close();
+});
+test('Draw on iPad gives a code to scan', { skip: !B }, async () => { const { p } = await brief(site(), 'by hand'); await back(p); await p.run(`[...${R}.querySelectorAll('.dock [data-open=pad]')][0].click()`); await p.until(`${R}.querySelector('.pad svg path')`, 10000); await p.close(); });

@@ -326,3 +326,15 @@ What this doesn't show: I planted the faults myself and knew what matte looks fo
 The three misses were one bug: in a narrow column a good fix was dropped, because the rule for "too narrow to read" was the strict one made for layouts. Changed after the test. A second run on the same pages found all 96, broke none, and all 425 layouts held, but by then I knew the pages, so the table keeps the first run.
 
 Also changed afterwards, from looking at it: a click on one card now means its whole row, small cards count as cards and not as a line of links, and the previews zoom in on the part and wear the fixes.
+
+## A new panel, and designs instead of looks, 2026-12-27
+
+The first real use, on a real app, went badly. The looks were "templates", look and layout felt like the same thing, nothing was suggested, and the panel itself was ugly. All of it was true: a look only changed colours, corners and type on the same boxes. So the main thing changed.
+
+- **`design_brief` and `add_design`.** The AI writes whole designs for this page, composition first. It gets the page's measurements and three directions from `taste.mjs`. A session doesn't repeat a direction until fewer than three are left.
+- **`judge.js`** looks at each design in a hidden copy of the page, wide and at 390 pixels. It turns a design down if less than 30% of the things moved, if less than half the text changed its typeface, if the biggest text is less than 1.7 times the usual, or if anything is hidden, cut off, overlapping, squeezed or hard to read. It says what to mend.
+- **`unslop.js`** names seven AI habits and takes them off, next to the 15 faults Fix already knew.
+- **`panel.js`** is the new panel. **Closer is gone**, with "none of these", strength, texture and the look for one part. Its four tests and the first exam stay above, their code is in git (last in commit 1e14b5c). What it did well, walking on from something you like, is now "More like this", where the AI draws.
+- Pages with many `!important` rules get a design that says it too. Without that half of it didn't show.
+
+The limits (30%, half, 1.7) are my judgement from drawing on two pages, not from a test. The planted faults ran again on three of the practice pages with the new panel: 31 of 31 found, gone, and nothing else broke. That's practice, the exam's numbers are the ones further up.
