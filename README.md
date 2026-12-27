@@ -45,26 +45,24 @@ In Claude Code that's all, you don't need the clone. Start a new session and say
 
 ## What's on the page
 
-- **Designs.** Three from your AI, and quick sketches that matte makes itself in a second. Write what it should feel like and press **Draw it** for other ones, or press **More like this** under one you like.
-- **Ideas.** matte reads about 40 modern sites as they look today, picks what's least like your page, and tries each one on it, wide and on a phone. What breaks something or looks AI-made is left out. It also says what your page is missing, like a headline that doesn't lead.
-- **Edit.** Click anything and set it to the pixel: size, weight, line height, letters, padding, margin, corners, gap, colours. It shows the size and the contrast, for all of its kind or just that one. There's an 8px grid too.
-- **Screens.** Laptop, tablet and phone next to each other, live.
-- **Type.** 20 pairs of typefaces, shown with your own headline.
-- **Colour.** 16 palettes, your own colours, or colours out of a photo. The photo never leaves the page.
-- **Shape.** Bolder, roomier, rounder, warmer, darker, or by the number. Movement too.
-- **Layout.** Click a part and see other ways to arrange it. The ones that would break never show up.
-- **Unslop.** Finds what makes a page look AI-made, like gradient text, purple gradients, frosted glass and pills everywhere. Finds plain mistakes too, like pale text or a page too wide for a phone. Each one has a switch.
+- **Designs.** Three from your AI, and four that are ready in seconds, in the style of good modern sites. Write what it should feel like and press **Draw it** for other ones, or press **More like this** under one you like.
+- **Do it for me.** One press, no questions. matte tries looks on your page, keeps the one that suits it best, rearranges the biggest part and fixes what looks AI-made. Not it? Press again.
+- **Ideas.** matte reads about 40 modern sites as they look today and tries what it learned on your page, wide and on a phone. What breaks something is left out. It also says what your page is missing, like a headline that doesn't lead.
+- **Change.** Click anything: bigger, bolder, more room, rounder, another colour. For all of its kind or just that one. The exact numbers are there too, folded away until you want them.
 - **Comment.** Click anything and say what should change.
 - **iPad.** Scan the code, then circle, cross out and write on your page with the Pencil.
+- **More.** 20 pairs of typefaces, 16 palettes or colours out of a photo (it never leaves the page), shape, other layouts for a part, laptop, tablet and phone side by side, and **Unslop**: a switch for everything that makes a page look AI-made, plus plain mistakes like pale text.
 
 Hold **Before** to see the page as it was. Ctrl Z takes a step back, Ctrl Shift Z does it again. **Use this** sends it all to your AI, or copies the finished CSS if you want to paste it yourself.
 
 ## Why the designs aren't slop
 
-An AI left alone draws the same page every time. So matte does two things:
+An AI left alone draws the same page every time. So matte does four things:
 
 - **It deals the directions.** Each round your AI gets three out of 14, and none comes back until they run out. I got them by measuring real sites that people admire.
+- **It shows your AI what good sites do this week.** Colours, corners and type of real pages, what most of them have in common, and what's rare. Rare is where a page can stand out.
 - **It measures every design before you see it.** A design goes back if it's only new colours on the same boxes, if it has AI habits, if text is hard to read, or if something gets cut off, overlaps or breaks on a phone.
+- **It shows your AI its own design.** A picture, wide and on a phone, with one question: would someone guess an AI made this? It gets one more go.
 
 It can't measure taste. That part is yours.
 
@@ -79,6 +77,7 @@ Only a device with the code gets in, 8 wrong codes lock it, and it closes when t
 - Your files stay as they are until your AI writes the code. matte shows the page through a small local server.
 - It only opens pages on this computer, and other websites can't reach the panel.
 - matte itself only fetches typefaces from Google Fonts, the modern sites it learns from (once a week, nothing about you or your page is sent), and a website if you name one.
+- Your AI gets pictures of the designs on your page, so whatever is on that page is in them.
 - What you pick for a word like "cosy" is remembered, and the next time one of the designs goes that way. That's one file on your computer, `~/.local/share/matte/words.json`.
 
 ## How well it works

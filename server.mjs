@@ -23,7 +23,7 @@ function learn(words, pick, look) {
 
 // ---------- the page, with the picker added ----------
 const sessions = new Map(), LOCAL = /^(localhost|127(\.\d+){3}|\[?::1\]?|0\.0\.0\.0|[\w-]+\.localhost)$/, TYPES = { html: 'text/html', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', ico: 'image/x-icon', woff2: 'font/woff2', woff: 'font/woff' };
-const plainly = f => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/^export |^import .*$/gm, ''), script = s => [plainly('looks.mjs'), ...(s.code ? [plainly('pencil.js')] : [`const TASTE = (() => {\n${plainly('taste.mjs')}\nreturn { PAIRS, PALETTES, SKETCHES, family }; })(), QR = (() => {\n${plainly('qr.mjs')}\nreturn qr; })(), PHOTO = (() => {\n${plainly('photo.mjs')}\nreturn fromPhoto; })(), ARRANGE = (() => {\n${plainly('arrange.mjs')}\nreturn { kids, part, fits, ideas, trial, best, code, breaks }; })(), FAULTS = (() => {\n${plainly('faults.mjs')}\nreturn { faults, toowide }; })();`, plainly('unslop.js'), plainly('judge.js'), plainly('panel.js'), plainly('overlay.js')])].join('\n');
+const plainly = f => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/^export |^import .*$/gm, ''), script = s => [plainly('looks.mjs'), ...(s.code ? [plainly('picture.js'), plainly('pencil.js')] : [`const TASTE = (() => {\n${plainly('taste.mjs')}\nreturn { PAIRS, PALETTES, SKETCHES, family }; })(), QR = (() => {\n${plainly('qr.mjs')}\nreturn qr; })(), PHOTO = (() => {\n${plainly('photo.mjs')}\nreturn fromPhoto; })(), ARRANGE = (() => {\n${plainly('arrange.mjs')}\nreturn { kids, part, fits, ideas, trial, best, code, breaks }; })(), FAULTS = (() => {\n${plainly('faults.mjs')}\nreturn { faults, toowide }; })();`, plainly('picture.js'), plainly('unslop.js'), plainly('judge.js'), plainly('panel.js'), plainly('overlay.js')])].join('\n');
 const POLICY = /<meta\b(?=[^>]*http-equiv\s*=\s*["']?content-security-policy)(?:"[^"]*"|'[^']*'|[^>"'])*>/gi;
 function add(s, html) {
   html = html.replace(POLICY, '');      // a page can lock the picker out from inside too. Only what matte shows changes, never the file
@@ -135,6 +135,14 @@ async function drawing(s, p) {
   const at = nets()[0]; return at ? { url: `http://${at}:${d.port}/__matte/in?code=${d.code}`, plain: `http://${at}:${d.port}`, code: d.code } : { error: 'This computer is on no network that an iPad could reach' };
 }
 function asked(s) { const a = s.asks.splice(0); s.slots = 3; return `They looked at the designs and want more:\n${a.map(x => `- ${[x.like && `more like "${x.like}", but not the same`, x.wild && 'something much wilder', x.wish && `"${x.wish}"`].filter(Boolean).join('. ')}`).join('\n')}\n${brief(s, a[0])}`; }
+/** What good sites look like this week, measured, and what is rare among them: that's where a page can stand out. */
+function field(all) {
+  const n = all.length, of = f => all.filter(x => f(x.k)).length, share = [['dark', k => k.dark], ['warm paper', k => k.warm > .3 && !k.dark], ['square corners', k => k.round <= 2], ['very round corners', k => k.round >= 14], ['flat, no shadows', k => k.shadow === 'none'], ['deep shadows', k => k.depth > .5], ['thick lines', k => k.border >= 2], ['a serif headline', k => k.font === 'serif'], ['a monospaced headline', k => k.font === 'mono'], ['a purple or indigo accent', k => { const m = /^#(..)(..)(..)$/.exec(k.main || ''); if (!m) return false; const [r, g, b] = m.slice(1).map(v => parseInt(v, 16)); return b > 150 && b > g * 1.5 && r > g; }]].map(([t, f]) => [t, of(f)]).sort((a, b) => b[1] - a[1]), pct = v => Math.round(v / n * 100) + '%';
+  const some = [...all].sort(() => Math.random() - .5).slice(0, 8); return `GOOD SITES, as measured on their live pages this week (${n} of them)
+${some.map(x => `  ${x.site.replace(/^https?:\/\//, '')}: ground ${x.k.page}${x.k.ink ? `, ink ${x.k.ink}` : ''}, accent ${x.k.main}${x.k.round != null ? `, corners ${x.k.round}px` : ''}. ${x.see}`).join('\n')}
+What most of them do, so it won't stand out: ${share.filter(([, c]) => c / n >= .4).map(([t, c]) => `${t} (${pct(c)})`).join(', ') || 'nothing in common'}.
+What few of them do: ${share.filter(([, c]) => c / n < .2).map(([t, c]) => `${t} (${pct(c)})`).join(', ')}. That's where there's room, if it fits this page. Learn how they hold together, don't copy one.`;
+}
 /** What the AI needs to draw a design that belongs to this page and to no other. */
 function brief(s, ask = {}) {
   const f = s.facts || {}, near = DIRECTIONS.find(d => d.name === ask.like || s.looks.some(l => l.name === ask.like && l.from === d.id)), three = deal(f.kind || 'app', s.dealt, 3); s.dealt.push(...three.map(d => d.id)); const line = v => String(v).replace(/\s+/g, ' ').slice(0, 220);
@@ -144,7 +152,7 @@ ${[f.title && `Title: ${line(f.title)}`, `Kind: ${line(f.kind)}, ${+f.width || '
 Parts (selector, what it is, where):
 ${(f.outline || []).slice(0, 70).map(l => '  ' + String(l).replace(/\n/g, ' ').slice(0, 200)).join('\n')}
 ` : ''}
-THREE DIRECTIONS for this round${near ? `. They liked "${near.name}" (${near.signature}), so keep its spirit and push it somewhere new` : ''}. Take one per design, and bend it until it fits what this page is about:
+${s.modern?.length ? `${field(s.modern)}\n\n` : ''}THREE DIRECTIONS for this round${near ? `. They liked "${near.name}" (${near.signature}), so keep its spirit and push it somewhere new` : ''}. Take one per design, and bend it until it fits what this page is about:
 ${three.map((d, i) => `${i + 1}. "${d.id}" ${d.name}, the way ${d.seen} do it
    Type: ${d.type}
    Colour: ${d.colour}
@@ -153,7 +161,11 @@ ${three.map((d, i) => `${i + 1}. "${d.id}" ${d.name}, the way ${d.seen} do it
    Signature: ${d.signature}`).join('\n')}
 
 WHAT TO DO
-Read the page's own markup and CSS once if you haven't. Then write 3 complete redesigns, one add_design call each, and send each one as soon as it's written: they watch them appear.
+Decide everything yourself, they don't want questions.
+1. Get your eye in. If you have design skills or plugins (frontend-design and the like), read the one that fits best. If you can open websites, look at one or two from the directions below and find the single thing that makes each of them unmistakable.
+2. Read the page's own markup and CSS once if you haven't. Name for yourself the three things that make it ordinary: the type, the boxes, the colours, the order. No design may keep any of them.
+3. For each design, find its one bold move first, the thing someone would screenshot. It comes from what this page is about, so it would look wrong on any other site. Everything else serves it.
+4. Write 3 complete redesigns, one add_design call each, and send each one as soon as it's written: they watch them appear.
 - Composition first. Change where things stand with grid, order, columns, width and size: what leads, what steps back, what shares a line. New colours on the same boxes gets turned down.
 - One real typeface choice per design, from Google Fonts, with a clear jump between big and small. Buttons and fields don't take it over by themselves, so set it on them too.
 - Take one detail from the subject of the page (its tools, its paper, its place) and use it once. That's what they'll remember.
@@ -167,7 +179,7 @@ After the third, call wait_for_pick with id "${s.id}".`;
 const TOOLS = {
   design_brief: ['Use this first when someone wants their page to look better, different, unique, less generic or like something ("redesign this", "make it matte", "it looks like AI made it", "make it pop"). It opens their own running page and gives you its measurements, three design directions to work from and the bar to clear. Then you draw three complete designs with add_design, and they pick one on the page.',
     { page: { type: 'string', description: 'The page on this computer: http://localhost:3000/pricing, or the path of an HTML file or a folder' }, words: { type: 'string', description: 'What they said, in their own words' } }, ['page'],
-    async ({ page, words = '' }) => { const s = await open(page, String(words).slice(0, 300), [], telling(String(words))); s.brief = true; s.slots = 3; show(s); await wait(s, () => s.facts, +process.env.MATTE_WAIT || 20000);
+    async ({ page, words = '' }) => { const s = await open(page, String(words).slice(0, 300), [], telling(String(words))); s.brief = true; s.slots = 3; show(s); await wait(s, () => s.facts, +process.env.MATTE_WAIT || 20000); s.modern = await modern(path.join(path.dirname(KEPT), 'modern.json'), 5000).catch(() => []);
       return `id: ${s.id}\nTheir page is open at ${s.url}, with room for three designs from you. Give them that link in one line now.${words ? `\nThey said: "${String(words).slice(0, 300)}". That leads, the directions follow it.` : ''}${before(s.said)}${s.facts ? '' : "\nThe page hasn't answered yet, so there are no measurements. Go by the code."}\n${brief(s)}`; }],
   add_design: ['Puts one of your designs on their page and measures it there. Call it once per design, right after you wrote it. It says if the design is up or what is broken.',
     { id: { type: 'string', description: 'The id from design_brief' }, name: { type: 'string', description: 'Two or three plain words, no puns' }, idea: { type: 'string', description: 'What is different about it, in one plain sentence for someone who is no designer' }, from: { type: 'string', description: 'The id of the direction it came from' }, css: { type: 'string', description: 'The whole CSS, added after the page\'s own' }, fonts: { type: 'array', items: { type: 'string' }, description: 'Google Fonts it uses, with weights: "Newsreader:ital,wght@0,500;1,500", "Barlow:wght@400;600"' } }, ['id', 'name', 'idea', 'css'],
@@ -175,7 +187,12 @@ const TOOLS = {
       const s = get(id), good = fonts.map(f => String(f).replace(/\+/g, ' ').trim()).filter(f => /^[\w ]+(:[\w,]+@[\d.,;]+)?$/.test(f)), from_ = DIRECTIONS.find(d => d.id === from || d.name === from), l = { id: `design${s.looks.length}`, name: String(name).slice(0, 40), see: String(idea).slice(0, 180), from: from_?.id, seen: from_?.seen, css: tidy(css), fonts: good, k: {} }, i = s.looks.push(l) - 1;
       if (s.facts || s.tab) { post(s, { design: { ...l, i } }); await wait(s, () => l.verdict, +process.env.MATTE_WAIT || 25000); } const v = l.verdict;
       if (!v) return `"${l.name}" is saved, but their tab didn't answer, so it isn't measured. Ask them to open ${s.url}.`; const bad = fonts.length > good.length ? '\nA font was left out: write them like "Barlow:wght@400;600".' : '';
-      return v.bad.length ? `"${l.name}" isn't up yet:\n${v.bad.slice(0, 8).map(b => '- ' + String(b).slice(0, 300)).join('\n')}${bad}\nMend that and send the whole design again.` : `"${l.name}" is up. Measured: ${v.good}.${bad}${s.slots ? '' : `\nThat's all of them. Call wait_for_pick with id "${s.id}".`}`; }],
+      return v.bad.length ? `"${l.name}" isn't up yet:\n${v.bad.slice(0, 8).map(b => '- ' + String(b).slice(0, 300)).join('\n')}${bad}\nMend that and send the whole design again.` : [{ type: 'text', text: `"${l.name}" is up. Measured: ${v.good}.${bad}${v.shots?.length ? `
+Here it is, wide and on a phone (painted by matte, small details can differ from the browser). Look at it like someone who sees fifty pages a day:
+- Would they guess that an AI made it? What gives it away?
+- What do they remember a minute later? If it's nothing, the one bold move is missing or too shy.
+- Is anything crammed, lost in empty space, or the same size as its neighbour for no reason?
+If you'd change something, change it now and send the whole design again under the same name, once. If not, go on.` : ''}${s.slots ? '' : `\nThat's all of them. Call wait_for_pick with id "${s.id}".`}` }, ...(v.shots || []).slice(0, 2).map(data => ({ type: 'image', data: String(data), mimeType: 'image/jpeg' }))]; }],
   show_looks: ['Use this when someone asks for a look in words that can mean different things, like "matte", "premium" or "make it pop", before you write any CSS. It puts 6 meanings on their own running page, so they pick what they pictured instead of correcting your guess. Then call wait_for_pick. Bring 3 `looks` of your own, matte adds 3 from its list: read the page first, think of what these words make people picture (a place, a material, a brand, a time), and make the 3 clearly different from each other in colour, type and shape. The first is the one most people would picture. Give each as short `css` written for that page, under 25 rules, or as `knobs`. Add `from` when they name a site, a template or a design file. Without either, matte uses its own list.',
     { page: { type: 'string', description: 'The page on this computer: http://localhost:3000/pricing, or the path of an HTML file or a folder' }, words: { type: 'string', description: 'What they said, in their own words' }, like: { type: 'array', items: { type: 'string' }, description: 'Only when matte asks for it: ids from its own list' },
       looks: { type: 'array', maxItems: 3, description: `Your own looks. Knobs: ${Object.entries(KNOBS).map(([k, v]) => `${k} (${v})`).join('; ')}`, items: { type: 'object', properties: { name: { type: 'string' }, see: { type: 'string', description: 'What they will see, in one plain sentence' }, css: { type: 'string', description: 'The CSS for this look on this page, added after its own CSS. Change its variables where it has them' }, knobs: { type: 'object', description: 'Instead of css, or on top of it' } }, required: ['name', 'see'] } },

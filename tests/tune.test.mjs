@@ -2,13 +2,13 @@
 import { B, DEMO, R, assert, brief, click, fs, nap, site, test, use } from './panel.mjs';
 test('a typeface, a palette and rounder corners end up in the code, and the check agrees', { skip: !B }, async () => {
   const f = site(), { p } = await brief(f, 'warm paper'); await p.run(`[...${R}.querySelectorAll('.head button')].find(b => /Back to the page/.test(b.textContent)).click()`);
-  await click(p, '.dock [data-open=type]'); await p.until(`${R}.querySelector('.face.in')`, 15000); const was = await p.run('return getComputedStyle(document.querySelector("h1")).fontFamily'); await click(p, '.face.in'); await nap(500); assert.notEqual(await p.run('return getComputedStyle(document.querySelector("h1")).fontFamily'), was);
-  await click(p, '.dock [data-open=colour]'); const before = await p.run('return getComputedStyle(document.body).backgroundColor'); await p.run(`[...${R}.querySelectorAll('.paint')].find(b => b.paint.page.toLowerCase() !== '#ffffff').click()`); await nap(500); assert.notEqual(await p.run('return getComputedStyle(document.body).backgroundColor'), before);
-  await click(p, '.dock [data-open=shape]'); await click(p, '[data-n="2:1"]'); await click(p, '[data-n="2:1"]'); const { css, check } = await use(p, f); assert.match(css, /font-family/); assert.match(css, /border-radius/); assert.match(check, /^All \d+ values match/, check); await p.close();
+  await click(p, '[data-open=type]'); await p.until(`${R}.querySelector('.face.in')`, 15000); const was = await p.run('return getComputedStyle(document.querySelector("h1")).fontFamily'); await click(p, '.face.in'); await nap(500); assert.notEqual(await p.run('return getComputedStyle(document.querySelector("h1")).fontFamily'), was);
+  await click(p, '[data-open=colour]'); const before = await p.run('return getComputedStyle(document.body).backgroundColor'); await p.run(`[...${R}.querySelectorAll('.paint')].find(b => b.paint.page.toLowerCase() !== '#ffffff').click()`); await nap(500); assert.notEqual(await p.run('return getComputedStyle(document.body).backgroundColor'), before);
+  await click(p, '[data-open=shape]'); await click(p, '[data-n="2:1"]'); await click(p, '[data-n="2:1"]'); const { css, check } = await use(p, f); assert.match(css, /font-family/); assert.match(css, /border-radius/); assert.match(check, /^All \d+ values match/, check); await p.close();
 });
 test('dark by one button, movement by another, and "As designed" takes both back', { skip: !B }, async () => {
   const f = site(), { p } = await brief(f, 'late'), ground = 'return getComputedStyle(document.body).backgroundColor'; await p.run(`[...${R}.querySelectorAll('.head button')].find(b => /Back to the page/.test(b.textContent)).click()`); const was = await p.run(ground);
-  await click(p, '.dock [data-open=shape]'); await click(p, '[data-n="5:3"]'); const dark = (await p.run(ground)).match(/\d+/g).slice(0, 3).reduce((a, b) => a + +b, 0) / 765; assert.ok(dark < .3, String(dark)); await click(p, '[data-m=lively]'); assert.match(await p.run(`return getComputedStyle(document.querySelector('.card')).transitionProperty`), /translate/);
+  await click(p, '[data-open=shape]'); await click(p, '[data-n="5:3"]'); const dark = (await p.run(ground)).match(/\d+/g).slice(0, 3).reduce((a, b) => a + +b, 0) / 765; assert.ok(dark < .3, String(dark)); await click(p, '[data-m=lively]'); assert.match(await p.run(`return getComputedStyle(document.querySelector('.card')).transitionProperty`), /translate/);
   await click(p, '#nonudge'); assert.equal(await p.run(ground), was); await p.close();
 });
 test('the dock tucks away and comes back, and fits on a phone', { skip: !B }, async () => {
@@ -34,5 +34,14 @@ test('one kind of thing set to the pixel, undone, done again, and exact in the f
 });
 test('the page shows at three screen sizes, and nothing keeps running when that is closed', { skip: !B }, async () => {
   const { p } = await brief(site(), 'screens'); await click(p, '#page'); await click(p, '[data-open=screens]'); await p.until(`[...${R}.querySelectorAll('.screens iframe')].every(f => f.contentWindow?.__matteSet)`, 15000); const w = await p.run(`return [...${R}.querySelectorAll('.screens iframe')].map(f => f.contentWindow.innerWidth).join()`); assert.equal(w, '1440,820,390');
-  await click(p, '[data-open=screens]'); assert.equal(await p.run(`return ${R}.querySelectorAll('.pop iframe').length`), 0); await p.close();
+  await click(p, '#rest'); await click(p, '#rest'); assert.equal(await p.run(`return ${R}.querySelectorAll('.pop iframe').length`), 0); await p.close();
+});
+test('one press does it all, undo takes it back, and what you do meanwhile wins', { skip: !B }, async () => {
+  const { p } = await brief(site(), 'auto'), face = 'return getComputedStyle(document.querySelector("h1")).fontFamily + getComputedStyle(document.body).backgroundColor', said = t => p.until(`${R}.textContent.includes(${JSON.stringify(t)})`, 25000); await click(p, '#page'); const was = await p.run(face);
+  await click(p, '#auto'); await said('Press Do it for me again'); await nap(300); assert.notEqual(await p.run(face), was); for (let i = 0; i < 4; i++) await p.run(`${R}.querySelector('#undo_').click()`); await nap(300); assert.equal(await p.run(face), was);
+  await click(p, '#auto'); await nap(150); await click(p, '[data-open=type]'); await click(p, '.pop .face'); await said('Stopped, because you changed something'); await nap(300); assert.match(await p.run(face), /Gloock/); await p.close();
+});
+test('when no look holds up, your page stays the way you had it', { skip: !B }, async () => {
+  const f = site(DEMO, h => h.replace('<head>', `<head><script>if (self !== top) Object.defineProperty(window, '__matteVerdict', { get: () => () => ({ bad: ['no'], good: '' }), set() {} })</script>`)), { p } = await brief(f, 'none'), size = 'return getComputedStyle(document.querySelector("h1")).fontFamily'; await click(p, '#page'); await click(p, '[data-open=type]'); await click(p, '.pop .face'); await nap(500); const mine = await p.run(size); assert.match(mine, /Gloock/);
+  await click(p, '#auto'); await p.until(`${R}.textContent.includes('Nothing held up')`, 25000); await nap(200); assert.equal(await p.run(size), mine); await p.close();
 });

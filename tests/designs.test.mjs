@@ -10,7 +10,7 @@ test('a real design goes up, a recolour and a broken one do not', { skip: !B }, 
   assert.equal(await p.run(`return ${R}.querySelectorAll('.hang .look').length`), 0); await p.close();
 });
 test('a design you pick is in the finished code, fonts and all, and the check agrees', { skip: !B }, async () => {
-  const f = site(), { p, id } = await brief(f, 'a night shift at sea'), up = await add(id, { name: 'Night shift', css: NIGHT }); assert.match(up, /is up/, up);
+  const f = site(), { p, id } = await brief(f, 'a night shift at sea'), up = await add(id, { name: 'Night shift', css: NIGHT }); assert.match(up, /is up/, up); assert.match(up, /Would they guess that an AI made it/);
   await p.until(`${R}.querySelectorAll('.hang .look').length === 1`, 5000); await click(p, '.hang .look'); await nap(700); assert.equal(await p.run('return getComputedStyle(document.body).backgroundColor'), 'rgb(16, 22, 26)');
   const { t, css, check } = await use(p, f, 'keep the plants first'); assert.match(t, /Night shift/); assert.match(t, /keep the plants first/); assert.match(css, /#10161a|rgb\(16, 22, 26\)/); assert.match(t, /fonts\.googleapis/); assert.match(check, /^All \d+ values match/, check); await p.close();
 });
@@ -28,4 +28,11 @@ test('a typeface that does not exist is turned down by name', { skip: !B }, asyn
 });
 test('a menu squashed to a sliver on a phone is turned down', { skip: !B }, async () => {
   const { p, id } = await brief(site(), 'squashed'); const t = await add(id, { name: 'Sliver', css: NIGHT + '@media(max-width:600px){header{height:9px;min-height:0;padding:0;overflow-x:auto;overflow-y:hidden}}' }); assert.match(t, /Cut off at 390px wide: .*header/, t); await p.close();
+});
+test('the AI sees the design it wrote: one picture wide, one on a phone', { skip: !B }, async () => {
+  const { id, p } = await brief(site(), 'seen'), { answer } = await import('../server.mjs'), r = (await answer({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'add_design', arguments: { id, name: 'Seen', idea: 'x', css: NIGHT, fonts: ['Familjen Grotesk:wght@400;600'] } } })).result.content; assert.deepEqual(r.map(x => x.type), ['text', 'image', 'image']); const shots = r.slice(1).map(x => Buffer.from(x.data, 'base64')); assert.ok(shots.every(b => b[0] === 0xff && b[1] === 0xd8 && b.length > 5000), shots.map(b => b.length).join()); if (process.env.KEEP_SHOTS) shots.forEach((b, i) => fs.writeFileSync(`${process.env.KEEP_SHOTS}/seen${i}.jpg`, b)); await p.close();
+});
+test('an improved version takes the place of the one it replaces, and a headline left in the old typeface is noticed', { skip: !B }, async () => {
+  const { p, id } = await brief(site(), 'twice'); assert.match(await add(id, { name: 'Night shift', css: NIGHT }), /is up/); assert.match(await add(id, { name: 'Night shift', css: NIGHT + '.hero{padding:40px}' }), /is up/); await p.until(`${R}.querySelectorAll('.hang .look').length === 1`, 5000);
+  const was = await p.run('return getComputedStyle(document.querySelector("h1")).fontFamily'); assert.match(await add(id, { name: 'Forgot one', css: NIGHT + `h1{font-family:${was}!important}` }), /The headline .*h1 still has the page's old typeface/); await p.close();
 });
