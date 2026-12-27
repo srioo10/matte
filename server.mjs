@@ -2,7 +2,7 @@
 // matte: an MCP server that turns "make it matte" into exact design values by letting you pick on your own page. No packages needed.
 import http from 'node:http'; import https from 'node:https'; import net from 'node:net'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto'; import { spawn } from 'node:child_process'; import { createInterface } from 'node:readline'; import { fileURLToPath } from 'node:url';
-import { borrow, sources } from './borrow.mjs'; import { DIRECTIONS, TELLS, deal } from './taste.mjs'; import { LOOKS, KNOBS, NOTHING, meaning, others, telling, parse, parse2 } from './looks.mjs';
+import { borrow, modern, sources } from './borrow.mjs'; import { DIRECTIONS, TELLS, deal } from './taste.mjs'; import { LOOKS, KNOBS, NOTHING, meaning, others, telling, parse, parse2 } from './looks.mjs';
 
 net.setDefaultAutoSelectFamilyAttemptTimeout?.(3000);          // node gives an address a quarter of a second, a slow line needs more
 const HERE = path.dirname(fileURLToPath(import.meta.url)), KEPT = path.join(process.env.MATTE_HOME || path.join(os.homedir(), '.local/share/matte'), 'words.json');
@@ -50,7 +50,8 @@ function own(s, req, res) {
   let body = ''; req.on('data', d => { body += d; if (body.length > (s.code ? 2e7 : 4e6)) req.destroy(); }); req.on('end', () => {
     let o; try { o = JSON.parse(body); } catch { return json({ error: 'not json' }, 400); }
     if (url === 'drawn' && s.code) { s.drawn = o; stir(s); s.tell?.(); return json({ ok: true }); }
-    if (url === 'facts') { s.facts = o; stir(s); return json({ ok: true }); }
+    if (url === 'modern') { modern(path.join(path.dirname(KEPT), 'modern.json')).then(json, () => json([])); return; }
+    if (url === 'facts') { modern(path.join(path.dirname(KEPT), 'modern.json'), 0).catch(() => {}); s.facts = o; stir(s); return json({ ok: true }); }
     if (url === 'judged') { const l = s.looks[o.i]; if (l) { l.verdict = o; if (typeof o.css === 'string') l.css = tidy(o.css); if (o.bad?.length) l.gone = true; else l.ok = true; s.slots = Math.max(0, s.slots - (l.ok ? 1 : 0)); } stir(s); return json({ ok: true }); }
     if (url === 'ask') { s.asks.push({ wish: String(o.wish || '').slice(0, 400), like: String(o.like || '').slice(0, 80), wild: !!o.wild }); s.slots = 3; const live = Date.now() - s.live < 60000; stir(s); return json({ ok: true, live }); }
     if (url === 'ipad') { drawing(s, o).then(json, e => json({ error: e.message }, 500)); return; }
@@ -205,7 +206,7 @@ const TOOLS = {
 };
 
 // ---------- MCP over stdin and stdout, the 2026-07-28 way and the older one with a handshake ----------
-const NEW = '2026-07-28', OLD = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], INFO = { name: 'matte', version: '0.3.0' };
+const NEW = '2026-07-28', OLD = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], INFO = { name: 'matte', version: '0.3.1' };
 export const about = name => ({ name, description: TOOLS[name][0], inputSchema: { type: 'object', properties: TOOLS[name][1], required: TOOLS[name][2] } });
 export async function answer(m) {
   const p = m.params || {}, asked = p._meta?.['io.modelcontextprotocol/protocolVersion'], modern = asked != null, done = r => ({ jsonrpc: '2.0', id: m.id, result: modern ? { resultType: 'complete', ...r } : r }), fail = (code, message, data) => ({ jsonrpc: '2.0', id: m.id, error: { code, message, ...(data ? { data } : {}) } });

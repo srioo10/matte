@@ -68,3 +68,13 @@ export function sources(cwd = process.cwd(), home = os.homedir()) {
   const walk = (d, deep) => { if (deep > 8 || seen > 20000) return; let list; try { list = fs.readdirSync(d, { withFileTypes: true }); } catch { return; } for (const e of list) { seen++; const p = path.join(d, e.name); if (e.isDirectory()) { if (!/^(node_modules|\.git|dist|build|\.next)$/.test(e.name)) walk(p, deep + 1); continue; } if (/^design(\.\w+)?\.md$/i.test(e.name) || /templates?|themes?|examples?|styles?/i.test(d.slice(-60)) && /\.(css|html|tsx)$/.test(e.name) || e.name === 'SKILL.md' && /design|ui|theme|brand|frontend|style/i.test(path.basename(d))) try { const s = fs.statSync(p).size; if (s > 300 && s < 4e5) { const f = feel(fs.readFileSync(p, 'utf8')); if (Object.keys(f.k).length > 3 && f.values > 8) out.set(e.name + s, { path: p, ...describe(f.k) }); } } catch { /* unreadable */ } } };
   for (const r of roots) walk(r, r === cwd ? 3 : 0); return [...out.values()].slice(0, 40);
 }
+
+/** Modern sites worth learning from. Only where to look: what they look like is read live. */
+const SITES = (process.env.MATTE_SITES ?? 'linear.app stripe.com vercel.com mercury.com raycast.com posthog.com fly.io oxide.computer teenage.engineering clickhouse.com nothing.tech planetscale.com are.na gumroad.com sentry.io vitsoe.com pentagram.com basement.studio ableton.com gov.uk monocle.com press.stripe.com klim.co.nz itsnicethat.com readymag.com apple.com notion.com framer.com arc.net resend.com supabase.com cal.com attio.com ramp.com family.co cursor.com railway.com liveblocks.io clerk.com').split(/\s+/).filter(Boolean), WEEK = 6048e5; let reading;
+/** What those sites look like now. Waits a few seconds at most, the slow ones are there the next time. */
+export async function modern(keep, ms = 7000) {
+  let had = []; try { had = JSON.parse(fs.readFileSync(keep, 'utf8')).filter(x => SITES.includes(x.site) && Date.now() - x.at < WEEK); } catch { /* first time */ }
+  const list = [...had], left = SITES.filter(s => !had.some(x => x.site === s)); if (!left.length) return list;
+  reading ||= { list, done: Promise.all(left.map(async site => { try { const { name, see, k } = await borrow(/^https?:/.test(site) ? site : 'https://' + site); if (k.page && k.main) list.push({ site, name, see, k, at: Date.now() }); } catch { /* it's down or turns programs away */ } })).then(() => { reading = null; try { fs.mkdirSync(path.dirname(keep), { recursive: true }); fs.writeFileSync(keep, JSON.stringify(list)); } catch { /* read again next time */ } }) };
+  const now = reading; if (ms) await Promise.race([now.done, new Promise(r => setTimeout(r, ms).unref())]); return [...now.list];
+}

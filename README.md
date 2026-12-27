@@ -46,7 +46,7 @@ In Claude Code that's all, you don't need the clone. Start a new session and say
 ## What's on the page
 
 - **Designs.** Three from your AI, and quick sketches that matte makes itself in a second. Write what it should feel like and press **Draw it** for other ones, or press **More like this** under one you like.
-- **Ideas.** Suggestions for the design you have on: other type, colours, shape or layout. Each is tried on your page first, and what would break it is left out.
+- **Ideas.** matte reads about 40 modern sites as they look today, picks what's least like your page, and tries each one on it, wide and on a phone. What breaks something or looks AI-made is left out. It also says what your page is missing, like a headline that doesn't lead.
 - **Type.** 20 pairs of typefaces, shown with your own headline.
 - **Colour.** 16 palettes, your own colours, or colours out of a photo. The photo never leaves the page.
 - **Shape.** Bolder, roomier, rounder, warmer, darker, or by the number. Movement too.
@@ -76,7 +76,7 @@ Only a device with the code gets in, 8 wrong codes lock it, and it closes when t
 
 - Your files stay as they are until your AI writes the code. matte shows the page through a small local server.
 - It only opens pages on this computer, and other websites can't reach the panel.
-- matte itself only fetches typefaces from Google Fonts, and a website if you name one to learn from.
+- matte itself only fetches typefaces from Google Fonts, the modern sites it learns from (once a week, nothing about you or your page is sent), and a website if you name one.
 - What you pick for a word like "cosy" is remembered, and the next time one of the designs goes that way. That's one file on your computer, `~/.local/share/matte/words.json`.
 
 ## How well it works

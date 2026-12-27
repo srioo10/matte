@@ -1,7 +1,7 @@
 // What the browser tests share: a browser, a page of their own to work on, and the way from a pick to finished code.
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { test } from 'node:test';
 const home = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-test-')); const URL_ = path.join(home, 'url'); for (const n of ['xdg-open', 'open']) fs.writeFileSync(path.join(home, n), '#!/bin/sh\necho "$1" > "$(dirname "$0")/url.new" && mv "$(dirname "$0")/url.new" "$(dirname "$0")/url"\n', { mode: 0o755 });
-delete process.env.MATTE_NO_OPEN; Object.assign(process.env, { MATTE_HOME: home, MATTE_WAIT: '9000', MATTE_PORT: '0', PATH: home + path.delimiter + process.env.PATH });      // "opening a browser" writes the address down, and the test's own browser goes there
+delete process.env.MATTE_NO_OPEN; Object.assign(process.env, { MATTE_HOME: home, MATTE_WAIT: '9000', MATTE_PORT: '0', MATTE_SITES: '', PATH: home + path.delimiter + process.env.PATH });      // "opening a browser" writes the address down, and the test's own browser goes there
 const FONTS = path.join(os.homedir(), '.cache/matte-test-fonts'); fs.mkdirSync(FONTS, { recursive: true }); fs.symlinkSync(FONTS, path.join(home, 'fonts'));      // fetched once, so a slow network can't fail a test
 const { answer } = await import('../server.mjs'), { browser, finished } = await import('./browser.mjs');
 export { finished }; export const DEMO = new URL('../demo/index.html', import.meta.url).pathname, R = "document.querySelector('#matte-ui').shadowRoot", B = await browser();

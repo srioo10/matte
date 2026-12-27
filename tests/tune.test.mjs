@@ -21,3 +21,7 @@ test('ideas come up by themselves, one tap wears it, the next takes it off, and 
   await click(p, '.ideas .look'); await nap(500); assert.notEqual(await p.run(now), was); await click(p, '.ideas .look'); await nap(300); assert.equal(await p.run(now), was);
   await click(p, '.ideas .look'); await nap(500); const { css, check } = await use(p, f); assert.match(css, /font-family/); assert.match(check, /^All \d+ values match/, check); await p.close();
 });
+test('an idea that would split a word is never shown', { skip: !B }, async () => {
+  const f = site(DEMO, h => h.replace(/<h1([^>]*)>[^<]*/, '<h1$1>GREENHOUSE').replace('</head>', '<style>h1{font-size:50px!important;letter-spacing:0;line-height:1!important;width:360px;overflow-wrap:anywhere}@media(max-width:600px){h1{font-size:30px!important}}</style></head>')), { p } = await brief(f, 'words'); await click(p, '#page');
+  await click(p, '.dock [data-open=ideas]'); await p.until(`/^(Tap one|None)/.test(${R}.querySelector('.pop').lastChild.textContent)`, 20000); await nap(2500); const lines = await p.run(`return [...${R}.querySelectorAll('.ideas iframe')].map(f => { const h = f.contentDocument.querySelector('h1'); return h.offsetHeight / parseFloat(f.contentWindow.getComputedStyle(h).fontSize); })`); assert.ok(lines.length && lines.every(n => n < 1.6), lines.join()); await p.close();
+});
