@@ -47,6 +47,8 @@ In Claude Code that's all, you don't need the clone. Start a new session and say
 
 - **Designs.** Three from your AI, and quick sketches that matte makes itself in a second. Write what it should feel like and press **Draw it** for other ones, or press **More like this** under one you like.
 - **Ideas.** matte reads about 40 modern sites as they look today, picks what's least like your page, and tries each one on it, wide and on a phone. What breaks something or looks AI-made is left out. It also says what your page is missing, like a headline that doesn't lead.
+- **Edit.** Click anything and set it to the pixel: size, weight, line height, letters, padding, margin, corners, gap, colours. It shows the size and the contrast, for all of its kind or just that one. There's an 8px grid too.
+- **Screens.** Laptop, tablet and phone next to each other, live.
 - **Type.** 20 pairs of typefaces, shown with your own headline.
 - **Colour.** 16 palettes, your own colours, or colours out of a photo. The photo never leaves the page.
 - **Shape.** Bolder, roomier, rounder, warmer, darker, or by the number. Movement too.
@@ -55,7 +57,7 @@ In Claude Code that's all, you don't need the clone. Start a new session and say
 - **Comment.** Click anything and say what should change.
 - **iPad.** Scan the code, then circle, cross out and write on your page with the Pencil.
 
-Hold **Before** to see the page as it was. **Use this** sends it all to your AI.
+Hold **Before** to see the page as it was. Ctrl Z takes a step back, Ctrl Shift Z does it again. **Use this** sends it all to your AI, or copies the finished CSS if you want to paste it yourself.
 
 ## Why the designs aren't slop
 
