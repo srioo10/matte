@@ -46,6 +46,7 @@ In Claude Code that's all, you don't need the clone. Start a new session and say
 ## What's on the page
 
 - **Designs.** Three from your AI, and quick sketches that matte makes itself in a second. Write what it should feel like and press **Draw it** for other ones, or press **More like this** under one you like.
+- **Ideas.** Suggestions for the design you have on: other type, colours, shape or layout. Each is tried on your page first, and what would break it is left out.
 - **Type.** 20 pairs of typefaces, shown with your own headline.
 - **Colour.** 16 palettes, your own colours, or colours out of a photo. The photo never leaves the page.
 - **Shape.** Bolder, roomier, rounder, warmer, darker, or by the number. Movement too.

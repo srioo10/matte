@@ -338,3 +338,5 @@ The first real use, on a real app, went badly. The looks were "templates", look 
 - Pages with many `!important` rules get a design that says it too. Without that half of it didn't show.
 
 The limits (30%, half, 1.7) are my judgement from drawing on two pages, not from a test. The planted faults ran again on three of the practice pages with the new panel: 31 of 31 found, gone, and nothing else broke. That's practice, the exam's numbers are the ones further up.
+
+**Ideas, and a gap in the gate, later on 2026-12-27.** After picking a design everything was still done by hand. **Ideas** now tries type, colours, shape and one layout on top of the design they have on, in the hidden copy at 1280 and 390 pixels, and shows only what breaks nothing: no split words, no faint text or field hints, nothing cut off. The gate had also passed a design whose menu was squashed to a sliver on a phone, because it only looked for things cut off sideways. It looks at height now. That design was one of the three practice ones for Mirsad.

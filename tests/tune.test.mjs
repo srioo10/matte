@@ -15,3 +15,9 @@ test('the dock tucks away and comes back, and fits on a phone', { skip: !B }, as
   const { p } = await brief(site(), 'small', 390, 800); await p.run(`[...${R}.querySelectorAll('.head button')].find(b => /Back to the page/.test(b.textContent)).click()`); const box = await p.run(`const r = ${R}.querySelector('.dock').getBoundingClientRect(); return [r.left, r.right, r.bottom]`); assert.ok(box[0] >= 0 && box[1] <= 390.5 && box[2] <= 800.5, String(box));
   await click(p, '#tuck'); assert.equal(await p.run(`return ${R}.querySelector('.dock').hidden`), true); await click(p, '.stub'); assert.equal(await p.run(`return ${R}.querySelector('.dock').hidden`), false); await p.close();
 });
+test('ideas come up by themselves, one tap wears it, the next takes it off, and it ends up in the code', { skip: !B }, async () => {
+  const f = site(), { p } = await brief(f, 'ideas'), now = 'const h = getComputedStyle(document.querySelector("h1")), b = getComputedStyle(document.body); return [h.fontFamily, h.fontSize, b.backgroundColor].join()'; await click(p, '#page'); const was = await p.run(now);
+  await click(p, '.dock [data-open=ideas]'); await p.until(`/^Tap one/.test(${R}.querySelector('.pop').lastChild.textContent)`, 20000); assert.ok(await p.run(`return ${R}.querySelectorAll('.ideas .look').length`) >= 3);
+  await click(p, '.ideas .look'); await nap(500); assert.notEqual(await p.run(now), was); await click(p, '.ideas .look'); await nap(300); assert.equal(await p.run(now), was);
+  await click(p, '.ideas .look'); await nap(500); const { css, check } = await use(p, f); assert.match(css, /font-family/); assert.match(check, /^All \d+ values match/, check); await p.close();
+});

@@ -26,3 +26,6 @@ test('what you picked for a word is told to the AI the next time you say it', { 
 test('a typeface that does not exist is turned down by name', { skip: !B }, async () => {
   const { p, id } = await brief(site(), 'odd type'); assert.match(await add(id, { name: 'Odd', css: NIGHT, fonts: ['Nosuch Grotesk Xyz:wght@400'] }), /"Nosuch Grotesk Xyz" didn't load. Check its name/); await p.close();
 });
+test('a menu squashed to a sliver on a phone is turned down', { skip: !B }, async () => {
+  const { p, id } = await brief(site(), 'squashed'); const t = await add(id, { name: 'Sliver', css: NIGHT + '@media(max-width:600px){header{height:9px;min-height:0;padding:0;overflow-x:auto;overflow-y:hidden}}' }); assert.match(t, /Cut off at 390px wide: .*header/, t); await p.close();
+});
